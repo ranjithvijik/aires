@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""End-to-end pipeline: ai_ecosystem_model.py -> build_technical_report.py -> build_retirement_exposure.py -> build_prediction_enhancement.py -> build_crisis_backtest.py -> build_compare_2008_ai.py -> build_interactive_dashboard.py -> tests -> pdflatex -> build_prediction_artifacts.py.
+"""End-to-end pipeline: ai_ecosystem_model.py -> build_technical_report.py -> build_retirement_exposure.py -> build_prediction_enhancement.py -> build_crisis_backtest.py -> build_compare_2008_ai.py -> build_manuscript_tex.py -> build_interactive_dashboard.py -> tests -> pdflatex -> build_prediction_artifacts.py.
 
 Runs the full chain that produces the technical report, the retirement/prediction/
-backtest exhibits, the dashboard, the test verdict, the article PDF, and the
-prediction distributables, verifying each stage's artifacts before the next stage
-consumes them. Fails fast with the missing artifact named.
+backtest exhibits, the code-driven LaTeX manuscript, the dashboard, the test verdict,
+the article PDF, and the prediction distributables, verifying each stage's artifacts
+before the next stage consumes them. Fails fast with the missing artifact named.
 
-Order note: all exhibit-producing stages run before dashboard, tests, and pdflatex
-so the dashboard includes prediction ledgers, the test suite verifies all outputs,
-and pdflatex finds every figure referenced by article/ai_circularity_article.tex.
+Order note: all exhibit-producing stages and build_manuscript_tex.py run before
+dashboard, tests, and pdflatex so article/ai_circularity_article.tex reflects
+the latest solved numbers, the dashboard includes all ledgers, the test suite
+verifies all outputs and manuscript prose, and pdflatex finds every figure.
 The test suite runs BEFORE pdflatex on purpose -- a red suite means the outputs are
 unverified, and no article PDF should be typeset from them. Use --skip-tests to
 build the PDF regardless (not recommended). Use --skip-prediction to skip the
-prediction/backtest stages (note: full PDF compilation requires their figures).
+prediction/backtest/manuscript-regeneration stages.
 
 Requirements (Python 3.9+): this file itself is standard library only
 (argparse/logging/os/re/shutil/subprocess/sys/datetime) -- no pip install
 for the orchestrator. But each stage it drives needs its own stack, so the
-full chain needs the union of all ten files' requirements -- install once
+full chain needs the union of all eleven files' requirements -- install once
 with pip:
   pip install numpy pandas matplotlib seaborn networkx scipy scikit-learn openpyxl python-docx Pillow beautifulsoup4
   - ai_ecosystem_model stage: numpy / pandas / matplotlib / seaborn / networkx / scipy
@@ -31,6 +32,8 @@ with pip:
   - build_crisis_backtest stage: numpy / pandas / matplotlib / scipy, plus the
     ai_ecosystem_model stack transitively (build_crisis_backtest imports ai_ecosystem_model).
   - build_compare_2008_ai stage: numpy / pandas / matplotlib.
+  - build_manuscript_tex stage: numpy / pandas / matplotlib, plus ai_ecosystem_model,
+    build_crisis_backtest, and article/manuscript_literature_and_assumptions.py.
   - dashboard stage: standard library only, except the Games tab which
     imports ai_ecosystem_model and needs the ai_ecosystem_model stack (numpy/pandas/matplotlib).
   - tests stage: numpy / pandas / matplotlib / scipy / scikit-learn / openpyxl / python-docx / beautifulsoup4.
@@ -40,8 +43,8 @@ with pip:
     python-docx and beautifulsoup4 (import name: bs4).
 
 Usage:
-    python3 run_pipeline.py                 # full 10-stage chain
-    python3 run_pipeline.py --verify-only   # fast (<1s) audit of all 10 stages' outputs
+    python3 run_pipeline.py                 # full 11-stage chain
+    python3 run_pipeline.py --verify-only   # fast (<1s) audit of all 11 stages' outputs
     python3 run_pipeline.py --from build_technical_report      # resume from report onward
     python3 run_pipeline.py --skip-tests    # build everything except the suite
     python3 run_pipeline.py --skip-pdf      # skip the article PDF
@@ -65,6 +68,7 @@ PLOTS = os.path.join(HERE, "figures")
 SUPP = os.path.join(PLOTS, "supplemental")
 ARTICLE = os.path.join(HERE, "article")
 TEX_NAME = "ai_circularity_article.tex"
+LIT_MODULE_NAME = "manuscript_literature_and_assumptions.py"
 GENERATED_TEX = "generated_a8_intervals.tex"
 PDF_NAME = "ai_circularity_article.pdf"
 DOCX_NAME = "AI_Ecosystem_Game_Theory_Technical_Report.docx"
@@ -76,9 +80,11 @@ BACKTEST_T = os.path.join(TABLES, "backtest")
 STAGES = ("ai_ecosystem_model", "build_technical_report",
           "build_retirement_exposure", "build_prediction_enhancement",
           "build_crisis_backtest", "build_compare_2008_ai",
-          "dashboard", "tests", "pdf", "build_prediction_artifacts")
+          "build_manuscript_tex", "dashboard", "tests", "pdf",
+          "build_prediction_artifacts")
 PREDICTION_STAGES = ("build_prediction_enhancement", "build_crisis_backtest",
-                     "build_compare_2008_ai", "build_prediction_artifacts")
+                     "build_compare_2008_ai", "build_manuscript_tex",
+                     "build_prediction_artifacts")
 
 RUN_LOG_PREFIX = "run_pipeline_run"
 RUN_LOG_SUFFIX = ".log"
@@ -464,6 +470,29 @@ def stage_compare():
     check_compare_outputs()
 
 
+def check_manuscript_tex_outputs():
+    """Verifies the authored literature/assumptions module and generated article TeX."""
+    want = [os.path.join(ARTICLE, LIT_MODULE_NAME),
+            os.path.join(ARTICLE, TEX_NAME),
+            os.path.join(ARTICLE, GENERATED_TEX)]
+    bad = missing(want)
+    if bad:
+        raise RuntimeError("build_manuscript_tex.py outputs incomplete -- missing/empty:\n  "
+                           + "\n  ".join(bad))
+    out_tex = os.path.join(ARTICLE, TEX_NAME)
+    logger.info(f"[build_manuscript_tex] verified {TEX_NAME} ({os.path.getsize(out_tex) // 1024} KB)")
+
+
+def stage_manuscript_tex():
+    """Runs build_manuscript_tex.py, regenerating article/ai_circularity_article.tex from live CSVs."""
+    lit_path = os.path.join(ARTICLE, LIT_MODULE_NAME)
+    if missing([lit_path]):
+        raise RuntimeError(f"cannot build manuscript -- missing authored input: article/{LIT_MODULE_NAME}")
+    run([sys.executable, os.path.join(HERE, "build_manuscript_tex.py")], HERE,
+        "build_manuscript_tex")
+    check_manuscript_tex_outputs()
+
+
 def check_artifact_prerequisites():
     """Fails fast listing what is missing: pandoc, the reference DOCX, the tex, or printed figures."""
     if shutil.which("pandoc") is None:
@@ -515,6 +544,7 @@ def verify_all_outputs(skip_pdf=False, skip_prediction=False):
         check_enhancement_outputs()
         check_backtest_outputs()
         check_compare_outputs()
+    check_manuscript_tex_outputs()
     bad_dash = missing([os.path.join(HERE, DASH_NAME)])
     if bad_dash:
         raise RuntimeError(f"dashboard missing/empty: {bad_dash[0]}")
@@ -612,6 +642,17 @@ def main(argv=None):
                 if "ai_ecosystem_model" not in order:
                     check_gt_outputs()
                 stage_compare()
+        if "build_manuscript_tex" in order:
+            if args.skip_prediction:
+                skipped_pred = True
+            else:
+                if "ai_ecosystem_model" not in order:
+                    check_gt_outputs()
+                if "build_retirement_exposure" not in order:
+                    check_retirement_outputs()
+                if "build_crisis_backtest" not in order:
+                    check_backtest_outputs()
+                stage_manuscript_tex()
         if "dashboard" in order:
             if "ai_ecosystem_model" not in order:
                 check_gt_outputs()

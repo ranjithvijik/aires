@@ -438,10 +438,38 @@ def resolve_if_file_exists(src: str, tex_dir: str) -> str:
     return "".join(out)
 
 
+def number_equations(src: str) -> str:
+    """Assign sequential (1)..(N) equation tags and resolve \\ref{eq:...} for pandoc."""
+    eq_map = {}
+    counter = [0]
+
+    def _tag_eq(m):
+        body = m.group(1)
+        counter[0] += 1
+        num = counter[0]
+        lm = re.search(r"\\label\{(eq:[^}]+)\}", body)
+        if lm:
+            eq_map[lm.group(1).strip()] = str(num)
+            body = re.sub(r"\\label\{eq:[^}]+\}", "", body)
+        if r"\tag{" not in body:
+            body = body.rstrip() + f" \\qquad ({num})\n"
+        return f"\\begin{{equation}}\n{body.strip()}\n\\end{{equation}}"
+
+    src = re.sub(r"\\begin\{equation\}(.*?)\\end\{equation\}", _tag_eq, src, flags=re.DOTALL)
+    if eq_map:
+        src = re.sub(
+            r"\\(?:eq)?ref\{(eq:[^}]+)\}",
+            lambda m: eq_map.get(m.group(1).strip(), m.group(0)),
+            src,
+        )
+    return src
+
+
 def main():
     with open(TEX, encoding="utf-8") as f:
         src = f.read()
     src = resolve_if_file_exists(src, os.path.dirname(os.path.abspath(TEX)))
+    src = number_equations(src)
     src, keys = rewrite_citations(src)
     print(f"citations mapped: {len(keys)} keys")
     assert len(keys) > 0, "no bib keys found in manuscript"

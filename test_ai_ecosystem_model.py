@@ -58,6 +58,7 @@ import build_prediction_enhancement as enh
 import build_retirement_exposure as retmod
 import build_crisis_backtest as btmod
 import build_compare_2008_ai as cmpmod
+import build_manuscript_tex as mtexmod
 import build_prediction_artifacts as artmod
 import run_pipeline
 
@@ -3339,9 +3340,11 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(run_pipeline.STAGES, ('ai_ecosystem_model', 'build_technical_report',
                                                'build_retirement_exposure', 'build_prediction_enhancement',
                                                'build_crisis_backtest', 'build_compare_2008_ai',
-                                               'dashboard', 'tests', 'pdf', 'build_prediction_artifacts'))
+                                               'build_manuscript_tex', 'dashboard', 'tests', 'pdf',
+                                               'build_prediction_artifacts'))
         self.assertEqual(run_pipeline.PREDICTION_STAGES, ('build_prediction_enhancement', 'build_crisis_backtest',
-                                                          'build_compare_2008_ai', 'build_prediction_artifacts'))
+                                                          'build_compare_2008_ai', 'build_manuscript_tex',
+                                                          'build_prediction_artifacts'))
         self.assertTrue(set(run_pipeline.PREDICTION_STAGES) <= set(run_pipeline.STAGES))
 
     def test_parse_args_defaults(self):
@@ -3409,6 +3412,7 @@ class TestPipeline(unittest.TestCase):
              mock.patch.object(run_pipeline, 'stage_enhancement', side_effect=rec('build_prediction_enhancement')), \
              mock.patch.object(run_pipeline, 'stage_backtest', side_effect=rec('build_crisis_backtest')), \
              mock.patch.object(run_pipeline, 'stage_compare', side_effect=rec('build_compare_2008_ai')), \
+             mock.patch.object(run_pipeline, 'stage_manuscript_tex', side_effect=rec('build_manuscript_tex')), \
              mock.patch.object(run_pipeline, 'stage_artifacts', side_effect=rec('build_prediction_artifacts')):
             rc = run_pipeline.main(argv)
         return rc, calls
@@ -3448,15 +3452,17 @@ class TestPipeline(unittest.TestCase):
         rc, calls = self._run_main_stubbed(['--from', 'build_crisis_backtest', '--skip-pdf', '--skip-tests'])
         self.assertEqual(rc, 0)
         self.assertEqual(calls, ['build_crisis_backtest', 'build_compare_2008_ai',
-                                 'dashboard', 'build_prediction_artifacts'])
+                                 'build_manuscript_tex', 'dashboard',
+                                 'build_prediction_artifacts'])
 
     def test_main_resume_at_compare_verifies_backtest_inputs(self):
         # --from build_compare_2008_ai must pass check_backtest_outputs before running.
         with mock.patch.object(run_pipeline, 'check_artifact_prerequisites', return_value=None):
             rc, calls = self._run_main_stubbed(['--from', 'build_compare_2008_ai'])
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, ['build_compare_2008_ai', 'dashboard', 'tests',
-                                 'pdf', 'build_prediction_artifacts'])
+        self.assertEqual(calls, ['build_compare_2008_ai', 'build_manuscript_tex',
+                                 'dashboard', 'tests', 'pdf',
+                                 'build_prediction_artifacts'])
 
     def test_parse_args_skip_prediction_default_off(self):
         self.assertFalse(run_pipeline.parse_args([]).skip_prediction)
@@ -3540,6 +3546,16 @@ class TestPipeline(unittest.TestCase):
         msg = str(ctx.exception)
         self.assertIn('compare_summary.csv', msg)
         self.assertIn('compare_rank_shape.png', msg)
+
+    def test_check_manuscript_tex_outputs_fails_loudly_on_empty_dirs(self):
+        with tempfile.TemporaryDirectory() as td:
+            with mock.patch.object(run_pipeline, 'ARTICLE', td):
+                with self.assertRaises(RuntimeError) as ctx:
+                    run_pipeline.check_manuscript_tex_outputs()
+                self.assertIn(run_pipeline.TEX_NAME, str(ctx.exception))
+                with self.assertRaises(RuntimeError) as ctx2:
+                    run_pipeline.stage_manuscript_tex()
+                self.assertIn(run_pipeline.LIT_MODULE_NAME, str(ctx2.exception))
 
     def test_check_artifact_prerequisites_names_missing_pandoc(self):
         with tempfile.TemporaryDirectory() as td:
@@ -3751,6 +3767,7 @@ class TestPipeline(unittest.TestCase):
             run_pipeline.stage_enhancement()
             run_pipeline.stage_backtest()
             run_pipeline.stage_compare()
+            run_pipeline.stage_manuscript_tex()
             run_pipeline.stage_artifacts()
 
     def test_main_returns_one_on_stage_failure(self):
@@ -3981,7 +3998,7 @@ class TestPipelineIntegration(unittest.TestCase):
     def test_all_stage_modules_importable(self):
         # Every pipeline stage module imports cleanly (catches syntax and
         # import-time errors in files the stubbed wiring tests never load).
-        for mod in (retmod, btmod, cmpmod, artmod):
+        for mod in (retmod, btmod, cmpmod, mtexmod, artmod):
             self.assertTrue(hasattr(mod, 'main'), mod.__name__)
 
     def test_stage_enhancement_main_end_to_end(self):
@@ -5176,6 +5193,76 @@ class TestLatexAndPdfAccuracy(unittest.TestCase):
                                         self.assertLessEqual(lx1, w - 66.0, f"Right overflow p.{pno + 1}: {ltxt}")
                 finally:
                     doc.close()
+
+
+class TestCodeDrivenManuscript(unittest.TestCase):
+    """Architectural tests enforcing a code-driven manuscript with fenced literature/assumptions."""
+
+    def test_literature_module_contains_zero_hardcoded_empirical_results(self):
+        """Authored literature/assumptions module must never hardcode solved model numbers."""
+        lit_path = os.path.join(HERE, "article", "manuscript_literature_and_assumptions.py")
+        with open(lit_path, encoding="utf-8") as fh:
+            src = fh.read()
+        forbidden_solved_tokens = (
+            "856.60", "856.6", "1,369.53", "259.87", "82.41",
+            "373.12", "373.1", "154.98", "155.0", "111.98", "112.0",
+            "98.58", "98.6", "235.4", "0.712", "3,904", "3904",
+            "117.06", "117.1", "99.87", "99.9", "17.88", "391.00",
+            "44.8", "28.0", "32.5", "18.2", "384.87",
+        )
+        for tok in forbidden_solved_tokens:
+            self.assertNotIn(tok, src, f"Hardcoded solved empirical result {tok!r} in {lit_path}")
+
+    def test_manuscript_tex_is_reproducible_and_idempotent(self):
+        """Running build_manuscript_tex reproduces article/ai_circularity_article.tex byte-identically."""
+        committed_tex = os.path.join(HERE, "article", "ai_circularity_article.tex")
+        with open(committed_tex, encoding="utf-8") as fh:
+            on_disk = fh.read()
+        with tempfile.TemporaryDirectory() as td:
+            # Copy generated_a8_intervals.tex to temp dir so out_dir mirrors article/
+            out_tex = os.path.join(td, "ai_circularity_article.tex")
+            import io as _io
+            with contextlib.redirect_stdout(_io.StringIO()):
+                rc = mtexmod.main(["--out", out_tex])
+            self.assertEqual(rc, 0)
+            with open(out_tex, encoding="utf-8") as fh:
+                regenerated = fh.read()
+        self.assertEqual(on_disk, regenerated,
+                         "article/ai_circularity_article.tex drifted from build_manuscript_tex.py output")
+        self.assertEqual(len(re.findall(r"\\begin\{equation\}", regenerated)), 8)
+        self.assertEqual(len(re.findall(r"\\begin\{table\}", regenerated)), 19)
+        self.assertEqual(len(re.findall(r"\\begin\{figure\}", regenerated)), 41)
+        self.assertEqual(len(re.findall(r"\\bibitem\[", regenerated)), 49)
+        self.assertIn(r"\label{tab:baseline-ecosystem-layers}", regenerated)
+        self.assertIn("retirement_exposure.png", regenerated)
+        self.assertIn(r"\subsection{Scope, Structural Identification, and Limitations}", regenerated)
+        self.assertIn(r"\section*{Author Disclosure}", regenerated)
+
+    def test_compiled_pdf_title_author_vintage_and_clean_running_headers(self):
+        """Title page shows Ranjith Viji Keerikkattil & December 2026; pages 2+ headers omit surname."""
+        pdf_path = os.path.join(HERE, "article", "ai_circularity_article.pdf")
+        self.assertTrue(os.path.isfile(pdf_path), pdf_path)
+        try:
+            import fitz as _fitz
+        except ImportError:
+            self.skipTest("PyMuPDF (fitz) not installed")
+        doc = _fitz.open(pdf_path)
+        try:
+            p1_txt = doc[0].get_text("text")
+            self.assertIn("Ranjith Viji Keerikkattil", p1_txt)
+            self.assertIn("December 2026", p1_txt)
+            for pno in range(1, len(doc)):
+                for blk in doc[pno].get_text("dict")["blocks"]:
+                    if blk["type"] != 0:
+                        continue
+                    for line in blk["lines"]:
+                        _, ly0, _, ly1 = line["bbox"]
+                        if ly1 <= 66.0:
+                            hdr = "".join(s["text"] for s in line["spans"])
+                            self.assertNotIn("Keerikkattil", hdr,
+                                             f"Author surname leaked into running header on page {pno + 1}: {hdr!r}")
+        finally:
+            doc.close()
 
 
 if __name__ == '__main__':

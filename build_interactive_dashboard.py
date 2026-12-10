@@ -2,12 +2,12 @@
 """Build a single-file interactive HTML dashboard from the full AI-ecosystem pipeline.
 
 Reads tables/*.csv, tables/backtest/*.csv, live game matrices via ai_ecosystem_model
-import, the 10-stage run_pipeline.py manifest, and companion DOCX/PDF/HTML metadata,
+import, the 11-stage run_pipeline.py manifest, and companion DOCX/PDF/HTML metadata,
 emitting one self-contained dashboard.html: inline JSON data, vanilla JS, inline SVG
 charts, zero external dependencies (works from file:// offline).
 
 Dashboard sections (tab registry TABS, injected as TABSDEF):
-  Overview (KPIs & Executive Summary) | Pipeline Tour (10-stage run_pipeline.py flow +
+  Overview (KPIs & Executive Summary) | Pipeline Tour (11-stage run_pipeline.py flow +
   35 ai_ecosystem_model.py classes) | Report (sticky-TOC reader over the technical DOCX) |
   Inputs & Assumptions (110-row Table 8.6) | Market (cross-layer & within-layer HHI,
   Lerner markups) | Games (interactive 2x2 matrices + Tables 3.5-3.7 audits) |
@@ -202,7 +202,7 @@ def extract_walkthrough(gt_path):
 
 
 def extract_pipeline_stages(root_dir):
-    """Build the 10-stage topological pipeline manifest connected to run_pipeline.py."""
+    """Build the 11-stage topological pipeline manifest connected to run_pipeline.py."""
     specs = [
         ('ai_ecosystem_model', 'ai_ecosystem_model.py', 'Core Game-Theoretic & Contagion Engine',
          '47 CSV/TeX/XLSX triples, 18 core + 5 supplemental figures, generated_a8_intervals.tex', 'overview'),
@@ -216,12 +216,14 @@ def extract_pipeline_stages(root_dir):
          '30 tables in tables/backtest/ + 14 historical validation figures via live model classes', 'backtest'),
         ('build_compare_2008_ai', 'build_compare_2008_ai.py', 'Cross-Epoch Comparison Synthesis',
          'tables/compare_summary.csv + 3 head-to-head comparison exhibits', 'backtest'),
+        ('build_manuscript_tex', 'build_manuscript_tex.py', 'Code-Driven LaTeX Manuscript Generator',
+         'article/ai_circularity_article.tex (8 equations, 19 tables, 41 figures, 49 refs from live outputs)', 'overview'),
         ('dashboard', 'build_interactive_dashboard.py', 'Interactive HTML Explorer',
          'Self-contained offline dashboard.html unifying all tables, games, reports, and figures', 'overview'),
-        ('tests', 'test_ai_ecosystem_model.py', '372-Test Automated Verification Gate',
-         'Unit, game-theory proof, Sobol/DebtRank, and LaTeX/PDF prose-consistency gate', 'diag'),
+        ('tests', 'test_ai_ecosystem_model.py', 'Automated Verification & Prose-Parity Gate',
+         'Unit, game-theory proof, Sobol/DebtRank, and code-driven LaTeX/PDF consistency gate', 'diag'),
         ('pdf', 'article/ai_circularity_article.tex', 'Peer-Reviewed Journal PDF (pdflatex)',
-         'article/ai_circularity_article.pdf (40 pages, 43 references, 0 warnings / 0 overfull boxes)', 'overview'),
+         'article/ai_circularity_article.pdf (49 references, 0 warnings / 0 overfull boxes)', 'overview'),
         ('build_prediction_artifacts', 'build_prediction_artifacts.py', 'Standalone Manuscript Deliverables',
          'AI_Bubble_Burst_Prediction_Report.docx + prediction.html via pandoc >= 3', 'overview'),
     ]
@@ -1179,19 +1181,20 @@ function walkVisible(){return ((DATA.walkthrough&&DATA.walkthrough.modules)||[])
 function buildWalk(){
  const w=DATA.walkthrough||{stages:[],modules:[]};
  const pipe=DATA.pipeline_stages||[];
+ const nPipe=pipe.length||11;
  let pipeHtml='';
  if(pipe.length){
-  pipeHtml=card('End-to-End 10-Stage Topological Execution Chain (run_pipeline.py)',
+  pipeHtml=card('End-to-End '+nPipe+'-Stage Topological Execution Chain (run_pipeline.py)',
    '<p style="margin:0 0 12px;color:var(--mut);font-size:13px">Execute <code class="mono" style="background:#F1F5F9;padding:3px 8px;border-radius:5px">python3 run_pipeline.py</code> to run every stage in dependency order, or <code class="mono" style="background:#F1F5F9;padding:3px 8px;border-radius:5px">python3 run_pipeline.py --verify-only</code> to audit all stage deliverables in under 1 second.</p>'
    +'<div class="pipe-grid">'+pipe.map(p=>'<div class="pipe-step"><div class="pnum">Stage '+p.num+' · '+(p.present?'Connected':'External')+'</div><b>'+esc(p.title)+'</b><code>'+esc(p.script)+'</code><span>'+esc(p.outputs)+'</span><div><button class="viewbtn" onclick="showTab(&quot;'+esc(p.tab)+'&quot;)">Inspect outputs →</button></div></div>').join('')+'</div>',
-   '10 connected stages','acc-blue');
+   nPipe+' connected stages','acc-blue');
  }
  if(!w.modules.length){
-  $('#tab-walk').innerHTML=secHead('Architecture & Code Integration','End-to-End Computational Pipeline','Ten-stage run_pipeline.py orchestrator and 35-class analytical engine.')+pipeHtml+insight('ai_ecosystem_model.py source classes were not available at build time.');
+  $('#tab-walk').innerHTML=secHead('Architecture & Code Integration','End-to-End Computational Pipeline',nPipe+'-stage run_pipeline.py orchestrator and 35-class analytical engine.')+pipeHtml+insight('ai_ecosystem_model.py source classes were not available at build time.');
   return;
  }
  const stages=w.stages||[];
- let h=secHead('Architecture & Code Integration','End-to-End Pipeline & 35-Class Module Explorer','Every script in the repository connects to run_pipeline.py in strict topological order. Explore the 10-stage orchestrator below or step through all '+w.modules.length+' classes inside ai_ecosystem_model.py.')
+ let h=secHead('Architecture & Code Integration','End-to-End Pipeline & 35-Class Module Explorer','Every script in the repository connects to run_pipeline.py in strict topological order. Explore the '+nPipe+'-stage orchestrator below or step through all '+w.modules.length+' classes inside ai_ecosystem_model.py.')
  +pipeHtml
  +'<div style="margin-top:18px">'
  +'<div class="stage-strip"><div class="stage-chip'+(WALK_STAGE?'':' on')+'" data-s=""><b>All model sections</b>'+w.modules.length+' classes</div>'
