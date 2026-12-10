@@ -1,0 +1,5 @@
+Layer,Companies_Included,Included_Revenue_$B,Top_Company,Top_Share_Pct,HHI_Points,DOJ_Band,DOJ_2023_Band,Note
+Hardware,5,553.5,NVIDIA,65.3,4646.9,Highly Concentrated,Highly Concentrated,Semiconductor/AI-silicon segment revenues (matches EmbeddedDataSource $553.5B; Google TPU internal excluded)
+Cloud Providers,7,506.0,AWS,36.4,2693.2,Highly Concentrated,Highly Concentrated,Cloud-division revenues only (matches EmbeddedDataSource $506.0B; excludes non-cloud parent revenues)
+Foundation Models,4,120.8,Anthropic,56.1,4866.7,Highly Concentrated,Highly Concentrated,Direct commercial FM run-rate revenues (matches EmbeddedDataSource $120.8B; Meta Llama $0 direct excluded)
+LLM Wrappers,5,36.9,ServiceNow,43.9,2963.6,Highly Concentrated,Highly Concentrated,Reported/disclosed AI-application revenues (matches EmbeddedDataSource $36.9B)

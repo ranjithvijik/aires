@@ -1,0 +1,5 @@
+Archetype,P1_Narrative_Tilt,P2_Multiple_Exuberance,P3_Multiple_Expansion,P4_Circular_Hype_Proxy,P5_Capex_Intensity,Composite,Informative_Pillars,Classification,Data_Note
+Cloud Providers,1.0,0.0,,0.0,0.694,0.333,3,Boom,"excluded from composite: P3 (no time-series history; avoids double-weighting P2), P5 (ecosystem context; constant by construction)"
+Foundation Models,0.867,0.39,,1.0,0.694,0.753,3,Fragile bubble,"excluded from composite: P3 (no time-series history; avoids double-weighting P2), P5 (ecosystem context; constant by construction)"
+Hardware,0.0,0.0,,0.0,0.694,0.0,3,Buildout,"excluded from composite: P3 (no time-series history; avoids double-weighting P2), P5 (ecosystem context; constant by construction)"
+LLM Wrappers,0.117,0.212,,0.0,0.694,0.11,3,Buildout,"excluded from composite: P3 (no time-series history; avoids double-weighting P2), P5 (ecosystem context; constant by construction)"

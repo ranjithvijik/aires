@@ -1,0 +1,5 @@
+Archetype,Dependents_Count,Inbound_Dependency_$B,Outbound_Dependency_$B,Gatekeeper_Share_Pct
+Hardware,4,540.9,0.0,63.1
+Cloud Providers,9,282.2,37.0,32.9
+Foundation Models,4,33.5,817.6,3.9
+LLM Wrappers,0,0.0,2.0,0.0

@@ -1,0 +1,7 @@
+Metric,Value
+Total Dependency ($B),856.60
+Critical Dependency ($B),617.40
+Critical Risk Ratio (%),72.1
+"HHI (Dependencies, 0-1 scale)",0.5006
+Network Density,0.4167
+Critical Nodes,"Hardware, Cloud Providers"

@@ -1,0 +1,14 @@
+Parameter,Value
+Number of Simulations,"100,000"
+Payoff Perturbation Std Dev,5.0%
+Confidence Level,98%
+Mean Simulated DWL ($B),38.39
+98% Mean CI Half-Width ($B),0.4220
+98% Uncertainty Interval Lower ($B),0.00
+98% Uncertainty Interval Upper ($B),225.89
+Standard Deviation of DWL ($B),56.50
+Nash Equilibrium Stability (%),61.5
+Parameter Analyzed,Market DWL Percentage
+Base Value,17.59%
+Range Tested (%),±20%
+Elasticity,1.22

@@ -1,0 +1,7 @@
+Game,Game_Type,NE_Payoff_Premium_Pct,DWL_$B,Efficiency_Pct
+Hardware-LLM Wrappers,Chicken / Hawk-Dove,83.5,85.34,89.2
+Hardware-Foundation Models,Asymmetric Dominance (Bully),57.3,76.29,91.1
+Cloud Providers-LLM Wrappers,Chicken / Hawk-Dove,82.2,73.89,89.8
+Cloud Providers-Foundation Models,Asymmetric Dominance (Bully),54.4,64.98,91.8
+Foundation Models-LLM Wrappers,Prisoner's Dilemma,53.2,37.58,80.8
+Hardware-Cloud Providers,Chicken / Hawk-Dove,8.2,8.31,99.3

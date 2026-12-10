@@ -1,0 +1,5 @@
+Archetype,Circular_Exposure,Capex_Intensity,HHI_Share,Exuberance,Z_Score,Formation_Prob_Pct,Prob_Low_Pct,Prob_High_Pct
+Investors,0.931,0.5,0.45,0.0,1.055,74.2,65.8,81.1
+Securitizers,0.891,0.5,0.3,0.0,0.886,70.8,61.9,78.4
+Guarantors,0.75,0.5,0.1,0.0,0.52,62.7,53.0,71.5
+Originators,0.7,0.5,0.15,0.0,0.475,61.7,51.9,70.6

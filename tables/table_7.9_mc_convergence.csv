@@ -1,0 +1,7 @@
+Game,N_Valid,Mean_DWL_$B,MCSE_DWL_$B,MCSE_Rel_Pct,Split_Half_Rel_Diff_Pct,Assessment
+Cloud Providers-Foundation Models,92526,75.55,0.1487,0.197,0.102,adequate
+Cloud Providers-LLM Wrappers,99376,87.45,0.1371,0.157,0.508,adequate
+Foundation Models-LLM Wrappers,93196,27.37,0.0606,0.221,0.376,adequate
+Hardware-Cloud Providers,97028,38.39,0.1814,0.472,0.31,adequate
+Hardware-Foundation Models,92746,87.01,0.1647,0.189,0.037,adequate
+Hardware-LLM Wrappers,99354,99.71,0.1523,0.153,0.233,adequate

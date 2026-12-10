@@ -1,0 +1,5 @@
+Archetype,Formation_Prob_Pct,Circular_Exposure_Pct,Direct_Loss_Severe_$B,Network_Loss_Severe_$B,Total_Loss_Severe_$B,Total_Loss_Mild_$B,Equity_Impact_Severe_Pct,Revenue_Impact_Severe_Pct,Burst_Rank
+Investors,74.2,93.1,121.79,65.01,186.8,99.51,12.5,100.0,1
+Securitizers,70.8,89.1,83.74,50.46,134.2,65.93,38.3,100.0,2
+Guarantors,62.7,75.0,61.48,0.0,61.48,26.35,29.3,52.5,3
+Originators,61.7,70.0,7.59,7.91,15.5,7.59,15.5,100.0,4

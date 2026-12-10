@@ -1,0 +1,6 @@
+Parameter,S1,S1_95_lo,S1_95_hi,ST,ST_95_lo,ST_95_hi
+Incumbents revenue ($B),0.817,0.3686,1.2202,0.8196,0.7831,0.8616
+AltCarriers revenue ($B),0.0011,-0.0144,0.0163,0.0011,0.0011,0.0012
+Incumbents margin,0.0,0.0,0.0,0.0,0.0,0.0
+AltCarriers margin,0.0,-0.0028,0.0027,0.0,0.0,0.0
+Shared circularity,0.1788,-0.0202,0.3836,0.181,0.1703,0.1919

@@ -1,0 +1,5 @@
+Archetype,Circular_Exposure,Capex_Intensity,HHI_Share,Exuberance,Z_Score,Formation_Prob_Pct,Prob_Low_Pct,Prob_High_Pct
+AltCarriers,0.927,0.5,0.1,1.0,1.603,83.2,76.9,88.1
+Vendors,0.811,0.5,0.35,0.25,0.992,73.0,64.4,80.1
+Financiers,0.45,0.5,0.15,0.0,0.075,51.9,41.9,61.7
+Incumbents,0.2,0.5,0.4,0.0,-0.15,46.3,36.6,56.2

@@ -1,0 +1,7 @@
+Game,P1_Critical_Delta,P1_Status,P2_Critical_Delta,P2_Status,Binding_Player,Critical_Delta,Status,Sustainable_No_Transfers,Worst_NE_Critical_Delta,SPNE_Multi_NE_Sustainable
+Hardware-Cloud Providers,0.4414964653929024,sustainable,inf,Nash reversion rewards deviation (punish > coop),Cloud Providers,inf,Nash reversion rewards deviation (punish > coop),False,0.5060921739494201,True
+Hardware-Foundation Models,0.2859939628757834,sustainable,inf,Nash reversion rewards deviation (punish > coop),Foundation Models,inf,Nash reversion rewards deviation (punish > coop),False,inf,False
+Hardware-LLM Wrappers,0.0909090909090907,sustainable,inf,Nash reversion rewards deviation (punish > coop),LLM Wrappers,inf,Nash reversion rewards deviation (punish > coop),False,0.4558258642765686,True
+Cloud Providers-Foundation Models,0.31320233744994574,sustainable,inf,Nash reversion rewards deviation (punish > coop),Foundation Models,inf,Nash reversion rewards deviation (punish > coop),False,inf,False
+Cloud Providers-LLM Wrappers,0.1022147710546277,sustainable,inf,Nash reversion rewards deviation (punish > coop),LLM Wrappers,inf,Nash reversion rewards deviation (punish > coop),False,0.4558258642765686,True
+Foundation Models-LLM Wrappers,0.2328626117738346,sustainable,0.4804872981872886,sustainable,LLM Wrappers,0.4804872981872886,sustainable,True,0.4804872981872886,True

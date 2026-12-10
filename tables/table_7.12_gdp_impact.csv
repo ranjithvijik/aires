@@ -1,0 +1,8 @@
+Channel,Severity,GDP_Loss_$B,GDP_Share_Pct,Basis
+AI capex cut,mild,73.5,0.222,US AI capex $735B x 10% cut (BEA GDP $33056B; no multiplier)
+Equity wealth effect,mild,6.4,0.019,Severe burst loss scaled x0.43 x MPC 0.04 (consumption drag)
+Combined,mild,79.9,0.242,Sum of channels above (no interaction terms)
+AI capex cut,severe,220.5,0.667,US AI capex $735B x 30% cut (BEA GDP $33056B; no multiplier)
+Equity wealth effect,severe,14.9,0.045,Severe burst loss scaled x1.00 x MPC 0.04 (consumption drag)
+Combined,severe,235.4,0.712,Sum of channels above (no interaction terms)
+Transmission rule (any economy),per $100B AI value destroyed,4.0,,Apply to own GDP: loss x MPC 0.04; add domestic capex-cut share

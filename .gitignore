@@ -1,0 +1,26 @@
+# macOS / OS metadata
+.DS_Store
+._*
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.ruff_cache/
+.pytest_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# Per-run pipeline & test session logs
+*_run_*.log
+
+# LaTeX auxiliary build scratch files (PDF & .tex sources are tracked)
+article/*.aux
+article/*.log
+article/*.out
+article/*.toc
+article/*.fls
+article/*.fdb_latexmk
+article/*.synctex.gz

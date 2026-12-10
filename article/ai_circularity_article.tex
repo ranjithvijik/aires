@@ -1,0 +1,1163 @@
+% Journal Manuscript: Circular Capital in the Artificial Intelligence Stack
+% Compile twice from article/: pdflatex -interaction=nonstopmode ai_circularity_article.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xurl}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false]{caption}
+\usepackage{hyperref}
+
+\definecolor{citeblue}{HTML}{14425F}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=citeblue,
+  citecolor=citeblue,
+  urlcolor=citeblue,
+  pdftitle={Circular Capital in the Artificial Intelligence Stack: A Game-Theoretic Analysis of Market Power, Financial Fragility, and Welfare},
+  pdfauthor={Ranjith Viji Keerikkattil}
+}
+
+\setcitestyle{authoryear,round}
+\setlength{\bibhang}{1.5em}
+\graphicspath{{../figures/}}
+
+% Pipeline-fed values: Table 8.7 intervals render directly from model output.
+\input{generated_a8_intervals}
+
+% Journal typography and float discipline
+\linespread{1.05}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{3pt}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.88}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+% Section heading formatting
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+
+% Running headers and footers (double-blind / clean journal style: no author name in header)
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\scshape Circular Capital in the Artificial Intelligence Stack}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\title{\vspace{-1.2em}\textbf{\Large Circular Capital in the Artificial Intelligence Stack:\\[0.25em]
+\large A Game-Theoretic Analysis of Market Power, Financial Fragility, and Welfare}}
+\author{\normalsize Ranjith Viji Keerikkattil\thanks{Merrick School of Business, University of Baltimore. All empirical figures reflect the December 2026 reporting vintage compiled from SEC filings, corporate disclosures, and institutional macroeconomic series; complete replication code and data ledgers are detailed in the Data and Code Availability statement.}}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+\noindent The 2024--2026 artificial-intelligence capital cycle exhibits a contractual financing architecture analogous to historical vendor-financed booms: dense, committed circular capital in which upstream equity investments and credit guarantees return downstream as binding compute-procurement obligations. Compiling primary disclosures through December 2026, we measure \$856.60~billion of committed circular exposure across 17 binding agreements (\$1,369.53~billion tracked across 19 ledger entries). Modeling vertical interaction across four ecosystem layers --- Hardware, Cloud Providers, Foundation Models, and LLM Wrappers --- as six calibrated $2\times 2$ normal-form games, we find that strategic non-cooperation generates \$259.87~billion in aggregate deadweight loss (82.41\% allocative efficiency), anchored by asymmetric platform enclosure at the Hardware--Cloud infrastructure core. Although valuation-vulnerability indices peak downstream among frontier foundation-model laboratories ($\sim$82.9\%), contractual commitments concentrate severe repricing losses upstream: Hardware absorbs \$155.0~billion first and Cloud Providers \$112.0~billion second, ahead of Foundation Models (\$98.6~billion) and LLM Wrappers (\$7.6~billion), while DebtRank clearing adds \$17.9~billion in second-round contagion (multiplier 1.053) and transmits a \$235.4~billion drag (0.712\% of U.S.\ GDP) primarily through capital-expenditure contraction. This upstream loss hierarchy remains invariant across 16 extreme parameter perturbations and 300 joint Monte Carlo draws, and recovers historical loss orderings out of sample when applied to 2006--2007 U.S.\ mortgage data and 2000 telecommunications-equipment data ($\rho = 0.80$). Benefit--cost evaluation indicates that regulatory sequencing should prioritize circular-contract disclosure and collateralized GPU-lending caps ahead of structural market remedies.
+\medskip
+
+\noindent\textbf{Keywords:} artificial intelligence; circular financing; vendor credit; non-cooperative game theory; market concentration; financial contagion; competition policy.
+\smallskip
+
+\noindent\textbf{JEL Classification:} D43, E44, G01, G12, L13, L41, O33.
+\end{abstract}
+
+\section{Introduction}
+Large-scale technological buildouts regularly pair transformative real productivity gains with fragile financing structures. Between 2024 and 2026, capital expenditure across the artificial-intelligence (AI) supply chain has been increasingly underwritten through reciprocal bilateral arrangements: merchant silicon vendors and hyperscale cloud operators invest equity or extend lease and credit guarantees to downstream model developers and specialized compute vehicles, which contractually commit to spend those proceeds back on upstream hardware and cloud capacity. When capital circulates within a closed vertical loop, accounting revenues expand across multiple corporate entities simultaneously while underlying balance-sheet risk concentrates on the upstream suppliers underwriting physical capacity.
+
+This paper develops and empirically calibrates a structural game-theoretic and network-contagion model of the four-layer AI stack --- \emph{Hardware} (merchant silicon), \emph{Cloud Providers} (hyperscale and specialized neocloud infrastructure), \emph{Foundation Models} (frontier laboratories), and \emph{LLM Wrappers} (application-layer software) --- to answer three questions. First, how does vertical market power interact with circular contracting to shape equilibrium welfare and allocative inefficiency? Second, conditional on a demand or financing contraction, how do balance-sheet losses distribute across layers and transmit to the macroeconomy? Third, how should financial-stability and competition authorities sequence candidate policy interventions?
+
+Our analysis advances along a five-part empirical and theoretical chain:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Contractual measurement:} Tracing primary corporate disclosures and regulatory filings through December 2026, we document \$856.60~billion in binding circular commitments across 17 contracts, strictly fencing off \$512.93~billion in unbooked prospective facilities and non-circular acquisitions (Section~\ref{sec:capital}).
+  \item \textbf{Equilibrium mechanism:} Solving all six pairwise vertical interactions as data-calibrated normal-form games, we prove that every bilateral interface fails to reach its joint-surplus maximum in one-shot play. Aggregate allocative deadweight loss reaches \$259.87~billion (82.41\% efficiency), led by customer switching costs (\$77.81~billion) and anchored at the Hardware--Cloud bottleneck, where unlocking an \$8.3~billion cooperative gain requires a \$74.7~billion upstream-to-downstream Coasean transfer obstructed by GPU asset specificity (Section~\ref{sec:games}).
+  \item \textbf{Divergence between vulnerability and loss incidence:} Scenario-calibrated vulnerability scores peak downstream at Foundation Models (82.9\%), where private and newly listed valuations detach furthest from audited operating cash flows, yet credit markets already price upstream leverage (highlighted by Oracle's all-time record 384.87~bp five-year CDS spread in December 2026 and downgrade to BBB$-$). Conditional on a severe contraction (70\% circular-capital impairment and a 30\% AI capex cut), first-round losses reverse the valuation-exuberance ranking: Hardware (\$155.0~billion) $>$ Cloud Providers (\$112.0~billion) $>$ Foundation Models (\$98.6~billion) $>$ LLM Wrappers (\$7.6~billion), transmitting a \$235.4~billion U.S.\ output drag (0.712\% of GDP) dominated by canceled capital investment (Section~\ref{sec:bubble}).
+  \item \textbf{Global sensitivity and out-of-sample historical validation:} The Hardware-first loss hierarchy survives 16 extreme one-at-a-time parameter perturbations and 100\% of 300 joint Monte Carlo draws (Section~\ref{sec:robustness}). Applied without re-specification to pre-crisis 2006--2007 U.S.\ mortgage inputs and 2000 telecommunications-equipment inputs, the identical model classes recover both historical holder-first and vendor-first loss hierarchies (Spearman $\rho = 0.80$) while delineating where contract-impairment arithmetic understates equity-multiple compression (Section~\ref{sec:backtest}).
+  \item \textbf{Firm-level exposure and policy sequencing:} Disaggregating losses across 23 public and private issuers identifies severe deal-flow concentration at upstream silicon providers and leveraged neocloud intermediaries (Section~\ref{sec:firms}). Because simultaneous policy deployment exhibits sub-additive returns (synergy ratio 0.797), optimal sequencing deploys mandatory circular-deal disclosure (burst benefit--cost ratio 28.0) and antitrust scrutiny (deadweight-loss BCR 32.5) ahead of prudential GPU-lending caps (burst BCR 44.8) and API interoperability mandates (Section~\ref{sec:policy}).
+\end{enumerate}
+
+Throughout the paper, a strict methodological boundary separates \emph{ordinal rankings} from \emph{cardinal magnitudes}. Cross-layer orderings --- across burst loss incidence, deadweight-loss channels, and policy benefit--cost ratios --- constitute the paper's structural predictions, whereas dollar estimates serve as vintage-specific scenario benchmarks for sizing regulatory remedies. Section~\ref{sec:literature} situates our framework in the literature; Section~\ref{sec:prediction} formalizes testable propositions and falsification criteria; Sections~\ref{sec:capital}--\ref{sec:backtest} present the empirical, game-theoretic, contagion, and historical-validation results; Sections~\ref{sec:firms}--\ref{sec:policy} examine firm-level risk management and optimal policy design; and Section~\ref{sec:conclusion} concludes.
+
+\section{Related Literature and Theoretical Framework}\label{sec:literature}
+
+\subsection{Five Strands of Prior Research}
+Our analysis integrates five distinct literatures in financial economics, industrial organization, and macroeconomics.
+
+\emph{Econometric bubble detection versus contractual balance-sheet mapping.} Time-series tests identify speculative episodes through explosive autoregressive price behavior, including the supremum augmented Dickey--Fuller (SADF) procedure of \citet{phillips2011} and its generalized multiple-bubble extension \citep{phillips2015}. Empirical analyses of the late-1990s technology boom demonstrate how genuine technological breakthroughs can coexist with equity valuations detached from realizable cash flows \citep{ofek2003}, while \citet{greenwood2019} show that sharp sector-wide price run-ups combined with heavy issuance substantially elevate crash risk. Price-based tests detect \emph{whether} asset valuations follow explosive trajectories, whereas bilateral contract mapping determines \emph{where balance-sheet losses crystallize} once demand decelerates; the two approaches are complementary.
+
+\emph{General-purpose technologies and macro-financial leverage.} Building on the economic framework for AI prediction established by \citet{agrawal2018,agrawal2019}, micro-level studies document substantial task-level productivity gains from generative AI adoption \citep{noy2023,brynjolfsson2025}. At the aggregate level, however, general-purpose technologies exhibit prolonged complementary-investment lags --- the productivity J-curve \citep{david1990,brynjolfsson2021} --- creating a temporal gap between upfront infrastructure expenditure and downstream monetization. Macroprudential institutions increasingly highlight this mismatch: the International Monetary Fund identifies an AI valuation correction as a salient downside risk to global growth \citep{imf2026b} and warns that major technology firms are ``starting to leverage up'' with potential duration mismatches \citep{imf2026}, while the Bank for International Settlements flags circular AI supply-chain financing as an emerging financial-stability concern \citep{bis2026}.
+
+\emph{Platform lock-in, switching costs, and vertical foreclosure.} Bundling and proprietary ecosystems in cloud infrastructure follow classic information-goods pricing logic \citep{shapiro1999,bakos2000}, reinforced by customer switching costs and network externalities \citep{klemperer1987,farrell2007}, transaction-cost hold-up under physical and temporal asset specificity \citep{klein1978,williamson1985}, endogenous sunk costs \citep{sutton1991}, and semiconductor scale barriers \citep{scherer1990}. Contemporary digital competition frameworks --- including the European Digital Markets Act \citep{eu2022}, the European Commission's digital-era competition report \citep{cremer2019}, vertical AI stack models \citep{hagiu2025}, modern antitrust enforcement theory \citep{baker2019}, and data-portability analysis \citep{kramer2020} --- motivate our candidate policy instruments, alongside the Federal Trade Commission's section 6(b) study documenting cloud equity investments paired with reciprocal compute commitments \citep{ftc2025}. Allocative deadweight loss is decomposed across monopoly pricing \citep{harberger1954}, quality degradation \citep{spence1975}, strategic coordination failure \citep{cooper1988}, and innovation foreclosure \citep{aghion2005}, while policy bundling is disciplined by the theory of second best \citep{lipsey1956}.
+
+\emph{Vendor financing, illiquid collateral, and macro-financial contagion.} Procyclical vendor credit amplified equipment collapses during the 2001 telecommunications bust, while \citet{shleifer1992} demonstrate that specialized, homogeneous physical assets suffer severe fire-sale discounts when leveraged industry insiders face correlated distress. To model multi-round counterparty distress propagation across committed procurement and guarantee links, we adopt the continuous DebtRank clearing algorithm of \citet{battiston2012}, and translate equity-value impairment into aggregate consumption drag via empirical stock-market wealth marginal propensities to consume \citep{carroll2011,chodorowreich2021}.
+
+\emph{Scaling concentration and institutional calibration anchors.} Frontier AI model development exhibits steep economies of scale in compute, data, and capital that foster structural concentration even without predatory conduct \citep{korinek2025}. Our empirical calibration draws exclusively on public institutional benchmarks: data-center electricity trajectories from the International Energy Agency \citep{iea2026}, enterprise AI spending growth from IDC \citep{idc2026}, long-horizon data-center capex projections from PwC \citep{pwc2026}, U.S.\ nominal GDP and fiscal baselines from the Bureau of Economic Analysis \citep{bea2026} and Congressional Budget Office \citep{cbo2022}, and equity risk premia from \citet{damodaran2026}.
+
+\subsection{Contractual Exposure as the Structural Primitive}\label{sec:foundation}
+Conventional bubble analyses rely on secondary-market equity prices or sentiment proxies because atomistic markets lack observable bilateral commitments. The AI supply chain has the opposite architecture: a small number of dominant firms negotiate multi-year bilateral compute-purchase, equity-investment, and credit-guarantee contracts. When supplier $A$ invests in buyer $B$ and $B$ commits to procure compute capacity from $A$, separate corporate balance sheets become contractually coupled. Strong near-term operating revenues --- exemplified by NVIDIA's record \$115.8~billion quarterly revenue in Q3 FY2027 (\$107.6~billion Data Center) --- can therefore coexist with elevated structural fragility in the underlying financing loop.
+
+To analyze this coupled architecture rigorously, we construct a unified computational pipeline comprising 35 classes across data validation, market-structure measurement, normal-form and cooperative game solvers, five-channel welfare accounting, DebtRank contagion clearing, Sobol/Saltelli variance decomposition, and firm-level valuation, verified end to end by 372 automated unit and integration tests. Three methodological pillars anchor the framework. First, \emph{non-cooperative game theory} solves all six pairwise vertical interfaces for pure- and mixed-strategy Nash equilibria, applying Harsanyi--Selten equilibrium selection (payoff dominance followed by risk dominance) where multiple pure equilibria arise. Second, the \emph{Herfindahl--Hirschman Index} (HHI) quantifies both cross-stack and within-layer concentration against U.S.\ DOJ/FTC thresholds (high concentration above 2,500 under 2010 guidelines and 1,800 under 2023 guidelines). Third, \emph{Saltelli global sensitivity analysis} decomposes variance in bilateral deadweight loss across calibrated primitives, confirming that upstream revenue scale (total-order Sobol index $S_T = 0.58$) and shared circularity ($S_T = 0.35$) jointly govern equilibrium distortion.
+
+\section{Testable Propositions and Falsification Criteria}\label{sec:prediction}
+To ensure empirical accountability, we state our central structural implications as eight explicit propositions prior to presenting detailed model outputs. Following structured-forecasting conventions (e.g., IPCC calibrated probability language), each proposition in Table~\ref{tab:registry} carries two distinct evaluations: \textbf{Likelihood}, denoting the author's assessed event probability on the scale in Table~\ref{tab:likelihood-scale}, and \textbf{Confidence}, grading the underlying evidentiary base (\emph{High} for audited contractual commitments reinforced by invariant sensitivity tests; \emph{Medium} for calibrated scenario arithmetic sensitive to parameter levels; \emph{Low} where structural identification is absent). Crucially, Monte Carlo survival shares (e.g., 16/16, 100\%, 52\%) measure \emph{parameter robustness} and logistic formation scores (e.g., 82.9\%) index \emph{cross-sectional vulnerability}; neither represents an empirical event probability.
+
+\begin{table}[htbp]
+\centering
+\caption{Calibrated likelihood scale for author-assessed proposition probabilities.}
+\label{tab:likelihood-scale}
+{\small
+\begin{tabular}{lc}
+\toprule
+Calibrated Term & Assessed Probability Interval \\
+\midrule
+Very likely & 85--95\% \\
+Likely & 65--80\% \\
+More likely than not & 50--65\% \\
+Toss-up & $\sim$50\% \\
+Unlikely & $<35\%$ \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Registry of testable propositions, assessed likelihoods, evidentiary confidence, and falsification conditions.}
+\label{tab:registry}
+{\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{2.6cm}c>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+ID & Structural Proposition & Likelihood & Confidence & Falsification Condition \\
+\midrule
+P1 & Material AI-asset repricing occurs before the current committed capex cycle matures & Likely ($\sim$65\%) & Medium & Falsification Tests 1--2 \\
+P2 & \emph{Conditional on a severe contraction,} dollar losses rank Hardware $>$ Cloud $>$ Foundation Models $>$ Wrappers & Very likely ($\sim$90\%) & High & Falsification Test 3 (rank reversal) \\
+P3 & Severe U.S.\ GDP drag lands near \$200--250B ($\sim$0.6--0.8\% of GDP), led by capex cuts & More likely than not ($\sim$55\%) & Medium & Repricing without AI capex contraction \\
+P4 & Frontier-lab financing stress acts as the most proximate catalytic trigger & Likely ($\sim$70\%) & Medium & Initial break outside lab funding (Sec.~\ref{sec:triggers}) \\
+P5 & Foundation Models exhibit the highest bubble-formation vulnerability score & More likely than not ($\sim$60\%) & Medium & Formation top-rank reversal across screens \\
+P6 & Second-round DebtRank contagion remains contained ($\sim$\$18B), led by labs and Hardware & More likely than not ($\sim$60\%) & Medium & Leveraged GPU collateral fire sale (Sec.~\ref{sec:contagion}) \\
+P7 & Optimal policy sequences deal disclosure ahead of GPU-lending caps (highest BCR) & Likely ($\sim$70\%) & Medium & Benefit--cost rank reversal (Sec.~\ref{sec:policy}) \\
+P8 & Specific calendar date of repricing onset & Unassigned (---) & Low & Excluded by structural design \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+Two features of Table~\ref{tab:registry} merit emphasis. First, Proposition P8 is deliberately unassigned: static equilibrium and network-clearing models identify structural fragility and loss topology, whereas exact onset dates depend on discrete stochastic catalysts (failed funding rounds, credit-spread jumps, or capex guidance revisions). Second, Proposition P2 is strictly \emph{conditional}: combining the assessed likelihood of a severe repricing (P1, $\sim$65\%) with the conditional loss ordering given a severe repricing (P2, $\sim$90\%) yields an unconditional joint likelihood near 60\% for a severe contraction led by Hardware losses. Figure~\ref{fig:01-system-fragility-at-a} summarizes the five-component systemic fragility index motivating P1: circularity scores 0.966 on a unit scale, lifting the ecosystem composite to 0.577 (``elevated'').
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{pred_fragility.png}
+\caption{Systemic fragility composite and constituent pillars. High round-trip circularity (0.966), critical-deal concentration (0.721), and single-node dependence (0.631) lift the five-pillar composite to 0.577 (``elevated'').}
+\label{fig:01-system-fragility-at-a}
+\end{figure}
+
+\subsection{Empirical Falsification Criteria}\label{sec:validation}
+Three observable empirical outcomes would refute the core propositions in Table~\ref{tab:registry}:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Falsification Test 1 (Organic monetization):} Frontier foundation-model laboratories convert private valuation marks into audited, positive-margin end-customer revenue at current capital scale without new round-trip vendor commitments (retires P1 and P5).
+  \item \textbf{Falsification Test 2 (Unstressed tranche absorption):} Disclosed milestone-contingent funding tranches ($\sim$\$60~billion) draw down on schedule across a full hardware-depreciation cycle without credit-spread widening or rating downgrades among infrastructure issuers (retires P1).
+  \item \textbf{Falsification Test 3 (Incidence rank reversal):} Re-estimated contractual exposures or an observed sectoral downturn generate larger absolute dollar impairments downstream than in merchant Hardware (refutes P2, the paper's highest-confidence structural claim).
+\end{itemize}
+
+\section{Empirical Measurement of Circular Capital}\label{sec:capital}
+Compiling primary SEC filings, credit disclosures, and verified corporate announcements through December 2026 identifies 17 binding circular-capital agreements totaling \$856.60~billion (\$1,369.53~billion across all 19 tracked ledger entries). Table~\ref{tab:01-largest-committed-circular-exposures} itemizes the principal exposures, led by \$430.40~billion in annualized committed GPU-procurement obligations and a \$105.00~billion NVIDIA credit-guarantee facility.
+
+\begin{table}[htbp]
+\centering
+\caption{Committed circular-capital ledger across the AI stack (December 2026 vintage, \$B).}
+\label{tab:01-largest-committed-circular-exposures}
+{\small
+\begin{tabular}{lr}
+\toprule
+Contractual Exposure / Counterparty Link & Committed Value (\$B) \\
+\midrule
+Aggregate multi-year GPU-supply commitments & 430.40 \\
+NVIDIA Ohio compute credit guarantee & 105.00 \\
+Lambda + Nscale committed compute procurement & 80.00 \\
+Fluidstack committed compute capacity & 50.00 \\
+SpaceX / xAI Colossus cluster commitment & 45.00 \\
+AWS--OpenAI multi-year cloud agreement & 38.00 \\
+Microsoft Azure--Anthropic compute purchase & 30.00 \\
+CoreWeave--Meta committed compute contract & 14.20 \\
+Microsoft--OpenAI and Amazon--Anthropic tranches (\$13.00B each) & 26.00 \\
+Remaining 6 committed bilateral agreements & 38.00 \\
+\midrule
+\textbf{Committed circular exposure (17 binding edges)} & \textbf{856.60} \\
+Excluded memo items (prospective \$500.00B MOU + \$12.93B M\&A) & 512.93 \\
+\textbf{Total tracked ledger (19 rows)} & \textbf{1,369.53} \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+Strict accounting discipline governs the boundary between committed exposure and tracked memorandum items (Figure~\ref{fig:03-booked-frame-by-exposure}). Disclosed but milestone-contingent tranches --- Google's \$30~billion, Amazon's \$20~billion, and NVIDIA's up-to-\$10~billion conditional commitments --- remain excluded until drawn, alongside non-binding decade-horizon spend targets, a prospective \$500~billion six-platform memorandum-of-understanding facility, and NVIDIA's \$12.93~billion Hugging Face acquisition (an outright control transaction carrying no reciprocal compute-purchase obligation). Within the \$856.60~billion committed perimeter, binding procurement obligations represent 81.7\% (\$699.6~billion), credit guarantees 12.3\% (\$105.0~billion), and circular equity stakes 6.1\% (\$52.0~billion). Because procurement commitments propagate at face value under counterparty distress while credit guarantees activate nonlinearly upon default, severe tail losses travel primarily through unpaid compute obligations and guarantee triggers rather than equity markdowns.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth,height=0.33\textheight,keepaspectratio]{pred_layer_composition.png}
+\caption{Accounting perimeter of the circular-capital ledger (Table~\ref{tab:01-largest-committed-circular-exposures}). Panel~(a) disaggregates the \$856.60B committed total into binding procurement (\$699.6B, 81.7\%), credit guarantees (\$105.0B, 12.3\%), and equity (\$52.0B, 6.1\%). Panel~(b) records unbooked prospective and vertical-integration items (\$512.93B) excluded from all loss calculations.}
+\label{fig:03-booked-frame-by-exposure}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\textwidth,height=0.36\textheight,keepaspectratio]{figure_14.png}
+\caption{Directed circular-dependency network and node vulnerability scores. Arrows point from dependent buyer to upstream provider; Foundation Models sit at the receiving end of circular funding flows, whereas Hardware anchors upstream physical supply.}
+\label{fig:01-the-fatesharing-machine-directed}
+\end{figure}
+
+Figures~\ref{fig:01-the-fatesharing-machine-directed} and \ref{fig:02-market-size-and-concentration} reveal why shocks cannot dissipate across a competitive periphery. On \$1,217.2~billion of baseline 2026 ecosystem revenue, the cross-stack composition HHI reaches 3,904 --- well above both the 2,500 (2010) and 1,800 (2023) DOJ/FTC high-concentration thresholds --- with Hardware (2,068 points, 53.0\% of the index) and Cloud Providers (1,728 points, 44.3\%) accounting for 97.3\% of cross-stack concentration. Disaggregating concentration \emph{within} each layer rules out internal competitive buffering: every archetype independently screens as highly concentrated (within-layer HHI 2,693--4,867), led by Foundation Models (4,867; Anthropic 56.1\% revenue share within the tracked cohort) and Hardware (4,647; NVIDIA 65.3\%), followed by LLM Wrappers (2,964; ServiceNow 43.9\%) and Cloud Providers (2,693; AWS 36.4\%).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth,height=0.46\textheight,keepaspectratio]{figure_3.png}
+\caption{Ecosystem revenue scale, concentration, and market shares. Panel~(a) contrasts 2026 baseline revenues against diminishing-growth 2030 projections; Panel~(b) decomposes the 3,904 cross-layer HHI against DOJ/FTC thresholds; Panel~(c) reports 2026 revenue shares.}
+\label{fig:02-market-size-and-concentration}
+\end{figure}
+
+\section{Strategic Interaction and Welfare Analysis}\label{sec:games}
+
+\subsection{Bilateral Normal-Form Equilibria and the Infrastructure Bottleneck}\label{sec:core}
+We model strategic interaction across all $\binom{4}{2} = 6$ pairwise vertical interfaces as $2\times 2$ normal-form games in which observed 2026 revenues anchor the mutual-enclosure baseline, joint openness expands bilateral surplus in proportion to cost efficiency and shared circularity, and unilateral deviation payoffs reflect margin-derived temptation gains and circularity-derived hold-up exposure. Table~\ref{tab:02-all-six-games-stable} reports each game's focal pure-strategy Nash welfare, joint-maximizing welfare, trapped bilateral surplus, and the minimum Kaldor--Hicks side payment required to induce voluntary transition to the joint maximum; Figure~\ref{fig:06-all-six-pairwise-standoffs} displays all six solved matrices.
+
+\begin{table}[htbp]
+\centering
+\caption{Solved bilateral normal-form games: focal Nash welfare, joint-surplus maximum, trapped bilateral surplus, and required Kaldor--Hicks compensating transfer (\$B).}
+\label{tab:02-all-six-games-stable}
+{\small
+\begin{tabular}{lcccc}
+\toprule
+Game & Focal Nash & Joint Max & Trapped Surplus & Minimum Transfer \\
+\midrule
+HW--Cloud & 1,238.6 & 1,246.9 & 8.3 & 74.7 (HW to Cloud) \\
+HW--Foundation & 779.2 & 855.5 & 76.3 & 13.2 (HW to FM) \\
+HW--Wrappers & 701.9 & 787.2 & 85.3 & 8.8 (HW to Wrappers) \\
+Cloud--Foundation & 725.1 & 790.1 & 65.0 & 13.2 (Cloud to FM) \\
+Cloud--Wrappers & 650.0 & 723.9 & 73.9 & 8.8 (Cloud to Wrappers) \\
+FM--Wrappers & 157.7 & 195.3 & 37.6 & 0.0 (strict Pareto) \\
+\midrule
+\textbf{Diagnostic bilateral sum} & & & \textbf{346.4} & \textbf{118.7} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\footnotesize\textit{Notes:} Because each archetype participates in three bilateral pairs, the \$346.4B diagnostic sum multi-counts shared revenue bases; aggregate policy evaluation uses the non-overlapping \$259.87B top-down deadweight-loss bound.
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.85\textheight,keepaspectratio]{figure_5.png}
+\caption{Solved $2\times 2$ normal-form payoff matrices across all six vertical interfaces (\$B). Solid orange borders denote pure-strategy Nash equilibria (with focal Harsanyi--Selten selections tagged); dashed green borders denote joint-surplus maxima; stars ($\star$) mark unilateral best responses.}
+\label{fig:06-all-six-pairwise-standoffs}
+\end{figure}
+
+Three analytical results emerge from Table~\ref{tab:02-all-six-games-stable} and Figure~\ref{fig:07-the-core-game-up}. First, only the downstream Foundation Models--LLM Wrappers interaction constitutes a strict Prisoner's Dilemma in which mutual openness Pareto-dominates the Nash equilibrium with zero side transfer (\$37.6~billion trapped). The other five interfaces exhibit \emph{distributive obstruction}: moving from the focal Nash equilibrium to the joint-surplus maximum is a Kaldor--Hicks improvement requiring \$118.7~billion in gross upstream-to-downstream compensating transfers. Second, the core Hardware--Cloud Providers game takes a Chicken (Hawk--Dove) structure admitting two Pareto-incomparable pure equilibria --- $(\text{Open Access}, \text{Proprietary Stack})$ yielding $\$568.4\text{B} + \$670.3\text{B} = \$1,238.6\text{B}$ and $(\text{Walled Garden}, \text{Interoperable Stack})$ yielding $\$717.1\text{B} + \$522.6\text{B} = \$1,239.6\text{B}$ --- alongside a mixed equilibrium at $(0.819, 0.816)$. Harsanyi--Selten risk dominance selects $(\text{Open Access}, \text{Proprietary Stack})$ as focal, leaving \$8.31~billion uncaptured relative to joint openness (\$1,246.9~billion, 99.33\% bilateral efficiency) and imposing a \$74.7~billion transfer hurdle (a $9.0\times$ transfer-to-gain ratio, the steepest in the stack).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.45\textheight,keepaspectratio]{figure_6.png}
+\caption{Core Hardware--Cloud Providers game. Panel~(a) displays cell payoffs and equilibrium tags; Panel~(b) compares joint payoffs across the four strategy profiles, illustrating why unilateral deviation blocks joint openness (\$1,246.9B) absent a \$74.7B transfer.}
+\label{fig:07-the-core-game-up}
+\end{figure}
+
+Private Coasean bargaining fails to clear this \$74.7~billion hurdle for two microeconomic reasons. First, cloud operators face private information over economic GPU obsolescence (18--24 month frontier silicon cycles against 5-year accounting depreciation schedules), preventing frictionless pricing of long-term interoperability transfers. Second, extreme physical and temporal asset specificity creates classic bilateral hold-up \citep{klein1978,williamson1985}: once dedicated interconnect, cooling, and CUDA-optimized software layers are sunk, neither side can credibly commit ex ante not to expropriate quasi-rents ex post without vertical integration or formal credit wraps.
+
+Cooperative and perturbation diagnostics reinforce this non-cooperative diagnosis. In the four-player superadditive cooperative game (Figure~\ref{fig:04-cooperative-benchmark-shapley-values}), exact Shapley allocations lie strictly inside the Core and assign 43.0\% of grand-coalition value to Hardware (versus 45.5\% standalone revenue share) and 39.7\% to Cloud Providers (versus 41.6\%), whereas LLM Wrappers capture 5.7\% of cooperative value on a 3.0\% revenue share --- explaining why downstream layers free-ride on upstream infrastructure unless upstream incumbents transfer surplus. Across 100,000 log-normally perturbed Monte Carlo payoff draws per game (Figure~\ref{fig:05-equilibrium-stability-screen-table74}), four interfaces form high-persistence enclosure pockets ($\geq 80\%$ focal-Nash reproduction: Cloud--Wrappers 97.6\%, Hardware--Wrappers 97.4\%, Hardware--FM 81.6\%, Cloud--FM 81.3\%), while Hardware--Cloud (61.5\%) and FM--Wrappers (57.0\%) represent the more contestable margins.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.40\textheight,keepaspectratio]{figure_16.png}
+\caption{Cooperative Shapley value shares versus observed 2026 revenue shares. Upstream infrastructure layers earn slightly below their standalone revenue shares in cooperative surplus, whereas downstream application layers capture a positive cooperative premium (+2.6~pp).}
+\label{fig:04-cooperative-benchmark-shapley-values}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth,height=0.38\textheight,keepaspectratio]{pred_stability_pockets.png}
+\caption{Focal Nash equilibrium persistence across Monte Carlo payoff perturbations. Four of six interfaces reproduce their enclosure equilibrium in over 80\% of draws.}
+\label{fig:05-equilibrium-stability-screen-table74}
+\end{figure}
+
+Extending the static audit to infinite-horizon repeated interaction clarifies whether patience alone can sustain joint openness without transfers. Under unconditional Friedman grim-trigger reversion to the focal stage-game Nash equilibrium, cooperation is self-enforcing in \emph{only one of six} games --- Foundation Models--Wrappers ($\delta^* = 0.480$) --- because reverting to the focal asymmetric equilibrium rewards the downstream counterparty ($\delta^* = \infty$) in the other five pairs. Under Beno\^it--Krishna player-specific subgame-perfect punishment (reverting to each deviator's worst pure stage-game equilibrium), the three Chicken games become theoretically sustainable if players coordinate on equilibrium switching (Hardware--Cloud at $\delta^* = 0.506$; Hardware--Wrappers and Cloud--Wrappers at $\delta^* = 0.456$). However, the two asymmetric-dominance Foundation-Model infrastructure games (Hardware--FM and Cloud--FM) admit a \emph{unique} stage-game Nash equilibrium that strictly benefits the model lab over joint cooperation ($\delta^* = \infty$ under every pure stage-game Nash punishment), proving that patience cannot substitute for explicit transfers or regulatory intervention at the frontier-model interface.
+
+\subsection{Allocative Deadweight Loss Decomposition}\label{sec:welfare}
+Benchmarked against a top-down potential welfare envelope of \$1,477.07~billion (calibrated at a market-implied deadweight-loss rate of 17.59\% on \$1,217.20~billion observed Nash welfare), strategic non-cooperation generates \$259.87~billion in aggregate deadweight loss (82.41\% allocative efficiency). Table~\ref{tab:04-waste-by-source-b} and Figure~\ref{fig:02-stuck-versus-bestjoint-outcomes} decompose this distortion across five canonical industrial-organization channels. Customer switching costs and proprietary lock-in constitute the single largest welfare loss (\$77.81~billion, 29.9\%), followed by R\&D duplication and innovation distortion (\$58.35~billion, 22.5\%), bilateral coordination failures (\$52.44~billion, 20.2\%), quality degradation (\$38.90~billion, 15.0\%), and monopoly pricing markups (\$32.37~billion, 12.5\%). Elasticity-derived Lerner indices ($L = -1/\varepsilon$) confirm that upstream pricing power underpins the markup channel: Hardware exhibits a base Lerner index of 0.667 (200\% implied markup over marginal cost; sensitivity band 100--500\%) and Cloud Providers 0.556 (125\% markup; band 67--500\%), compared with 0.400 (67\%) for Foundation Models and 0.250 (33\%) for LLM Wrappers.
+
+\begin{table}[htbp]
+\centering
+\caption{Decomposition of aggregate allocative deadweight loss by economic distortion channel (\$B).}
+\label{tab:04-waste-by-source-b}
+{\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{7.5cm}@{}}
+\toprule
+Distortion Channel & Loss (\$B) & Share (\%) & Theoretical Mechanism and Empirical Anchor \\
+\midrule
+Switching costs (lock-in) & 77.81 & 29.9 & Proprietary APIs, CUDA/cloud data gravity \citep{klemperer1987,farrell2007} \\
+Innovation distortion & 58.35 & 22.5 & Duplicative frontier training, foreclosed R\&D \citep{aghion2005} \\
+Coordination failures & 52.44 & 20.2 & Incompatible standards across vertical pairs \citep{cooper1988} \\
+Quality degradation & 38.90 & 15.0 & Throttled interoperability and closed weights \citep{spence1975} \\
+Monopoly pricing & 32.37 & 12.5 & Upstream Lerner-implied markups (HW 200\%, Cloud 125\%) \citep{harberger1954} \\
+\midrule
+\textbf{Aggregate DWL} & \textbf{259.87} & \textbf{100.0} & \textbf{82.41\% allocative efficiency (\$1,217.20B vs.\ \$1,477.07B)} \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth,height=0.58\textheight,keepaspectratio]{figure_7.png}
+\caption{Equilibrium versus efficient welfare across bilateral games and aggregate deadweight-loss attribution. Panel~(a) plots Nash against joint-maximal welfare per game; Panel~(b) compares aggregate potential, Nash, and deadweight-loss totals; Panel~(c) ranks the five distortion channels; Panel~(d) reports bilateral efficiency ratios.}
+\label{fig:02-stuck-versus-bestjoint-outcomes}
+\end{figure}
+
+\section{Bubble Vulnerability, Burst Incidence, and Network Contagion}\label{sec:bubble}
+
+\subsection{Archetype Bubble-Vulnerability Indices}
+We index cross-sectional bubble-formation vulnerability via a scenario-calibrated logistic composite weighting circular-revenue exposure ($w_{\text{circ}} = 1.6$), capital-expenditure intensity ($w_{\text{capex}} = 0.9$), cross-stack HHI revenue share ($w_{\text{hhi}} = 0.7$), and median EV/Revenue valuation exuberance ($w_{\text{exub}} = 0.8$), with intercept $-1.2$ (Table~\ref{tab:06-bubblescore-driver-decomposition-logit} and Figure~\ref{fig:10-bubblecondition-scores-with-withinmodel}). Vulnerability peaks at \textbf{82.9\%} for Foundation Models (within-model $z \pm 0.4$ band 76.5--87.9), followed by \textbf{74.3\%} for Hardware (65.9--81.2), \textbf{55.0\%} for LLM Wrappers (45.0--64.6), and \textbf{52.8\%} for Cloud Providers (42.8--62.5). Hardware scores higher than Foundation Models on capex intensity (0.90 vs.\ 0.70) and HHI share (0.45 vs.\ 0.10), but ranks second because its circular-revenue exposure (0.40) is half that of frontier labs (0.80) and late-2026 semiconductor multiple compression moderates its exuberance input (0.62 vs.\ 1.00). Diversified non-AI revenues keep Cloud Providers' valuation-exuberance input at zero (0.00), placing hyperscale cloud below application wrappers.
+
+\begin{table}[htbp]
+\centering
+\caption{Logistic bubble-vulnerability covariate decomposition by archetype.}
+\label{tab:06-bubblescore-driver-decomposition-logit}
+{\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Archetype & Circular Exp. & Capex Int. & HHI Share & Exuberance & Score (\%) & Band ($z \pm 0.4$) \\
+\midrule
+Foundation Models & 0.80 & 0.70 & 0.10 & 1.00 & 82.9 & 76.5--87.9 \\
+Hardware & 0.40 & 0.90 & 0.45 & 0.62 & 74.3 & 65.9--81.2 \\
+LLM Wrappers & 0.25 & 0.20 & 0.03 & 1.00 & 55.0 & 45.0--64.6 \\
+Cloud Providers & 0.30 & 0.60 & 0.42 & 0.00 & 52.8 & 42.8--62.5 \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth,height=0.38\textheight,keepaspectratio]{pred_formation_bands.png}
+\caption{Scenario-calibrated bubble-vulnerability scores with within-model $z \pm 0.4$ robustness whiskers (Table~\ref{tab:06-bubblescore-driver-decomposition-logit}). Dense round-trip exposure and capex intensity separate Foundation Models (82.9\%) and Hardware (74.3\%) from LLM Wrappers (55.0\%) and Cloud Providers (52.8\%).}
+\label{fig:10-bubblecondition-scores-with-withinmodel}
+\end{figure}
+
+Three complementary exercises discipline these vulnerability scores. First, coordinate bisection identifies the breakdown frontier over which the baseline formation ranking holds exactly: circular-exposure weight is two-sidedly bounded within \AeightCirc{}, whereas capex intensity admits \AeightCapex{}, concentration share \AeightHhi{}, and exuberance \AeightExub{} ($-$ and $+$ denote intervals reaching the lower or upper boundary of the searched domain). Second, across 16 extreme one-at-a-time multipliers ($0.25\times, 0.5\times, 2\times, 4\times$), the battery records 8/16 formation-order matches and 16/16 burst-order matches, while 300 joint weight draws (seed 7) yield formation-order exact-match 61\% (mean Kendall $\tau=0.86$, with Foundation Models ranked first in 97\% of draws) and burst-order exact match 100\% ($\tau=1.00$, Hardware first in all 300 draws). Third, an independent five-pillar diagnostic averaging narrative tilt, multiple exuberance, and circular-hype intensity (Figure~\ref{fig:12-fivepillar-screen-table77-the}) likewise ranks Foundation Models highest at 0.753 (``Fragile bubble''), ahead of Cloud Providers (0.333, ``Boom''), Wrappers (0.110), and Hardware (0.000). Adding an open-weights margin-compression shock ($w_{\text{open}} = 0.6$, Figure~\ref{fig:13-openweights-stress-scenario-validated}) elevates vulnerability in Foundation Models (82.9\% to 89.3\%) and Wrappers (55.0\% to 61.6\%) without altering the cross-layer ordering, as commoditized model weights still require merchant silicon for training and inference.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.34\textheight,keepaspectratio]{pred_five_pillar.png}
+\caption{Independent five-pillar vulnerability classification across cross-sectionally informative pillars, corroborating Foundation Models (0.753, ``Fragile bubble'') as the highest-vulnerability layer.}
+\label{fig:12-fivepillar-screen-table77-the}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth,height=0.38\textheight,keepaspectratio]{pred_open_weights.png}
+\caption{Open-weights margin-compression stress test ($w_{\text{open}} = 0.6$). Free frontier-grade weights compress downstream margins and steepen vulnerability scores while preserving the baseline rank ordering.}
+\label{fig:13-openweights-stress-scenario-validated}
+\end{figure}
+
+\subsection{Burst Loss Incidence, Hazard Horizon, and Macroeconomic Transmission}\label{sec:burst}
+While valuation vulnerability peaks downstream, severe balance-sheet losses concentrate upstream. Under our baseline severe contraction scenario --- 70\% impairment of circular capital paired with a 30\% AI capital-expenditure cut (versus 30\% impairment and a 10\% capex cut in the mild regime) --- dollar destruction reverses the hype ordering (Table~\ref{tab:08-severeburst-destruction-by-archetype} and Figure~\ref{fig:14-severe-vs-mild-burst}). Hardware absorbs \$154.98~billion (41.5\% of the \$373.12~billion first-round total), Cloud Providers \$112.01~billion (30.0\%), Foundation Models \$98.55~billion (26.4\%), and LLM Wrappers \$7.58~billion (2.0\%).
+
+\begin{table}[htbp]
+\centering
+\caption{Severe contraction and DebtRank second-round loss decomposition by archetype (\$B).}
+\label{tab:08-severeburst-destruction-by-archetype}
+{\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrc@{}}
+\toprule
+Archetype & Direct & 1-Rd Net. & 1-Rd Total & DebtRank Rd-2 & Cumulative & Rank \\
+\midrule
+Hardware & 154.98 & 0.00 & 154.98 & 2.55 & 157.53 & 1 \\
+Cloud Providers & 106.26 & 5.75 & 112.01 & 0.91 & 112.92 & 2 \\
+Foundation Models & 67.65 & 30.91 & 98.55 & 14.37 & 112.92 & 3 \\
+LLM Wrappers & 6.46 & 1.12 & 7.58 & 0.05 & 7.63 & 4 \\
+\midrule
+\textbf{Ecosystem total} & \textbf{335.35} & \textbf{37.78} & \textbf{373.12} & \textbf{17.88} & \textbf{391.00} & --- \\
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\footnotesize\textit{Notes:} Mild-regime first-round losses total \$159.9B (Hardware \$66.4B, Cloud \$48.0B, Foundation Models \$42.2B, Wrappers \$3.3B), scaling levels by $2.33\times$ without altering the rank order. DebtRank multiplier equals $(\$335.35\text{B} + \$17.88\text{B}) / \$335.35\text{B} = 1.053$.
+}
+\end{table}
+
+Disaggregating direct impairment from network propagation explains this inversion. Sitting at the upstream root of the directed supply graph, Hardware suffers 100\% direct contract and guarantee impairment (\$154.98~billion direct, \$0.00~billion first-round network) and controls 63.1\% of inbound stack dependencies on the gatekeeper index ahead of Cloud Providers at 32.9\% and Foundation Models at 3.9\% (Figure~\ref{fig:16-gatekeeper-shares-table72-who}). Conversely, Foundation Models absorb 81.8\% of first-round network contagion (\$30.91~billion of \$37.78~billion) and face an 81.6\% revenue contraction, compared with a 28.0\% revenue contraction (2.6\% of category market capitalization) for Hardware (Figure~\ref{fig:15-two-dimensions-of-pain}). Multiple-compression risk therefore concentrates downstream where revenue evaporates, whereas absolute dollar impairment concentrates upstream where physical capacity and credit guarantees reside.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth,height=0.38\textheight,keepaspectratio]{pred_burst_waterfall.png}
+\caption{First-round burst losses across severe (70\% circular impairment) and mild (30\% impairment) regimes (Table~\ref{tab:08-severeburst-destruction-by-archetype}). Severity scales aggregate losses by $2.33\times$ (\$373.1B vs.\ \$159.9B) while leaving the cross-layer ordering invariant.}
+\label{fig:14-severe-vs-mild-burst}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.38\textheight,keepaspectratio]{pred_equity_revenue_impact.png}
+\caption{Severe revenue contraction versus equity-value impairment by archetype (Table~\ref{tab:08-severeburst-destruction-by-archetype}), with marker area proportional to total dollar loss.}
+\label{fig:15-two-dimensions-of-pain}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.36\textheight,keepaspectratio]{pred_gatekeeper.png}
+\caption{Inbound ecosystem dependency shares (gatekeeper index). Hardware (63.1\%) and Cloud Providers (32.9\%) gate 96.1\% of internal stack procurement.}
+\label{fig:16-gatekeeper-shares-table72-who}
+\end{figure}
+
+\emph{Conditional hazard horizon.} Although Proposition P8 abstains from calendar-date forecasting, formation scores map into an illustrative maturity window under a constant quarterly hazard rate $h_i = p_i / \tau_0$, calibrated to a historical 12-quarter formation-to-burst lag ($\tau_0 = 12$, matching the approximate three-year buildout windows of 1999--2002 telecom and 2005--2008 structured credit) with median horizon $\ln(2)/h_i$ (Figure~\ref{fig:burst-timing-window}). Under comonotonic first-tipping ($h_{\text{sys}} = \max_i h_i$; independent lower bound $\sum_i h_i$ implies 3.1 quarters), the system clock yields a median of 10.0 quarters from December 2026 (Q2'29), governed by Foundation Models, followed by Hardware at 11.2 quarters (Q3'29), LLM Wrappers at 15.1 quarters (Q3'30), and Cloud Providers at 15.8 quarters (Q4'30). Varying $\tau_0 \in [8, 20]$ quarters spans Q3'28--Q1'31. When optional weekly market-price history is supplied to condition the base clock on credit tripwires (+1 quarter calm-credit adjustment when credit remains quiescent), the bridge yields a conditional call at a median of 11.0 quarters (Q3'29; window Q4'28--Q2'31), spanning 10.0Q without calm credit to 12.0Q (Q4'29) under double credit.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth,height=0.38\textheight,keepaspectratio]{pred_timing_window.png}
+\caption{Hazard-implied maturity windows from the December 2026 baseline. Colored bars span the 8--20 quarter lag sensitivity ($\tau_0$), white insets denote within-model formation bands, and black diamonds mark the 12-quarter base-lag median.}
+\label{fig:burst-timing-window}
+\end{figure}
+
+\IfFileExists{../figures/pred_timing_call.png}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.36\textheight,keepaspectratio]{pred_timing_call.png}
+\caption{Conditional horizon bridge from the 10.0-quarter hazard base to the 11.0-quarter conditional call.}
+\label{fig:timing-conditional-call}
+\end{figure}%
+}{}
+
+\emph{Macroeconomic and household-wealth transmission.} Calibrated against BEA Q3 2026 Second Estimate U.S.\ nominal GDP of \$33,056.2~billion \citep{bea2026} without Keynesian fiscal multipliers, first-round contraction transmits through two channels (Figure~\ref{fig:17-gdp-transmission-stacked-canceled}): direct AI capital-expenditure retrenchment across the \$735.0~billion 2026 Big Four capex base (\$220.5~billion severe; \$73.5~billion mild) and household equity-wealth consumption drag evaluated at a 0.04 marginal propensity to consume (\$14.9~billion severe; \$6.4~billion mild) following \citet{carroll2011} and \citet{chodorowreich2021}. Combined U.S.\ output loss reaches \$235.4~billion (0.712\% of GDP) in the severe state and \$79.9~billion (0.242\%) in the mild state, with capital expenditure accounting for 93.7\% of severe drag. Disaggregating household equity ownership across defined-contribution retirement cohorts (calibrated to \$2.78~trillion in Big Tech equity held at a 32.7\% S\&P 500 index weight in December 2026 ICI retirement accounts) shows that quintile-specific wealth MPCs lower the aggregate consumption drag to \$4.7--5.5~billion while concentrating balance-sheet losses on near-retirement 401(k) and IRA holders. Applying the portable transmission rule ($\sim$\$4~billion wealth drag per \$100~billion of impaired equity plus local AI capex contraction, Figure~\ref{fig:03-portable-transmission-rule-applied}) across World Bank WDI 2025 baselines yields illustrative severe scenario drags of \$51.0~billion (0.241\% of GDP) in the European Union, \$62.0~billion (0.318\%) in China, \$17.4~billion (0.395\%) in Japan, and \$10.4~billion (0.547\%) in South Korea.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth,height=0.36\textheight,keepaspectratio]{pred_gdp_waterfall.png}
+\caption{U.S.\ macroeconomic GDP drag by transmission channel across mild (\$79.9B, 0.242\%) and severe (\$235.4B, 0.712\%) regimes.}
+\label{fig:17-gdp-transmission-stacked-canceled}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth,height=0.36\textheight,keepaspectratio]{pred_geography_bars.png}
+\caption{Cross-economy severe GDP-at-risk under the portable two-channel transmission rule. Only the United States (0.712\%) reflects a calibrated domestic estimate; non-U.S.\ bars represent illustrative 30\% capex-cut scenarios.}
+\label{fig:03-portable-transmission-rule-applied}
+\end{figure}
+
+\subsection{Multi-Round Contagion, Credit Pricing, and Scenario Regimes}\label{sec:contagion}\label{sec:scenarios}
+Iterating differential DebtRank clearing \citep{battiston2012} to convergence over the \$335.35~billion severe direct shock across the 17-edge committed exposure matrix adds \$17.88~billion in multi-round counterparty losses (Table~\ref{tab:08-severeburst-destruction-by-archetype} and Figure~\ref{fig:18-cascade-accounting-stacked-4783b}), concentrated in Foundation Models (\$14.37~billion, 80.4\% of second-round distress) and Hardware (\$2.55~billion, 14.3\%). The resulting 1.053 contagion multiplier remains close to unity only because hyperscale cloud and merchant silicon incumbents enter stress with thick equity market-capitalization buffers; homogeneous GPU collateral subject to correlated fire-sale liquidation \citep{shleifer1992} represents the primary nonlinear tail risk outside linear DebtRank clearing.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{pred_cascade_stack.png}
+\caption{Direct severe losses (\$335.3B) plus converged DebtRank second-round reverberation (\$17.9B, multiplier 1.053; \$353.2B combined before the \$37.8B first-round procurement pass-through itemized in Table~\ref{tab:08-severeburst-destruction-by-archetype}).}
+\label{fig:18-cascade-accounting-stacked-4783b}
+\end{figure}
+
+Fixed-income markets have decisively repriced this leverage channel between September and December 2026 (Table~\ref{tab:10-credit-tripwires-september-2026}): on December~4, 2026, Oracle's five-year CDS surged to an all-time record 384.87~bp (implying a 6.41\% flat annual default hazard at 40\% recovery, up from 215~bp in September) alongside its S\&P/Moody's BBB$-$ rating, an \$18~billion single-day bond sale, and 16--18\% distressed yields on CoreWeave's 2031 notes, set against a \$570~billion 2026 sector debt pipeline equal to $0.78\times$ annual Big Four capex (\$735.0~billion). Table~\ref{tab:14-scenario-ledger-b-unless} summarizes how pre-stress conversion of the \$60~billion in conditional tranches would expand the committed ledger to \$916.6~billion, scaling severe first-round losses by 7.0\% to \$399.2~billion and U.S.\ GDP drag to \$251.9~billion (0.762\%).
+
+\begin{table}[htbp]
+\centering
+\caption{Credit-market pricing indicators and leverage watchlist (December 2026 vintage).}
+\label{tab:10-credit-tripwires-september-2026}
+{\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.8cm}@{}}
+\toprule
+Credit Indicator & Observed December 2026 Reading \\
+\midrule
+Oracle 5-year senior CDS spread & 384.87 bp (all-time record infrastructure print, Dec 4, 2026) \\
+Implied flat annual default hazard & 6.41\%/yr (evaluated at 40\% recovery rate) \\
+Oracle long-term credit rating & BBB$-$ (downgraded to lowest investment-grade rung) \\
+2026 AI infrastructure debt pipeline & \$570.0B ($0.78\times$ \$735.0B annual Big Four AI capex) \\
+Model-implied credit watchlist order & Hardware $\to$ Cloud Providers $\to$ Foundation Models $\to$ Wrappers \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Macro-financial scenario ledger across mild, severe, and conditional-activation regimes (\$B).}
+\label{tab:14-scenario-ledger-b-unless}
+{\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Scenario Regime & Committed & 1-Rd Loss & DebtRank Rd-2 & U.S.\ GDP Drag & GDP Share \\
+\midrule
+Mild adjustment & 856.6 & 159.9 & n/a & 79.9 & 0.242\% \\
+Severe contraction (baseline) & 856.6 & 373.1 & 17.9 & 235.4 & 0.712\% \\
+Conditional activation + severe & 916.6 & 399.2 & 19.2 (scaled) & 251.9 & 0.762\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\footnotesize\textit{Notes:} Conditional-activation entries scale severe baseline losses proportionally by $916.6 / 856.6 = 1.070$ upon full drawdown of disclosed conditional tranches prior to distress.
+}
+\end{table}
+
+\section{Global Sensitivity and Parameter Identification}\label{sec:robustness}
+To verify that our ordinal findings do not rest on knife-edge parameterization, we subject both the game-theoretic equilibria and the bubble-incidence modules to a five-part statistical robustness battery (Table~\ref{tab:12-robustness-ledger-what-each}). Geweke split-window stationarity tests with Holm--Bonferroni multiplicity correction confirm sampler convergence across Monte Carlo chains, while full-sample replications across independent random seeds reproduce every game's simulated deadweight-loss mean within pooled standard-error tolerances (Figure~\ref{fig:19-monte-carlo-convergence-reproduction}). Across 2.5\%, 5\%, and 10\% log-normal payoff-perturbation scales, cross-game deadweight-loss rankings remain invariant, with the core Hardware--Cloud focal equilibrium reproducing in 61.5\% of baseline draws.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of parameter-perturbation, Monte Carlo, and global sensitivity audits.}
+\label{tab:12-robustness-ledger-what-each}
+{\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+Diagnostic Battery & Burst Loss Hierarchy & Vulnerability Formation Hierarchy \\
+\midrule
+16 one-at-a-time extremes ($0.25\times$--$4\times$) & 16/16 exact (Hardware first in all runs) & 8/16 exact ($\tau$ positive throughout) \\
+300 joint weight perturbations (seed 7) & 100\% exact agreement ($\tau = 1.00$) & 61\% exact ($\tau = 0.86$; FM first in 97\%) \\
+Independent multi-seed replications & Replicates within $<3$ pooled SE & Replicates identically \\
+Payoff noise screens ($\sigma \in \{2.5, 5, 10\}\%$) & Cross-game loss ranks preserved (61.5\% core NE) & Confidence bands widen; top tier stable \\
+Sobol / Saltelli decomposition ($N = 2{,}048$) & Upstream scale $S_T = 0.58$; circularity $S_T = 0.35$ & Scale and circularity co-drive trapped surplus \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth,height=0.40\textheight,keepaspectratio]{figure_8.png}
+\caption{Monte Carlo convergence diagnostics across 100,000 perturbed draws: running mean stabilization and split-half consistency.}
+\label{fig:19-monte-carlo-convergence-reproduction}
+\end{figure}
+
+Variance-based Sobol decomposition using the Jansen total-order estimator ($N = 2{,}048$ scrambled quasi-random base points, 500 bootstrap resamples over $\pm 20\%$ primitive hypercubes; Figure~\ref{fig:20-saltelli-sensitivity-decomposition-shared}) demonstrates that upstream Hardware revenue scale ($S_T = 0.58$) and shared circular dependency ($S_T = 0.35$) jointly explain virtually all variance in core-game deadweight loss, with total-order indices substantially exceeding first-order indices due to discrete equilibrium-switching interactions. Re-estimating the identical Jansen/Sobol decomposition on the largest trapped pairs in our two historical validation frames yields the exact same two-factor signature: holder revenue ($S_T = 0.82$) plus shared circularity ($S_T = 0.18$) in 2008 U.S.\ mortgages (Figure~\ref{fig:41b-backtest-saltelli}), and incumbent carrier revenue ($S_T = 0.83$) plus shared circularity ($S_T = 0.18$) in 2001 telecommunications equipment (Figure~\ref{fig:46b-telecom-saltelli}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.42\textheight,keepaspectratio]{figure_10.png}
+\caption{Saltelli global variance decomposition of core-game deadweight loss, contrasting first-order ($S_1$) and total-order ($S_T$) Sobol indices with 95\% bootstrap confidence intervals.}
+\label{fig:20-saltelli-sensitivity-decomposition-shared}
+\end{figure}
+
+\section{Out-of-Sample Historical Validation: 2008 Mortgages and 2001 Telecom}\label{sec:backtest}
+Historical analogies persuade only when tested quantitatively. Rather than relying on narrative parallels, we execute the unmodified core model classes on pre-crisis empirical frames from two canonical round-trip financing episodes --- the 2007--2008 U.S.\ subprime mortgage crisis and the 1998--2002 telecommunications vendor-financing collapse --- grading pre-registered structural hypotheses against realized crisis outcomes.
+
+\subsection{The 2007--2008 U.S.\ Mortgage System}
+The pre-2008 structured-credit boom coupled homogeneous collateral (subprime mortgages pooled into $\sim$\$1.0~trillion of private-label MBS on $\sim$\$600~billion/year of originations) with concentrated credit-default guarantees (AIG Financial Products' $>$\$400--527~billion CDS book and monoline wraps). We populate four 2006 pre-crisis archetypes from audited 10-K filings, annual reports, and federal agency archives: \emph{Originators} (\$15.5~billion net revenue across Countrywide, New Century, and Ameriquest), \emph{Securitizers} (\$134.2~billion across Goldman Sachs, Morgan Stanley, Merrill Lynch, Lehman Brothers, and Bear Stearns), \emph{Investors} (\$186.8~billion across Citigroup, Bank of America, Fannie Mae, and Freddie Mac), and \emph{Guarantors} (\$117.1~billion across AIG and monoline insurers), benchmarked against 2007 U.S.\ GDP (\$14.48~trillion), $-\$13$~trillion household net-worth loss, \$187.5~billion FHFA GSE draws, and \$182~billion peak AIG assistance. Two deliberate modeling constraints make this backtest conservative: 2006 financial-intermediary EV/Revenue multiples were flat ($2.5\times$--$5.0\times$, forcing formation scores to rank purely on circular deal exposure rather than valuation exuberance), and one-round network clearing only partially captures off-balance-sheet CDS protection written by Guarantors.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{backtest_2008.png}
+\caption{Out-of-sample 2007--2008 U.S.\ mortgage backtest using 2006 pre-crisis inputs. Panel~(a) shows vulnerability peaking where securitization flows are densest (Investors 74.2\%, Securitizers 70.8\%); Panel~(b) recovers the holder-first severe dollar loss ordering (Investors \$186.8B).}
+\label{fig:35-backtest-the-machine}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth,height=0.36\textheight,keepaspectratio]{backtest_gdp_channels.png}
+\caption{Two-channel macroeconomic transmission comparison: AI's modeled contraction is capex-led (\$220.5B capex vs.\ \$14.9B wealth), whereas 2008 was household-wealth-led ($\sim$\$520B wealth vs.\ $\sim$\$400B residential investment).}
+\label{fig:36-same-two-channels}
+\end{figure}
+
+Executed blind on 2006--2007 data, the model passes 11 of 12 graded structural checks (with 2 stylized GDP calibration memos and 1 conservative dollar-level miss; Tables~\ref{tab:35-backtest-verdict-four} and \ref{tab:42-predicted-vs-actual}). All six bilateral games across the originate-to-distribute chain lock into inefficient equilibria trapping \$51.2~billion (led by Originators--Investors at \$20.4~billion; Figure~\ref{fig:42-payoff-matrices}), with 87.7\% mean Monte Carlo equilibrium persistence and 100\% joint-draw burst-order stability. Crucially, the model reproduces the historical crossing between \emph{first-to-fail} and \emph{largest dollar loser}: Originators score least stable (0.319, matching New Century's April 2007 bankruptcy; Figure~\ref{fig:39-backtest-stability-method}), whereas balance-sheet Investors absorb the largest dollar impairment (\$186.8~billion modeled vs.\ $\sim$\$690~billion realized GSE draws and bank writedowns; Spearman $\rho = 0.80$, Figure~\ref{fig:38-backtest-rank-validation}). Moreover, the policy module ranks collateral lending caps first (BCR 47.8) and deal disclosure second (29.9), recovering ex ante the risk-retention (\S941) and reporting pillars enacted ex post in Dodd--Frank. The single rank swap between Securitizers (\$134.2~billion) and Guarantors (\$61.5~billion vs.\ AIG's \$182~billion rescue) diagnoses an explicit boundary of one-round clearing: contingent credit wraps understate tail guarantor losses, implying that modeled losses on NVIDIA's \$105~billion guarantee node represent a conservative lower bound.
+
+\begin{table}[htbp]
+\centering
+\caption{Out-of-sample 2008 U.S.\ mortgage backtest scorecard (11 PASS, 1 FAIL, 2 INFO calibration memos).}
+\label{tab:35-backtest-verdict-four}
+{\small
+\begin{tabular}{@{}lcp{8.2cm}@{}}
+\toprule
+Pre-Registered Test & Grade & Out-of-Sample Model Finding \\
+\midrule
+T1: Formation top-2 layers & PASS & Investors (74.2\%) and Securitizers (70.8\%) rank highest on circular MBS flow \\
+T2: Burst loss head \& tail & PASS & Investors first (\$186.8B), Originators last (\$15.5B); middle pair swapped \\
+T3: Network loss share $>$ AI & PASS & 31.0\% network share vs.\ 10.1\% in AI (thin dealer buffers amplify propagation) \\
+T4: Least stable layer & PASS & Originators (0.319), matching April 2007 subprime lender failures \\
+T5: Wealth $>$ capex GDP drag & INFO & Stylized benchmark: $\sim$\$520B wealth drag exceeds $\sim$\$400B residential capex fall \\
+T6: Saltelli circularity $S_T \geq 0.15$ & PASS & Shared circularity $S_T = 0.18$ alongside Investors revenue $S_T = 0.82$ \\
+G1: Stuck securitization chain & PASS & All 6/6 bilateral games trapped (\$51.2B bilateral sum; \$96.9B top-down DWL) \\
+G2: Mean NE persistence $\geq 60\%$ & PASS & 87.7\% mean Nash reproduction across 20,000 Monte Carlo draws \\
+G3: System HHI $> 2{,}500$ & PASS & HHI = 3,249 (highly concentrated, matching AI's 3,904 regime) \\
+G4: Joint-draw burst stability & PASS & 100\% burst-order agreement (92\% formation; OAT 16/16 burst, 14/16 formation) \\
+A0: Top BCR remedy archetype & PASS & Collateral lending caps rank first (BCR 47.8), matching Dodd--Frank risk retention \\
+A1: Spearman rank $\rho \geq 0.80$ & PASS & $\rho = 0.80$ ($n = 4$) between predicted and realized dollar-loss rankings \\
+A2: Head dollar loss in $0.3\times$--$3\times$ & FAIL & Modeled Investors loss (\$186.8B) is $0.27\times$ realized $\sim$\$690B (conservative miss) \\
+A3: GDP analog in $0.5\times$--$2\times$ & INFO & Two-channel analog is $1.46\times$ realized $\sim$\$630B peak-to-trough GDP contraction \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Predicted versus realized 2008 U.S.\ financial-sector losses by archetype (\$B).}
+\label{tab:42-predicted-vs-actual}
+{\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lc>{\raggedright\arraybackslash}p{7.1cm}c@{}}
+\toprule
+Archetype & Modeled (\$B) & Realized Crisis Benchmark (\$B) & Modeled / Realized \\
+\midrule
+Investors & 186.8 & $\sim$690 (FHFA GSE draws + bank writedowns) & $0.27\times$ \\
+Securitizers & 134.2 & $\sim$100+ (broker-dealer equity \& writedowns) & $\sim 1.3\times$ \\
+Guarantors & 61.5 & $\sim$182 (AIG federal assistance peak) & $0.34\times$ \\
+Originators & 15.5 & $\sim$30 (subprime lender failures \& distressed sales) & $\sim 0.5\times$ \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.85\textheight,keepaspectratio]{payoff_matrices_2008.png}
+\caption{Solved $2\times 2$ normal-form payoff matrices for the 2007--2008 U.S.\ mortgage system (\$B, 2006 revenues and margins). Every bilateral link diverges from joint surplus maximization, led by Originators--Investors (\$20.4B trapped).}
+\label{fig:42-payoff-matrices}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth,height=0.38\textheight,keepaspectratio]{backtest_rank_validation.png}
+\caption{Predicted versus realized 2008 dollar-loss ranks ($\rho = 0.80$). Head (Investors) and tail (Originators) match exactly; the Securitizers--Guarantors swap reflects unmodeled multi-round CDS clearing.}
+\label{fig:38-backtest-rank-validation}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth,height=0.36\textheight,keepaspectratio]{backtest_stability_compare.png}
+\caption{Pre-crisis structural stability scores in the 2026 AI stack versus the 2007 U.S.\ mortgage system, separating upstream balance-sheet holders from fragile downstream/originating nodes in both episodes.}
+\label{fig:39-backtest-stability-method}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.38\textheight,keepaspectratio]{backtest_saltelli.png}
+\caption{Sobol/Saltelli variance decomposition on the largest 2008 trapped game (Originators--Investors, \$20.4B DWL): Investors revenue ($S_T = 0.82$) and shared circularity ($S_T = 0.18$) co-drive trapped surplus.}
+\label{fig:41b-backtest-saltelli}
+\end{figure}
+
+\subsection{The 1998--2002 Telecommunications Equipment Cycle}\label{sec:telecom}
+The turn-of-the-century telecommunications boom represents the closest industrial analog to circular AI infrastructure procurement. Equipment manufacturers underwrote revenue growth by extending credit directly to competitive carriers --- including \$8.1~billion committed by Lucent, \$3.1~billion by Nortel (reaching 130\% of equipment cost), and \$2.4~billion by Cisco, with total supplier credit near \$25.6~billion across nine vendors by end-2000. When carrier demand stalled, vendor loans and equipment sales impaired simultaneously: 47 competitive local exchange carriers (CLECs) failed between 2000 and 2003, Global Crossing and WorldCom entered bankruptcy, over 85\% of long-haul fiber remained unlit, and peak-to-trough equity values fell 99\% at Nortel, 97\% at Lucent, and 89\% at Cisco, while economy-wide GDP drag remained moderate and sector-concentrated.
+
+Calibrating four 2000 pre-bust archetypes --- \emph{Vendors} (\$83.0~billion revenue), \emph{Incumbents} (\$221.0~billion), \emph{AltCarriers} (\$6.4~billion), and \emph{Financiers} (\$105.0~billion) --- yields 8 passes, 1 partial pass, 2 informative failures, and 1 calibration memo across 12 tests (Table~\ref{tab:44-telecom-verdict} and Figures~\ref{fig:43-telecom-overview}--\ref{fig:45-telecom-rank}). Formation vulnerability peaks at credit-dependent AltCarriers (83.2\%, stability score 0.316, matching 2001 CLEC bankruptcies) and Vendors (73.0\%), whereas severe dollar burst losses place Vendors first (\$82.2~billion) ahead of Incumbents (\$33.8~billion), Financiers (\$33.1~billion), and AltCarriers (\$6.4~billion), achieving Spearman $\rho = 0.80$ against realized equity/writedown losses and locking all 6/6 bilateral games (\$63.1~billion diagnostic bilateral sum; \$88.7~billion aggregate DWL). The two failed gates sharply delineate our model's scope: modeled Vendor impairment (\$82.2~billion) is only $0.09\times$ realized peak-to-trough market-capitalization destruction ($\sim$\$900~billion) because contract-impairment arithmetic excludes equity-multiple compression, and the narrow \$0.7~billion margin between Incumbents (\$33.8~billion) and Financiers (\$33.1~billion) lowers full four-layer joint-draw exact agreement to 47\% (14/16 OAT).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth,height=0.38\textheight,keepaspectratio]{telecom_overview.png}
+\caption{Out-of-sample 1998--2002 telecommunications backtest on 2000 inputs. Financed AltCarriers top vulnerability (83.2\%), whereas equipment Vendors absorb the largest severe dollar loss (\$82.2B).}
+\label{fig:43-telecom-overview}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.85\textheight,keepaspectratio]{payoff_matrices_telecom.png}
+\caption{Solved $2\times 2$ normal-form payoff matrices for the 1998--2002 telecommunications frame (\$B). All six bilateral links trap surplus across the vendor-credit chain, led by Incumbents--AltCarriers (\$26.7B).}
+\label{fig:46-telecom-payoff-matrices}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.38\textheight,keepaspectratio]{telecom_saltelli.png}
+\caption{Sobol/Saltelli variance decomposition on the largest 2001 telecom trapped pair (Incumbents--AltCarriers, \$26.7B DWL): Incumbents revenue ($S_T = 0.83$) and shared circularity ($S_T = 0.18$) govern variance.}
+\label{fig:46b-telecom-saltelli}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth,height=0.38\textheight,keepaspectratio]{telecom_rank.png}
+\caption{Predicted versus realized 2000--2002 telecommunications loss ranks (Spearman $\rho = 0.80$), recovering Vendors first and Incumbents second.}
+\label{fig:45-telecom-rank}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Out-of-sample 1998--2002 telecommunications backtest scorecard (8 PASS, 1 PARTIAL, 2 FAIL, 1 INFO).}
+\label{tab:44-telecom-verdict}
+{\small
+\begin{tabular}{@{}lcp{8.2cm}@{}}
+\toprule
+Pre-Registered Test & Grade & Out-of-Sample Model Finding \\
+\midrule
+U1: Formation top-2 layers & PASS & AltCarriers (83.2\%) and Vendors (73.0\%) lead on vendor-credit density \\
+U2: Burst loss head \& tail & PARTIAL & Vendors ranked 1st (\$82.2B); bottom pair (Financiers vs.\ AltCarriers) swapped \\
+U3: Network loss share $>$ AI & PASS & 25.8\% network share vs.\ 10.1\% in AI (vendor receivables fail with sales) \\
+U4: Least stable layer & PASS & AltCarriers (0.316), matching 2001 competitive-carrier defaults \\
+U5: Capex-led macro channel & INFO & Stylized benchmark: $\sim$\$100B nonresidential IT capex contraction \\
+U6: Saltelli circularity $S_T \geq 0.15$ & PASS & Shared circularity $S_T = 0.18$ alongside Incumbents revenue $S_T = 0.83$ \\
+G1: Stuck vendor-credit chain & PASS & All 6/6 bilateral games trapped (\$63.1B bilateral sum; \$88.7B aggregate DWL) \\
+G2: Mean NE persistence $\geq 60\%$ & PASS & 89.4\% mean Nash reproduction across 20,000 Monte Carlo draws \\
+G3: System HHI $> 2{,}500$ & PASS & HHI = 3,871 (closely matching AI's 3,904 concentration level) \\
+G4: Joint-draw burst $\geq 50\%$ & FAIL & 47\% exact 4-layer burst match due to \$33.8B vs.\ \$33.1B narrow mid-tier gap (OAT 14/16) \\
+A1: Spearman rank $\rho \geq 0.80$ & PASS & $\rho = 0.80$ ($n = 4$) against realized crisis loss hierarchy \\
+A2: Head dollar loss in $0.3\times$--$3\times$ & FAIL & Modeled Vendor loss (\$82.2B) is $0.09\times$ $\sim$\$900B market-cap drop (multiple compression) \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+\subsection{Cross-Epoch Synthesis and Structural Boundaries}
+Figure~\ref{fig:41-backtest-hhi-concentration} and Table~\ref{tab:45-three-way} synthesize all three capital cycles on a common analytical basis. Every episode exhibits high structural concentration (HHI $> 3{,}200$), 6/6 trapped bilateral games, identical top-two burst-mitigation policy rankings (collateral lending caps and deal disclosure), and exact recovery of both the earliest-failing fragile node and the primary dollar-loss absorber. At the same time, the comparison bounds macroeconomic alarmism: unlike 2008, the AI buildout is funded predominantly out of hyperscaler operating cash flows rather than leveraged household mortgages, lacks widespread underwriting fraud, and enters potential stress with thick equity buffers (10.1\% first-round network share and 1.053 DebtRank multiplier, versus 31.0\% network share and $-4.3\%$ GDP contraction in 2008). In macroeconomic transmission and balance-sheet topology, an AI repricing resembles 2001 telecommunications --- a severe, upstream-concentrated capital-goods and equity valuation adjustment --- unless debt-financed neocloud vehicles and contingent supplier guarantees (led by NVIDIA's \$105~billion guarantee nexus) become the marginal price-setting funding channel.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth,height=0.34\textheight,keepaspectratio]{backtest_hhi_compare.png}
+\caption{Cross-stack concentration (HHI) evaluated by the same market-structure analyzer across AI (2026: 3,904), U.S.\ mortgages (2007: 3,249), and telecommunications equipment (2000: 3,871).}
+\label{fig:41-backtest-hhi-concentration}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Structural and quantitative comparison across three round-trip capital cycles: AI (2026), U.S.\ mortgages (2007--2008), and telecommunications equipment (1998--2002).}
+\label{tab:45-three-way}
+{\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+Structural Dimension & AI Stack (2026) & U.S.\ Mortgages (2007--08) & Telecom Equipment (1998--02) \\
+\midrule
+Round-trip financing scale & \$856.6B committed compute & \$600B/yr subprime; $\sim$\$1T MBS & \$25.6B vendor credit \\
+Underlying collateral asset & Standardized GPU clusters & Residential MBS tranches & Long-haul dark fiber ($>85\%$ unlit) \\
+Credit-guarantee nexus & NVIDIA \$105B facility & AIG-FP \$400--527B CDS book & Vendor balance sheets (Nortel, Lucent) \\
+Cross-stack concentration (HHI) & 3,904 & 3,249 & 3,871 \\
+Trapped bilateral games & 6/6 (HW--Cloud core) & 6/6 (Orig.--Inv.\ largest) & 6/6 (Inc.--Alt.\ largest) \\
+Formation top-2 layers & Foundation Models (82.9\%), Hardware (74.3\%) & Investors (74.2\%), Securitizers (70.8\%) & AltCarriers (83.2\%), Vendors (73.0\%) \\
+Least stable / first to fail & Wrappers / Labs (down-rounds) & Originators (0.319; Apr 2007) & AltCarriers (0.316; 2001 CLECs) \\
+Rank-1 dollar loss absorber & Hardware (\$155.0B modeled) & Investors (\$186.8B mod.; $\sim$\$690B act.) & Vendors (\$82.2B mod.; $\sim$\$900B mcap) \\
+First-round network loss share & 10.1\% (DebtRank mult.\ 1.053) & 31.0\% (thin dealer capital) & 25.8\% (vendor-loan defaults) \\
+Joint-draw / ordinal validation & 100\% joint burst ($\tau = 1.00$) & 100\% joint; $\rho = 0.80$ vs.\ actual & 47\% joint (14/16 OAT); $\rho = 0.80$ \\
+Portfolio 95\% VaR / CVaR & $-26.2\%$ / $-35.5\%$ & $-26.6\%$ / $-35.4\%$ & Heavy-tailed sector drawdown \\
+Top-2 remedies by burst BCR & Lending caps (44.8), disclosure (28.0) & Lending caps (47.8), disclosure (29.9) & Lending caps, deal disclosure \\
+Macroeconomic channel \& cost & Capex-led (93.7\%); 0.712\% GDP (scenario) & Wealth-led ($-\$13$T); $-4.3\%$ GDP (actual) & Capex collapse; moderate sector drag \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+\section{Firm-Level Incidence, Catalyst Monitoring, and Risk Management}\label{sec:firms}
+
+\subsection{Firm-Level Valuation Triage and Loss Allocation}
+Expanding the four archetypes to 23 major public and private AI issuers links balance-sheet circularity to firm-level valuation resilience (Table~\ref{tab:15-valuation-screen-flagged-names} and Figure~\ref{fig:23-trailing-pe-log-scale}). On trailing P/E and EV/Revenue coverage, the valuation module screens 6 issuers Positive (NVIDIA at 15.6x trailing, Google Cloud parent Alphabet at 24.2x, Microsoft at 24.8x, AWS parent Amazon at 30.3x, Broadcom at 32.8x, and Oracle at 18.8x), 3 Negative (AMD at 80.9x, Marvell at 85.8x, and Palantir at 122.7x), and 14 Neutral. Diversified hyperscalers enter at consolidated parent market capitalization to avoid fabricating segment multiples, attributed-revenue business units (Google TPU, Meta Llama) are capped at Neutral, forward P/E is evaluated via the positive constant-margin adjustment $\text{P/E} / (1 + g)$, and GAAP loss-making or unattributed-margin issuers (Anthropic at \$1,450~billion following its November 2026 Nasdaq listing on \$67.8~billion Q3-annualized revenue; OpenAI at \$1,250~billion with $\sim -30\%$ operating margins; CoreWeave at \$25.5~billion; xAI at $124.9\times$ EV/Revenue inside SpaceX; Intel on negative GAAP earnings) carry N/A trailing P/E rather than fabricated multiples. These screen flags serve strictly as fundamental triage indicators, not investment recommendations.
+
+\begin{table}[htbp]
+\centering
+\caption{Firm-level valuation triage screen: Positive, Negative, and key flagged Neutral issuers (from 23-company universe).}
+\label{tab:15-valuation-screen-flagged-names}
+{\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrl>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+Company & Layer & Mkt.\ Cap (\$B) & Primary Multiple & Triage Screen \\
+\midrule
+NVIDIA & Hardware & 3,150 & 15.6x trailing P/E & Positive \\
+Google Cloud (Alphabet) & Cloud & 3,450 & 24.2x trailing P/E & Positive \\
+Microsoft & Cloud & 3,340 & 24.8x trailing P/E & Positive \\
+AWS (Amazon) & Cloud & 2,780 & 30.3x trailing P/E & Positive \\
+Broadcom & Hardware & 1,500 & 32.8x trailing P/E & Positive \\
+Oracle & Cloud & 310 & 18.8x trailing P/E & Positive (credit watch) \\
+AMD & Hardware & 698 & 80.9x trailing P/E & Negative \\
+Marvell & Hardware & 135 & 85.8x trailing P/E & Negative \\
+Palantir & Wrappers & 438 & 122.7x trailing P/E & Negative \\
+ServiceNow & Wrappers & 88 & 45.3x trailing P/E & Neutral (re-rated) \\
+Anthropic & Foundation & 1,450 & n/a (fenced margins) & Neutral (Nov 2026 IPO) \\
+OpenAI & Foundation & 1,250 & n/a ($\sim -30\%$ margin) & Neutral (guarantee link) \\
+xAI & Foundation & 250 & 124.9x EV/Revenue & Neutral (revenue multiple) \\
+Databricks & Wrappers & 190 & 659.7x trailing P/E & Neutral (private mark) \\
+CoreWeave & Cloud & 25.5 & n/a (loss-making) & Neutral (collateralized debt) \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth,height=0.40\textheight,keepaspectratio]{pred_valuation_scatter.png}
+\caption{Trailing P/E (log scale) versus circular-revenue dependency across profitable issuers, sized by market capitalization. Unprofitable or fenced-margin frontier labs (0.80 circularity, N/A trailing P/E) sit outside the plotted axes.}
+\label{fig:23-trailing-pe-log-scale}
+\end{figure}
+
+Allocating Table~\ref{tab:08-severeburst-destruction-by-archetype}'s first-round archetype losses across all 23 companies on two transparent bases --- market-capitalization pro-rata and attributed circular-deal flow from the 17 committed contracts --- pinpoints firm-level dollar exposure (Figure~\ref{fig:company-severe-losses}). Under severe contraction, NVIDIA midpoint \$117.1B (\$81.6~billion size basis; \$152.5~billion deal-flow basis) absorbs the overwhelming share of Hardware's deal-weighted losses, though high operating cash flows buffer solvency. Anthropic midpoint \$49.7B and OpenAI midpoint \$37.3B lead Foundation Models, while Microsoft Azure (\$32.3~billion midpoint) and AWS (\$30.0~billion) lead Cloud Providers. Acute balance-sheet concentration surfaces at leveraged neocloud intermediary Lambda Labs (\$23.6~billion midpoint exposure against a \$5.0~billion equity mark, implying a capped 100\% equity wipeout), whereas Broadcom (\$19.4~billion midpoint) and Google Cloud (\$19.4~billion) record \$0 on the committed circular-deal basis. Weighting severe and mild midpoint losses by each archetype's formation score as an upper-bound severe-state weight (Figure~\ref{fig:expected-losses-top10}) yields a consistent probability-weighted hierarchy: NVIDIA expected \$99.9B, Anthropic expected \$44.9B, and OpenAI expected \$33.7B rank first through third (all deal-flow-driven), followed by size-driven Microsoft Azure (\$23.6~billion) and AWS (\$21.9~billion), while Lambda Labs' expected \$17.2~billion loss remains more than triple its equity mark.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth,height=0.40\textheight,keepaspectratio]{pred_company_losses.png}
+\caption{Top-8 firm-level severe burst losses comparing market-capitalization pro-rata and committed circular-deal-flow allocation bases.}
+\label{fig:company-severe-losses}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth,height=0.42\textheight,keepaspectratio]{pred_expected_losses.png}
+\caption{Top-10 probability-weighted expected firm burst losses (\$B), with whiskers spanning mild-midpoint to severe-midpoint regimes.}
+\label{fig:expected-losses-top10}
+\end{figure}
+
+\subsection{Catalytic Indicators and Market-Implied Stress Gauges}\label{sec:triggers}
+Because equilibrium models identify structural fragility rather than trigger dates, Table~\ref{tab:13-trigger-watchlist-observable-current} orders five observable market tripwires by institutional proximity: (1) a down-round, extended tenor, or debt conversion at a frontier model laboratory; (2) expiration of the $\sim$\$60~billion in disclosed milestone-contingent cloud/silicon tranches without drawdown; (3) a refinancing failure or collateral-spread jump at a GPU-collateralized neocloud borrower; (4) credit-rating downgrades and CDS spread contagion spreading from Oracle along the model's burst order; and (5) coordinated downward revisions to the $\sim$\$735~billion 2026 hyperscaler capex guidance floor.
+
+\begin{table}[htbp]
+\centering
+\caption{Ordered catalytic indicator framework: observable market metrics and operational tripwires.}
+\label{tab:13-trigger-watchlist-observable-current}
+{\small
+\begin{tabular}{@{}cl>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+Order & Catalytic Channel & High-Frequency Observable & Operational Tripwire \\
+\midrule
+1 & Frontier-lab funding stress & Private round valuation, tenor, debt terms & Down-round, pulled raise, or debt conversion \\
+2 & Conditional tranche lapse & Milestone drawdown filings (\$60B unbooked) & Milestone deadline passes without drawdown \\
+3 & Neocloud refinancing failure & GPU-backed credit spreads and maturity rolls & Failed maturity roll or collateral haircut jump \\
+4 & Credit spread contagion & Single-name 5Y CDS and agency ratings & Second infrastructure issuer widens $>200$~bp \\
+5 & Hyperscaler capex retrenchment & Quarterly capex guidance across Big Four & Two or more hyperscalers cut guidance jointly \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+To cross-check balance-sheet fragility from public equity prices without sharing any covariates with the formation logit, our pipeline evaluates two econometric gauges whenever weekly price history is supplied: (i) a log-price quadratic convexity $t$-statistic over trailing 26-, 52-, and 78-week OLS windows (firing above $t = 2.0$), and (ii) a stated-weight crash-hazard index combining 52-week drawdown depth, duration below peak, and 13-week realized volatility scaled by trailing volatility terciles (capturing 44.9\% of $\geq 20\%$-drawdown SPY weeks over 2000--2026 in the top quintile, a 2.57x lift over the 20\% baseline). In historical validation, convexity fires strongly at both the March 2000 Nasdaq peak ($t = 9.9$) and October 2007 S\&P 500 peak ($t = 2.9$) while remaining negative ($-1.9$) in a quiet February 2025 control window; December 2026 readings cross-check equity price convexity against widening single-name infrastructure credit spreads. Log-periodic power-law (LPPL) specifications fail to converge reliably on the same series, and an L2-penalized logistic classifier ($C = 1.0$) trained out-of-sample underperforms fixed structural weights in forward walk-forward testing (0.15 vs 0.25 crash capture on 2007--2015 after 2000--2006 training) despite winning in reverse time (0.62 vs 0.56 on 2000--2006 after 2007+ training); because each crash regime overfits to its own historical profile, no ML upgrade ships and the transparent stated-weight hazard gauge is retained.
+
+\IfFileExists{../figures/pred_ml_horserace.png}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.36\textheight,keepaspectratio]{pred_ml_horserace.png}
+\caption{Out-of-sample crash-week capture comparing cross-era L2 logistic regression against fixed hazard weights.}
+\label{fig:ml-horserace-oos}
+\end{figure}%
+}{}
+
+\IfFileExists{../figures/pred_gauge_backtest.png}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.46\textheight,keepaspectratio]{pred_gauge_backtest.png}
+\caption{Log-price convexity $t$-statistics and regime-scaled crash-hazard scores across historical benchmarks and live indices.}
+\label{fig:price-gauges-backtest}
+\end{figure}%
+}{}
+
+\subsection{Institutional Portfolio and Prudential Risk Implications}\label{sec:portfolio}
+For institutional asset managers and bank risk committees, circular contracting alters standard diversification arithmetic. Simulating an equal-weighted ecosystem portfolio with dependency-linked return correlations (Figure~\ref{fig:05-diversification-arithmetic-tablea2-the}) yields a 10.7\% expected annual return at 22.3\% volatility (Sharpe ratio 0.26 above a 4.96\% risk-free rate) accompanied by severe left-tail skewness: 95\% Value-at-Risk reaches $-26.2\%$ and 95\% Conditional Value-at-Risk (CVaR) reaches $-35.5\%$. Relative-value pair trades long Hardware and short Cloud (or vice versa) hedge idiosyncratic execution in mild slowdowns but fail in severe contractions, where shared bilateral contracts impair both legs simultaneously. For secured lenders underwriting GPU-backed credit facilities, generic equipment-depreciation schedules understate wrong-way collateral risk: homogeneous accelerator clusters subject to supplier credit guarantees lose resale value precisely when stressed neocloud borrowers default simultaneously, warranting circularity-adjusted collateral haircuts, staggered debt maturities, and single-name concentration covenants.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth,height=0.40\textheight,keepaspectratio]{figure_15.png}
+\caption{Simulated ecosystem portfolio return distribution and left-tail risk metrics (mean 10.7\%, volatility 22.3\%, Sharpe 0.26, 95\% VaR $-26.2\%$, 95\% CVaR $-35.5\%$).}
+\label{fig:05-diversification-arithmetic-tablea2-the}
+\end{figure}
+
+\section{Optimal Policy Design and Sequencing}\label{sec:policy}
+We evaluate two distinct classes of regulatory instruments in Table~\ref{tab:16-remedies-combined}: macroprudential remedies denominated in expected severe burst-loss reduction (Panel~A; Figure~\ref{fig:24-burstdenominated-remedy-value-table713}) and competition/industrial-organization remedies denominated in annual allocative deadweight-loss reduction (Panel~B). Because the two denominators measure distinct economic objects --- stock balance-sheet impairment versus annual flow allocative inefficiency --- their benefit--cost ratios are complementary rather than directly interchangeable.
+
+\begin{table}[htbp]
+\centering
+\caption{Cost--benefit evaluation of financial-stability and competition policy instruments (\$B).}
+\label{tab:16-remedies-combined}
+{\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Policy Instrument & Gross Gain (\$B) & Cost (\$B) & Net Benefit (\$B) & Base BCR \\
+\midrule
+\multicolumn{5}{@{}l@{}}{\textit{Panel A: Macroprudential Burst-Mitigation Instruments (severe burst-loss basis)}} \\
+GPU-collateralized lending caps & 44.8 & 1.0 & 43.8 & 44.8 \\
+Mandatory circular-deal disclosure & 56.0 & 2.0 & 54.0 & 28.0 \\
+Combined stability package & 111.9 & 9.0 & 102.9 & 12.4 \\
+Strategic public compute reserve & 37.3 & 6.0 & 31.3 & 6.2 \\
+\midrule
+\multicolumn{5}{@{}l@{}}{\textit{Panel B: Competition and Allocative-Efficiency Instruments (annual DWL basis)}} \\
+Targeted antitrust enforcement & 65.0 & 2.0 & 63.0 & 32.5 \\
+Standardized API interoperability mandate & 91.0 & 5.0 & 86.0 & 18.2 \\
+Anonymized training-data sharing mandate & 46.8 & 3.0 & 43.8 & 15.6 \\
+Open-architecture innovation subsidies & 58.5 & 8.0 & 50.5 & 7.3 \\
+Combined competition intervention & 142.9 & 15.0 & 127.9 & 9.5 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\noindent\footnotesize\textit{Notes:} In Panel~B, deploying all four competition levers jointly recovers \$142.9B of DWL against \$261.2B in summed standalone reductions and \$179.4B under multiplicative independence, yielding a sub-additive synergy ratio of $0.797$.
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth,height=0.38\textheight,keepaspectratio]{pred_bubble_policy_bcr.png}
+\caption{Burst-denominated policy net benefits (\$B, base scenario) with conservative-to-optimistic uncertainty whiskers and base benefit--cost ratios (Table~\ref{tab:16-remedies-combined}, Panel~A).}
+\label{fig:24-burstdenominated-remedy-value-table713}
+\end{figure}
+
+Every individual instrument clears unity by a wide margin (break-even reduction rates sit an order of magnitude below baseline estimates), yet deploying all four competition remedies simultaneously recovers \$142.9~billion against a \$179.4~billion multiplicative-independence benchmark (synergy ratio 0.797), confirming second-best overlap \citep{lipsey1956}. Optimal regulatory design therefore sequences interventions by institutional prerequisite rather than stacking them simultaneously (Table~\ref{tab:policy-summary}):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Information and conduct transparency first:} Mandatory accounting and securities disclosure of round-trip equity-for-compute commitments and supplier credit guarantees (burst BCR 28.0; \$54.0~billion net benefit), paired with targeted antitrust scrutiny of exclusionary cloud-compute tying (DWL BCR 32.5). Although collateralized GPU-lending caps achieve a higher standalone ratio (44.8), prudential caps cannot bind off-balance-sheet obligations that disclosure rules have not yet brought onto the supervisory perimeter.
+  \item \textbf{Prudential leverage containment second:} Risk-retention and loan-to-value caps on homogeneous GPU-collateralized debt vehicles (burst BCR 44.8), curbing fire-sale amplification before conditional debt facilities scale.
+  \item \textbf{Structural lock-in reduction third:} Standardized cloud/orchestration API interoperability mandates (DWL BCR 18.2, delivering the largest single standalone allocative net benefit at \$86.0~billion by directly targeting the \$77.81~billion switching-cost distortion), implemented with technical standardization safeguards to avoid fragmented compliance regimes.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Optimal regulatory sequencing across financial-stability and competition authorities.}
+\label{tab:policy-summary}
+{\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.4cm}cc>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Sequenced Instrument & Primary Distortion Targeted & BCR (Burst) & BCR (DWL) & Lead Regulatory Authority \\
+\midrule
+\textbf{1. Circular-deal disclosure} & Round-trip opacity \& off-book guarantees & 28.0 & --- & SEC / FASB / FTC \\
+\textbf{2. GPU-lending caps} & Procyclical collateralized leverage & 44.8 & --- & Fed / OCC / FSOC / BIS \\
+\textbf{3. Antitrust enforcement} & Tying, exclusives \& Lerner-implied markups & --- & 32.5 & DOJ / FTC / EC DG COMP \\
+\textbf{4. API interoperability} & Switching costs \& platform lock-in & --- & 18.2 & FTC / NIST / EU DMA \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
+
+\section{Conclusion}\label{sec:conclusion}
+By mapping \$856.60~billion of committed circular contracts onto solved bilateral normal-form games and a multi-round DebtRank clearing network, this study demonstrates that financial fragility and loss incidence in the artificial-intelligence stack follow an inverted vertical topology. Strategic non-cooperation traps \$259.87~billion in annual allocative welfare (82.41\% efficiency), anchored by switching costs and asymmetric enclosure at the Hardware--Cloud core where GPU asset specificity obstructs private Coasean transfers. While valuation exuberance and bubble-formation vulnerability peak downstream among frontier model laboratories (82.9\%), binding procurement commitments and credit guarantees place severe balance-sheet dollar losses upstream on Hardware (\$155.0~billion) and Cloud Providers (\$112.0~billion) ahead of Foundation Models (\$98.6~billion) and LLM Wrappers (\$7.6~billion), transmitting an estimated \$235.4~billion U.S.\ GDP drag (0.712\%) primarily via capital-expenditure retrenchment.
+
+Three generalizable lessons emerge. First, \emph{contractual architecture dominates market sentiment}: when upstream suppliers finance downstream demand, binding procurement and guarantee covenants --- not valuation multiples --- dictate where losses crystallize, as confirmed out of sample on both 2006--2007 U.S.\ mortgage data and 2000 telecommunications vendor-financing data ($\rho = 0.80$). Second, \emph{disclosure precedes prudential restraint}: mandatory reporting of reciprocal compute-for-capital deals and off-balance-sheet guarantees (BCR 28.0) establishes the supervisory perimeter required for high-efficiency GPU-collateral lending caps (BCR 44.8) and targeted antitrust and interoperability remedies. Third, \emph{ordinal structure outlasts cardinal scale}: although dollar valuations will evolve across subsequent funding cycles, the cross-layer hierarchies governing burst incidence, allocative distortion, and policy efficiency are structural invariants of the underlying contracting graph.
+
+\section*{Data and Code Availability}
+All analytical modules, empirical tables, historical backtests, and publication figures are generated by a self-contained, deterministic Python replication pipeline publicly archived at \url{https://github.com/ranjithvijik/aires}. Executing \texttt{python3} \path{run_pipeline.py} from the repository root runs the complete topological build:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=2pt]
+  \item \emph{Core game-theoretic and contagion engine} (\path{ai_ecosystem_model.py}): generates numbered tables \path{tables/table_*.csv} (with \texttt{.tex} and \texttt{.xlsx} companions, including the 110-row validated inputs register in \path{table_8.6.csv}), core figures \path{figures/figure_1.png}--\path{figure_18.png}, and supplemental exhibits \path{figures/supplemental/s1_*.png}--\path{s5_*.png}.
+  \item \emph{Prediction, firm-level, and retirement ledgers} (\path{build_prediction_enhancement.py}, \path{build_retirement_exposure.py}): generates \path{tables/pred_A_scenario_ledger.csv} through \path{pred_M_ml_horserace.csv}, \path{tables/backtest/retirement_exposure.csv}, and \path{figures/pred_*.png} (when optional weekly market closes are supplied in \path{tables/price_history_weekly.csv}, price-gauge ledgers \path{pred_I}, \path{pred_J}, \path{pred_L}, and \path{pred_M} and their three exhibits build automatically; otherwise they skip cleanly).
+  \item \emph{Out-of-sample historical backtests and technical documentation} (\path{build_crisis_backtest.py}, \path{build_compare_2008_ai.py}, \path{build_technical_report.py}, \path{build_interactive_dashboard.py}, \path{build_prediction_artifacts.py}): produces \path{tables/backtest/*.csv}, \path{tables/compare_summary.csv}, companion technical report \path{AI_Ecosystem_Game_Theory_Technical_Report.docx}, interactive explorer \path{dashboard.html}, and standalone deliverables \path{AI_Bubble_Burst_Prediction_Report.docx} and \path{prediction.html}, verified by \path{test_ai_ecosystem_model.py} (global random seed 42; joint perturbation seed 7).
+\end{itemize}
+
+\renewcommand{\refname}{}
+\section*{References}
+\label{sec:references}
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrian(2026)]{imf2026}
+Adrian, T. (International Monetary Fund, Monetary and Capital Markets Department). (2026).
+Remarks on AI debt and leverage: major tech firms are ``starting to leverage up,'' with a potential maturity mismatch between physical-asset duration and financing duration (IMF Global Financial Stability communications).
+Available at \url{https://www.imf.org/en/Publications/GFSR}. Retrieved December~2026.
+
+\bibitem[Aghion et~al.(2005)]{aghion2005}
+Aghion, P., Bloom, N., Blundell, R., Griffith, R., \& Howitt, P. (2005).
+Competition and innovation: An inverted-U relationship.
+\emph{Quarterly Journal of Economics}, \emph{120}(2), 701--728.
+
+\bibitem[Agrawal et~al.(2018)]{agrawal2018}
+Agrawal, A., Gans, J., \& Goldfarb, A. (2018).
+\emph{Prediction machines: The simple economics of artificial intelligence}.
+Harvard Business Review Press.
+
+\bibitem[Agrawal et~al.(2019)]{agrawal2019}
+Agrawal, A., Gans, J., \& Goldfarb, A. (Eds.). (2019).
+\emph{The economics of artificial intelligence: An agenda}.
+University of Chicago Press.
+
+\bibitem[Baker(2019)]{baker2019}
+Baker, J.~B. (2019).
+\emph{The antitrust paradigm}.
+Harvard University Press.
+
+\bibitem[Bakos and Brynjolfsson(2000)]{bakos2000}
+Bakos, Y., \& Brynjolfsson, E. (2000).
+Bundling and competition on the Internet.
+\emph{Marketing Science}, \emph{19}(1), 63--82.
+
+\bibitem[Bank for International Settlements(2026)]{bis2026}
+Bank for International Settlements. (2026).
+\emph{Annual economic report 2026}, Chapter~I (``Progress and peril,'' published June~28, 2026; Graph~13 on circular AI financing).
+Available at \url{https://www.bis.org/publ/arpdf/ar2026e1.pdf}. Retrieved December~2026.
+
+\bibitem[Battiston et~al.(2012)]{battiston2012}
+Battiston, S., Puliga, M., Kaushik, R., Tasca, P., \& Caldarelli, G. (2012).
+DebtRank: Too central to fail? Financial networks, the FED and systemic risk.
+\emph{Scientific Reports}, \emph{2}, 541.
+
+\bibitem[Brynjolfsson et~al.(2021)]{brynjolfsson2021}
+Brynjolfsson, E., Rock, D., \& Syverson, C. (2021).
+The productivity J-curve.
+\emph{American Economic Journal: Macroeconomics}, \emph{13}(1), 333--372.
+
+\bibitem[Brynjolfsson et~al.(2025)]{brynjolfsson2025}
+Brynjolfsson, E., Li, D., \& Raymond, L.~R. (2025).
+Generative AI at work.
+\emph{Quarterly Journal of Economics}, \emph{140}(2), 889--942.
+
+\bibitem[Carroll et~al.(2011)]{carroll2011}
+Carroll, C.~D., Otsuka, M., \& Slacalek, J. (2011).
+How large are housing and financial wealth effects? A new approach.
+\emph{Journal of Money, Credit and Banking}, \emph{43}(1), 55--79.
+
+\bibitem[Chodorow-Reich et~al.(2021)]{chodorowreich2021}
+Chodorow-Reich, G., Nenov, P.~T., \& Simsek, A. (2021).
+Stock market wealth and the real economy: A local labor market approach.
+\emph{American Economic Review}, \emph{111}(5), 1613--1657.
+
+\bibitem[Congressional Budget Office(2022)]{cbo2022}
+Congressional Budget Office. (2022).
+Cost estimate for the CHIPS and Science Act (H.R.~4346, July~21, 2022).
+Available at \url{https://www.cbo.gov/system/files/2022-07/hr4346_chip.pdf}. Retrieved December~2026.
+
+\bibitem[Cooper and John(1988)]{cooper1988}
+Cooper, R., \& John, A. (1988).
+Coordinating coordination failures in Keynesian models.
+\emph{Quarterly Journal of Economics}, \emph{103}(3), 441--463.
+
+\bibitem[Cr\'emer et~al.(2019)]{cremer2019}
+Cr\'emer, J., de Montjoye, Y.-A., \& Schweitzer, H. (2019).
+\emph{Competition policy for the digital era}.
+European Commission, Directorate-General for Competition.
+Available at \url{https://data.europa.eu/doi/10.2763/407537}. Retrieved December~2026.
+
+\bibitem[Damodaran(2026)]{damodaran2026}
+Damodaran, A. (2026).
+Implied equity risk premium dataset, Stern School of Business, New York University (December 2026 implied ERP 4.62\%; end-2025 base 4.18\%).
+Available at \url{https://pages.stern.nyu.edu/~adamodar/}. Retrieved December~2026.
+
+\bibitem[David(1990)]{david1990}
+David, P.~A. (1990).
+The dynamo and the computer.
+\emph{American Economic Review}, \emph{80}(2), 355--361.
+
+\bibitem[European Commission(2022)]{eu2022}
+European Commission. (2022).
+Regulation (EU) 2022/1925 (Digital Markets Act).
+Available at \url{https://eur-lex.europa.eu/eli/reg/2022/1925}. Retrieved December~2026.
+
+\bibitem[Farrell and Klemperer(2007)]{farrell2007}
+Farrell, J., \& Klemperer, P. (2007).
+Coordination and lock-in: Competition with switching costs and network effects.
+In M.~Armstrong \& R.~Porter (Eds.), \emph{Handbook of industrial organization} (Vol.~3, pp.~1967--2072). North-Holland.
+
+\bibitem[Federal Trade Commission(2025)]{ftc2025}
+Federal Trade Commission. (2025).
+\emph{Partnerships between cloud service providers and AI developers}, Section~6(b) staff report (issued January~2025).
+Available at \url{https://www.ftc.gov/system/files/ftc_gov/pdf/p246201_aipartnerships6breport_redacted.pdf}. Retrieved December~2026.
+
+\bibitem[Greenwood et~al.(2019)]{greenwood2019}
+Greenwood, R., Shleifer, A., \& You, Y. (2019).
+Bubbles for Fama.
+\emph{Journal of Financial Economics}, \emph{131}(1), 20--43.
+
+\bibitem[Hagiu and Wright(2025)]{hagiu2025}
+Hagiu, A., \& Wright, J. (2025).
+Artificial intelligence and competition policy.
+\emph{International Journal of Industrial Organization}, \emph{103}, 103134.
+
+\bibitem[Harberger(1954)]{harberger1954}
+Harberger, A.~C. (1954).
+Monopoly and resource allocation.
+\emph{American Economic Review}, \emph{44}(2), 77--87.
+
+\bibitem[International Data Corporation(2026)]{idc2026}
+International Data Corporation. (2026).
+Worldwide AI and Automation Spending Guide (29\% 2024--2028 CAGR) and FutureScape 2026 (32\% five-year AI IT spending CAGR; 30\% central calibration).
+
+\bibitem[International Energy Agency(2026)]{iea2026}
+International Energy Agency. (2026).
+\emph{Electricity 2026} demand analysis (data-center consumption 485~TWh in 2025 toward $\sim$950~TWh by 2030).
+Available at \url{https://www.iea.org/reports/electricity-2026/demand}. Retrieved December~2026.
+
+\bibitem[International Monetary Fund(2026)]{imf2026b}
+International Monetary Fund. (2026).
+\emph{World economic outlook update, January 2026} (3.3\% global growth baseline with AI valuation-correction risk assessment).
+Available at \url{https://www.imf.org/en/publications/weo}. Retrieved December~2026.
+
+\bibitem[Klein et~al.(1978)]{klein1978}
+Klein, B., Crawford, R.~G., \& Alchian, A.~A. (1978).
+Vertical integration, appropriable rents, and the competitive contracting process.
+\emph{Journal of Law and Economics}, \emph{21}(2), 297--326.
+
+\bibitem[Klemperer(1987)]{klemperer1987}
+Klemperer, P. (1987).
+Markets with consumer switching costs.
+\emph{Quarterly Journal of Economics}, \emph{102}(2), 375--394.
+
+\bibitem[Korinek and Vipra(2025)]{korinek2025}
+Korinek, A., \& Vipra, J. (2025).
+Concentrating intelligence: Scaling and market structure in artificial intelligence.
+\emph{Economic Policy}, \emph{40}(121), 225--256.
+
+\bibitem[Kr\"amer et~al.(2020)]{kramer2020}
+Kr\"amer, J., Senellart, P., \& de Streel, A. (2020).
+Making data portability more effective for the digital economy.
+Centre on Regulation in Europe (CERRE) Report, June~2020.
+
+\bibitem[Lipsey and Lancaster(1956)]{lipsey1956}
+Lipsey, R.~G., \& Lancaster, K. (1956).
+The general theory of second best.
+\emph{Review of Economic Studies}, \emph{24}(1), 11--32.
+
+\bibitem[Noy and Zhang(2023)]{noy2023}
+Noy, S., \& Zhang, W. (2023).
+Experimental evidence on the productivity effects of generative AI.
+\emph{Science}, \emph{381}, 187--192.
+
+\bibitem[Ofek and Richardson(2003)]{ofek2003}
+Ofek, E., \& Richardson, M. (2003).
+DotCom mania: The rise and fall of Internet stock prices.
+\emph{Journal of Finance}, \emph{58}(3), 1113--1137.
+
+\bibitem[Phillips et~al.(2011)]{phillips2011}
+Phillips, P.~C.~B., Wu, Y., \& Yu, J. (2011).
+Explosive behavior in the 1990s Nasdaq: When did exuberance escalate asset values?
+\emph{International Economic Review}, \emph{52}(1), 201--226.
+
+\bibitem[Phillips et~al.(2015)]{phillips2015}
+Phillips, P.~C.~B., Shi, S., \& Yu, J. (2015).
+Testing for multiple bubbles.
+\emph{International Economic Review}, \emph{56}(4), 1043--1078.
+
+\bibitem[PwC(2026)]{pwc2026}
+PwC. (2026).
+\emph{Global Data Center Outlook 2026--2050} (Oxford Economics modeling; \$31.6T central cumulative data-center capex projection).
+Available at \url{https://www.datacenterfrontier.com/machine-learning/article/55403120/pwc-maps-316-trillion-ai-data-center-buildout-through-2050}. Retrieved December~2026.
+
+\bibitem[Scherer and Ross(1990)]{scherer1990}
+Scherer, F.~M., \& Ross, D. (1990).
+\emph{Industrial market structure and economic performance} (3rd ed.).
+Houghton Mifflin.
+
+\bibitem[Shapiro and Varian(1999)]{shapiro1999}
+Shapiro, C., \& Varian, H.~R. (1999).
+\emph{Information rules: A strategic guide to the network economy}.
+Harvard Business School Press.
+
+\bibitem[Shleifer and Vishny(1992)]{shleifer1992}
+Shleifer, A., \& Vishny, R.~W. (1992).
+Liquidation values and debt capacity: A market equilibrium approach.
+\emph{Journal of Finance}, \emph{47}(4), 1343--1366.
+
+\bibitem[Spence(1975)]{spence1975}
+Spence, A.~M. (1975).
+Monopoly, quality, and regulation.
+\emph{Bell Journal of Economics}, \emph{6}(2), 417--429.
+
+\bibitem[Sutton(1991)]{sutton1991}
+Sutton, J. (1991).
+\emph{Sunk costs and market structure}.
+MIT Press.
+
+\bibitem[U.S.~Bureau of Economic Analysis(2026)]{bea2026}
+U.S.~Bureau of Economic Analysis. (2026).
+National Income and Product Accounts: Q3 2026 Second Estimate current-dollar GDP (\$33,056.2B SAAR; 2025 annual revision \$30,861.3B).
+Available at \url{https://www.bea.gov}. Retrieved December~2026.
+
+\bibitem[Williamson(1985)]{williamson1985}
+Williamson, O.~E. (1985).
+\emph{The economic institutions of capitalism: Firms, markets, relational contracting}.
+Free Press.
+
+\end{thebibliography}
+
+\end{document}
