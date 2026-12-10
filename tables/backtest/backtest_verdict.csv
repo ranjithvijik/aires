@@ -1,15 +1,15 @@
 Test,Grade,Model says,Reading
 T1 formation top-2 = Securitizers+Investors,PASS,"['Investors', 'Securitizers']",Loop densest where distress concentrated; flat multiples compress spread
 "T2 burst $: Investors first, Originators last (head+tail exact, middle swapped)",PASS,Investors > Securitizers > Guarantors > Originators,Head right; Guarantors understated: protection-written losses need clearing engine (same caution applies to AI $105B guarantee layer)
-T3 network share of loss > AI 10.1% (like-for-like burst),PASS,31.0%,Dense flows + thin buffers propagate; AI buffers contain network cascade
+T3 network share of loss > AI 12.4% (like-for-like burst),PASS,31.0%,Dense flows + thin buffers propagate; AI buffers contain network cascade
 T4 least stable = Originators (failed Apr 2007),PASS,Originators,First-to-fail (Originators) vs biggest-loser (Investors): same crossing as AI
 T5 2008 GDP: wealth channel > capex channel (reverse of AI),INFO,$520B wealth > $400B residential capex (stylized analog),Stylized calibration memo: two-channel structure handles both mixes
-T6 Saltelli: shared circularity material ST driver (Originators-Investors),PASS,"ST=0.18, top=Investors revenue ($B)",Scale + circularity co-drive trapped value (AI circ ST=0.35)
-G1 stuck equilibrium in originate-to-distribute chain,PASS,Originators-Securitizers:$13.7B(STUCK); Originators-Investors:$20.4B(STUCK); Originators-Guarantors:$11.4B(STUCK); Securitizers-Investors:$2.1B(STUCK); Securitizers-Guarantors:$1.5B(STUCK); Investors-Guarantors:$2.1B(STUCK),Originate-to-distribute chain stuck (6/6 pairs trapped)
-G2 mean Nash reproduction >= 60% (20k draws),PASS,87.7%,"Modal outcomes reproduce under payoff noise, as in AI"
-G3 2008 system highly concentrated (HHI > 2500),PASS,"HHI 3,249 vs AI 3,904",Concentration is why one break becomes systemic
-G4 joint-draw burst agreement >= 50%,PASS,"burst 100%, formation 92%, OAT 16/16 + 14/16",Real StructuralEstimationAnalyzer on 2008 frame
-"A1 Spearman(predicted, actual loss ranks) >= 0.8",PASS,rho=0.80 (n=4),Ordinal accuracy of the incidence prediction
+T6 Saltelli: shared circularity material ST driver (Originators-Investors),PASS,"ST=0.31, top=Investors revenue ($B)",Scale + circularity co-drive trapped value (AI circ ST=0.34)
+G1 stuck equilibrium in originate-to-distribute chain,PASS,Originators-Securitizers:$11.0B(STUCK); Originators-Investors:$16.6B(STUCK); Originators-Guarantors:$9.1B(STUCK); Securitizers-Investors:$1.8B(STUCK); Securitizers-Guarantors:$1.2B(STUCK); Investors-Guarantors:$1.8B(STUCK),Originate-to-distribute chain stuck (6/6 pairs trapped)
+G2 mean Nash reproduction >= 60% (20k draws),PASS,88.6%,"Modal outcomes reproduce under payoff noise, as in AI"
+G3 2008 horizontal within-layer firm HHI > 2500,PASS,"Horizontal mean HHI 5,384 vs AI 3,793 (vertical 4-layer split 3,249, floor 2,500)","Horizontal firm concentration within layers (avoids N=4 2,500 floor)"
+G4 joint-draw burst agreement >= 50%,PASS,"burst 100%, formation 93%, OAT 15/16 + 14/16",Real StructuralEstimationAnalyzer on 2008 frame
+"A1 Spearman(predicted, actual loss ranks) >= 0.8",PASS,rho=0.80 vs naive rev-size rho=0.80 (n=4; 3/4 hit Eq.6 rev cap),Retrospective rank comparison; Eq. (6) revenue cap binds for 3/4 layers
 A2 Investors predicted $ within 0.3x-3x of ~$690B actual,FAIL,$187B = 0.27x actual,Order-of-magnitude dollar accuracy at the head
 A3 GDP analog within 0.5x-2x of ~$630B actual fall,INFO,1.46x (stylized analog),Calibration memo: two-channel GDP arithmetic transfers across crises
 A0 top 2008 remedy archetype matches ex-post history,PASS,GPU-collateral lending caps,Ex-ante prescription vs Dodd-Frank risk-retention/disclosure/backstops

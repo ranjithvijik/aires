@@ -1,7 +1,7 @@
 Game,N_Valid,Geweke_z,p_value,Verdict,Holm_verdict
-Hardware-Cloud Providers,97028,-0.918,0.3588,stationary,stationary
-Hardware-Foundation Models,92746,-0.526,0.5988,stationary,stationary
-Hardware-LLM Wrappers,99354,-1.444,0.1487,stationary,stationary
-Cloud Providers-Foundation Models,92526,-0.151,0.8803,stationary,stationary
-Cloud Providers-LLM Wrappers,99376,-0.01,0.9917,stationary,stationary
-Foundation Models-LLM Wrappers,93196,-0.153,0.878,stationary,stationary
+Hardware-Cloud Providers,100000,-0.897,0.3696,stationary,stationary
+Hardware-Foundation Models,100000,-0.28,0.7796,stationary,stationary
+Hardware-LLM Wrappers,100000,-1.338,0.1809,stationary,stationary
+Cloud Providers-Foundation Models,100000,-0.009,0.9931,stationary,stationary
+Cloud Providers-LLM Wrappers,100000,-0.011,0.991,stationary,stationary
+Foundation Models-LLM Wrappers,100000,-0.23,0.8181,stationary,stationary

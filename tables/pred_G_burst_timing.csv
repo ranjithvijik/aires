@@ -1,6 +1,6 @@
 Archetype,Formation_pct,Hazard_per_q,Median_q,Earliest_q,Latest_q,Fast_q,Slow_q,Median_quarter,Window,Reading
-Hardware,74.3,0.0619,11.2,10.2,12.6,7.5,18.7,Q3'29,Q3'28-Q3'31,TAU=12q stated lag; slow/fast TAU 20/8q
-Cloud Providers,52.8,0.044,15.8,13.3,19.4,10.5,26.3,Q4'30,Q3'29-Q2'33,TAU=12q stated lag; slow/fast TAU 20/8q
-Foundation Models,82.9,0.0691,10.0,9.5,10.9,6.7,16.7,Q2'29,Q3'28-Q1'31,TAU=12q stated lag; slow/fast TAU 20/8q
-LLM Wrappers,55.0,0.0458,15.1,12.9,18.5,10.1,25.2,Q3'30,Q2'29-Q1'33,TAU=12q stated lag; slow/fast TAU 20/8q
-System (first-tip),,0.0691,10.0,9.5,10.9,6.7,16.7,Q2'29,Q3'28-Q1'31,Foundation Models tips first (comonotonic max_i h_i bound; independent sum_i h_i bound = 3.1q)
+Hardware,68.7,0.0573,12.1,10.9,14.0,8.1,20.2,Q4'29,Q4'28-Q4'31,TAU=12q stated lag; slow/fast TAU 20/8q
+Cloud Providers,54.5,0.0454,15.3,13.0,18.7,10.2,25.4,Q3'30,Q2'29-Q1'33,TAU=12q stated lag; slow/fast TAU 20/8q
+Foundation Models,81.5,0.0679,10.2,9.6,11.1,6.8,17.0,Q2'29,Q3'28-Q1'31,TAU=12q stated lag; slow/fast TAU 20/8q
+LLM Wrappers,49.9,0.0416,16.7,13.9,20.8,11.1,27.8,Q1'31,Q3'29-Q4'33,TAU=12q stated lag; slow/fast TAU 20/8q
+System (first-tip),,0.0679,10.2,9.6,11.1,6.8,17.0,Q2'29,Q3'28-Q1'31,Foundation Models tips first (comonotonic max_i h_i bound; independent sum_i h_i bound = 3.3q)

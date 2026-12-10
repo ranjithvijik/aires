@@ -1,6 +1,6 @@
 # Figure Captions (DRAFT — edit before submission)
 
-Generated: 2026-12-09 23:08 | Formats: PNG (300 DPI) + vector PDF | Font: DejaVu Sans | Palette: Okabe-Ito (colorblind-safe) | Panels tagged (a), (b), ... on data panels; schematics untagged.
+Generated: 2026-12-10 14:24 | Formats: PNG (300 DPI) + vector PDF | Font: DejaVu Sans | Palette: Okabe-Ito (colorblind-safe) | Panels tagged (a), (b), ... on data panels; schematics untagged.
 Print-safe b/w edition: off — rerun with GT_PRINT_SAFE=1 for a grayscale + hatch edition.
 
 ## Figure 1 — Framework & Literature Map

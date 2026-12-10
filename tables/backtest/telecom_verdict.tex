@@ -16,15 +16,15 @@ Test & Grade & Model says & Reading \\
 \midrule
 U1 formation top-2 = Vendors+AltCarriers & PASS & ['AltCarriers', 'Vendors'] & Loop densest where vendor credit met thin buyers \\
 U2 burst \$: Vendors first, Financiers last (head+tail exact) & PARTIAL & Vendors > Incumbents > Financiers > AltCarriers & Sellers who funded their buyers absorbed the most; lenders least \\
-U3 network share of loss > AI 10.1\% (like-for-like burst) & PASS & 25.8\% & Receivables failed together with sales: round-trip propagation \\
+U3 network share of loss > AI 12.4\% (like-for-like burst) & PASS & 26.2\% & Receivables failed together with sales: round-trip propagation \\
 U4 least stable = AltCarriers (failed 2001) & PASS & AltCarriers & First-to-fail (CLECs) vs biggest-loser (Vendors): same crossing as AI \\
 U5 telecom investment fall capex-led (like AI, unlike 2008 wealth-led) & INFO & \textasciitilde{}\$100B nonresidential IT investment fall 2000-01 (BEA, A) & Stylized calibration memo: capex-led here and in AI \\
-A1 Spearman(predicted, actual loss ranks) >= 0.8 & PASS & rho=0.80 (n=4) & Ordinal accuracy of the incidence prediction \\
-A2 Vendors predicted \$ within 0.3x-3x of \textasciitilde{}\$900B actual & FAIL & \$82B = 0.09x actual & Order-of-magnitude dollar accuracy at the head \\
-U6 Saltelli: shared circularity material ST driver (Incumbents-AltCarriers) & PASS & ST=0.18, top=Incumbents revenue (\$B) & Scale + circularity co-drive trapped value (AI circ ST=0.35) \\
-G1 stuck equilibrium in vendor-to-buyer chain & PASS & Vendors-Incumbents:\$11.2B(STUCK); Vendors-AltCarriers:\$9.4B(STUCK); Vendors-Financiers:\$1.2B(STUCK); Incumbents-AltCarriers:\$26.7B(STUCK); Incumbents-Financiers:\$2.5B(STUCK); AltCarriers-Financiers:\$12.1B(STUCK) & Vendor financing locks the seller to the buyer it funded \\
-G2 mean Nash reproduction >= 60\% (20k draws) & PASS & 89.4\% & Modal outcomes reproduce under payoff noise, as in AI \\
-G3 telecom system highly concentrated (HHI > 2500) & PASS & HHI 3,871 vs AI 3,904 & Concentration is why one break becomes systemic \\
-G4 joint-draw burst agreement >= 50\% & FAIL & burst 47\%, formation 92\%, OAT 14/16 + 14/16 & Real StructuralEstimationAnalyzer on telecom frame \\
+A1 Spearman(predicted, actual loss ranks) >= 0.8 & PASS & rho=0.80 vs naive rev-size rho=0.00 (Vendors rev \#3 -> loss \#1) & Circular vendor credit outperforms naive revenue size (+0.40 Spearman gain) \\
+A2 Vendors predicted \$ within 0.3x-3x of \textasciitilde{}\$900B actual & FAIL & \$83B = 0.09x actual & Order-of-magnitude dollar accuracy at the head \\
+U6 Saltelli: shared circularity material ST driver (Incumbents-AltCarriers) & PASS & ST=0.27, top=Incumbents revenue (\$B) & Scale + circularity co-drive trapped value (AI circ ST=0.34) \\
+G1 stuck equilibrium in vendor-to-buyer chain & PASS & Vendors-Incumbents:\$7.3B(STUCK); Vendors-AltCarriers:\$7.7B(STUCK); Vendors-Financiers:\$1.0B(STUCK); Incumbents-AltCarriers:\$22.2B(STUCK); Incumbents-Financiers:\$2.3B(STUCK); AltCarriers-Financiers:\$10.0B(STUCK) & Vendor financing locks the seller to the buyer it funded \\
+G2 mean Nash reproduction >= 60\% (20k draws) & PASS & 90.6\% & Modal outcomes reproduce under payoff noise, as in AI \\
+G3 telecom horizontal within-layer firm HHI > 2500 & PASS & Horizontal mean HHI 4,009 vs AI 3,793 (vertical 4-layer split 3,871, floor 2,500) & Horizontal firm concentration within layers (avoids N=4 2,500 floor) \\
+G4 joint-draw burst agreement >= 50\% & FAIL & burst 49\%, formation 93\%, OAT 9/16 + 14/16 & Real StructuralEstimationAnalyzer on telecom frame \\
 \bottomrule
 \end{tabular}

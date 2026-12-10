@@ -267,19 +267,22 @@ class TestDependencyEnhancer(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             de = ai_ecosystem_model.DependencyEnhancer(output_dir=td)
             enhanced_df, category_df = de.create_enhanced_files(data['dependencies'])
-            # Enhanced register carries all 19 tracked rows with status ...
+            # Enhanced register carries all 23 audited rows (18 committed + 5 fenced memo) ...
             self.assertIn('Booking_Status', enhanced_df.columns)
-            self.assertEqual(len(enhanced_df), 19)
-            # ... while the category aggregation sums committed rows only.
+            self.assertEqual(len(enhanced_df), 23)
+            # ... while the category aggregation sums committed rows only ($563.20B signed face).
             self.assertAlmostEqual(
-                float(category_df['Total_Dependency_Value_Billions'].sum()), 856.60, places=2)
+                float(category_df['Total_Dependency_Value_Billions'].sum()), 563.20, places=2)
             self.assertNotIn(500.0, list(category_df['Total_Dependency_Value_Billions']))
-            # Reconciliation columns ride along on every tracked row.
-            for col in ('Booking_Status', 'Layer', 'Overlap_Flag'):
+            self.assertNotIn(430.4, list(category_df['Total_Dependency_Value_Billions']))
+            # Reconciliation & contract-schedule columns ride along on every tracked row.
+            for col in ('Contract_ID', 'Booking_Status', 'Layer', 'Effective_Cutoff_Billions',
+                        'Annualized_Flow_Billions', 'Reciprocal_Leg', 'Overlap_Flag'):
                 self.assertIn(col, enhanced_df.columns, col)
             agg = enhanced_df.loc[enhanced_df['Dependency_Value_Billions'] == 430.4].iloc[0]
             self.assertIn('may overlap', agg['Overlap_Flag'])
-            self.assertEqual(agg['Layer'], 'committed-procurement')
+            self.assertEqual(agg['Booking_Status'], 'revenue-run-rate')
+            self.assertEqual(agg['Layer'], 'recognized-revenue-memo')
 
 
 class TestNewRevisionTables(unittest.TestCase):
@@ -308,12 +311,13 @@ class TestNewRevisionTables(unittest.TestCase):
         deps = ai_ecosystem_model.EmbeddedDataSource.get_industry_dependencies()
         df = self._tg()._generate_table_A_4_layer_exposure(deps)
         by_layer = df.set_index('Layer')
-        self.assertAlmostEqual(by_layer.loc['committed-procurement', 'Value_$B'], 699.60, places=2)
+        self.assertAlmostEqual(by_layer.loc['committed-procurement', 'Value_$B'], 406.20, places=2)
         self.assertAlmostEqual(by_layer.loc['ownership-equity', 'Value_$B'], 52.00, places=2)
         self.assertAlmostEqual(by_layer.loc['credit-guarantee', 'Value_$B'], 105.00, places=2)
-        self.assertAlmostEqual(by_layer.loc['TOTAL committed', 'Value_$B'], 856.60, places=2)
-        self.assertAlmostEqual(by_layer.loc['TOTAL tracked', 'Value_$B'], 1369.53, places=2)
+        self.assertAlmostEqual(by_layer.loc['TOTAL committed', 'Value_$B'], 563.20, places=2)
+        self.assertAlmostEqual(by_layer.loc['TOTAL tracked', 'Value_$B'], 1898.53, places=2)
         self.assertIn('MEMO', by_layer.loc['prospective-capacity', 'Booked'])
+        self.assertIn('MEMO', by_layer.loc['recognized-revenue-memo', 'Booked'])
         self.assertIsNone(self._tg()._generate_table_A_4_layer_exposure(
             pd.DataFrame({'a': [1]})))
 
@@ -755,12 +759,8 @@ class TestBubbleBurst(unittest.TestCase):
     def test_tex_wrappers_band_matches_live(self):
         # Sep 2026 audit: the prose cited the Wrappers high band as 56.2
         # while the live formation table says 56.1. Pin the prose.
-        # NOTE: must pass revenue-share hhi_shares like the pipeline does;
-        # the {} default silently substitutes a uniform fallback and moves
-        # every band (that is what the first version of this test caught).
         data = ai_ecosystem_model.load_all_data()
-        _rev = data['players'].set_index('Player_Category')['Current_Revenue_Billions']
-        _shares = (_rev / _rev.sum()).to_dict()
+        _shares = ai_ecosystem_model.within_layer_hhi_map(normalized=True)
         bb = ai_ecosystem_model.BubbleBurstAnalyzer(
             data['players'], ai_ecosystem_model.CircularDealsAnalyzer(),
             dependencies_df=data.get('dependencies', pd.DataFrame()),
@@ -1181,13 +1181,9 @@ class TestOpenWeights(unittest.TestCase):
                          list(base.sort_values('Formation_Prob_Pct', ascending=False).index))
 
     def test_readme_open_weights_delta_matches_live(self):
-        # Sep 2026 audit: README cited FM 84.4% -> 90.2% while the live
-        # committed vintage gives 82.9% -> 89.3%. Pin the README to live.
-        # NOTE: revenue-share hhi_shares required (uniform fallback moves
-        # every probability).
+        # Pin the README open-weights FM delta to live formation_probability().
         data = ai_ecosystem_model.load_all_data()
-        _rev = data['players'].set_index('Player_Category')['Current_Revenue_Billions']
-        _shares = (_rev / _rev.sum()).to_dict()
+        _shares = ai_ecosystem_model.within_layer_hhi_map(normalized=True)
         bb = ai_ecosystem_model.BubbleBurstAnalyzer(
             data['players'], ai_ecosystem_model.CircularDealsAnalyzer(),
             dependencies_df=data.get('dependencies', pd.DataFrame()),
@@ -1332,20 +1328,32 @@ class TestDebtRankClearing(unittest.TestCase):
     def test_live_frame_booking_taxonomy(self):
         deps = ai_ecosystem_model.EmbeddedDataSource.get_industry_dependencies()
         counts = deps['Booking_Status'].value_counts().to_dict()
-        self.assertEqual(counts.get('committed'), 17)
+        self.assertEqual(counts.get('committed'), 18)
+        self.assertEqual(counts.get('revenue-run-rate'), 1)
+        self.assertEqual(counts.get('upstream-supply-memo'), 1)
         self.assertEqual(counts.get('prospective'), 1)
         self.assertEqual(counts.get('vertical-integration'), 1)
+        self.assertEqual(counts.get('flow-proxy'), 1)
         committed = deps.loc[deps['Booking_Status'] == 'committed',
                              'Dependency_Value_Billions'].sum()
-        self.assertAlmostEqual(committed, 856.60, places=2)
-        self.assertAlmostEqual(deps['Dependency_Value_Billions'].sum(), 1369.53, places=2)
-        self.assertAlmostEqual(deps.attrs['committed_circular_exposure_billions'], 856.60, places=2)
+        eff_cutoff = deps.loc[deps['Booking_Status'] == 'committed',
+                              'Effective_Cutoff_Billions'].sum()
+        ann_flow = deps.loc[deps['Booking_Status'] == 'committed',
+                            'Annualized_Flow_Billions'].sum()
+        self.assertAlmostEqual(committed, 563.20, places=2)
+        self.assertAlmostEqual(eff_cutoff, 425.40, places=2)
+        self.assertAlmostEqual(ann_flow, 69.47, places=2)
+        self.assertAlmostEqual(deps['Dependency_Value_Billions'].sum(), 1898.53, places=2)
+        self.assertAlmostEqual(deps.attrs['committed_circular_exposure_billions'], 563.20, places=2)
+        self.assertAlmostEqual(deps.attrs['effective_cutoff_exposure_billions'], 425.40, places=2)
         meta = ai_ecosystem_model.EmbeddedDataSource.get_market_metadata()
-        self.assertAlmostEqual(meta['circular_exposure_billions'], 856.60, places=2)
+        self.assertAlmostEqual(meta['circular_exposure_billions'], 563.20, places=2)
         fac = deps.loc[deps['Dependency_Value_Billions'] == 500.0].iloc[0]
         self.assertEqual(fac['Booking_Status'], 'prospective')
         hf = deps.loc[deps['Dependent_Player'] == 'Hugging Face'].iloc[0]
         self.assertEqual(hf['Booking_Status'], 'vertical-integration')
+        rr = deps.loc[deps['Contract_ID'] == 'M01'].iloc[0]
+        self.assertEqual(rr['Booking_Status'], 'revenue-run-rate')
 
 
 class TestCreditMonitor(unittest.TestCase):
@@ -1502,8 +1510,7 @@ class TestA8ProseMatchesLiveBattery(unittest.TestCase):
         # Revenue-share hhi_shares mirror assumption_register (and equal the
         # pipeline's market shares); hhi_shares={} would silently substitute a
         # uniform 0.25 fallback and move the joint percentages.
-        _rev = cls.data['players'].set_index('Player_Category')['Current_Revenue_Billions']
-        _shares = (_rev / _rev.sum()).to_dict()
+        _shares = ai_ecosystem_model.within_layer_hhi_map(normalized=True)
         cls._td = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls._td.cleanup)
         cls.bb = ai_ecosystem_model.BubbleBurstAnalyzer(
@@ -1619,11 +1626,10 @@ class TestGeographyOverlay(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data, cls.gf = solve_framework()
-        _rev = cls.data['players'].set_index('Player_Category')['Current_Revenue_Billions']
         cls.bb = ai_ecosystem_model.BubbleBurstAnalyzer(
             cls.data['players'], ai_ecosystem_model.CircularDealsAnalyzer(),
             dependencies_df=cls.data.get('dependencies', pd.DataFrame()),
-            hhi_shares=(_rev / _rev.sum()).to_dict(), output_dir='/tmp')
+            hhi_shares=ai_ecosystem_model.within_layer_hhi_map(normalized=True), output_dir='/tmp')
         rk = pd.read_csv(os.path.join(TABLES, 'table_7.11_burst_ranking.csv'))
         cls.severe_total = float(rk['Total_Loss_Severe_$B'].sum())
         cls.geo = cls.bb.geography_overlay(cls.severe_total)
@@ -2106,7 +2112,7 @@ class TestIntegration(unittest.TestCase):
                        'Nash Efficiency by Game',
                        'Sensitivity: DWL Response to DWL% Assumption',
                        '(Schematic Trajectories from Calibrated Endpoints)',
-                       'Measured 2026 Cross-Layer HHI Decomposition'):
+                       'Within-Layer Horizontal Firm Concentration (HHI vs. DOJ/FTC Thresholds)'):
             self.assertIn(marker, src, marker)
         # Consolidated registry (Sep 2026: 16 figures): composites 1, 2, 6, 7,
         # 11 plus key data figures must all ship as PNG + vector PDF.
@@ -2141,9 +2147,10 @@ class TestIntegration(unittest.TestCase):
     def test_assumption_register_gdp_current(self):
         reg = ai_ecosystem_model.RobustnessBattery.assumption_register()
         a10 = reg[reg['#'] == 'A10'].iloc[0]
-        self.assertIn('$30.8T', a10['Assumption'])
+        self.assertIn('$33.06T', a10['Assumption'])
         blob = ' '.join(reg['Assumption'].tolist())
         self.assertNotIn('$30.5T', blob)
+        self.assertNotIn('$30.8T', blob)
 
     def test_report_mirrors_resolve(self):
         with open(os.path.join(HERE, 'dashboard.html'), encoding='utf-8') as f:
@@ -2482,10 +2489,14 @@ class TestEconomicsIdentities(unittest.TestCase):
                                     dependencies_df=data['dependencies'], output_dir='/tmp')
         df = bb.gdp_impact(200.0)
         sev = df[df['Severity'] == 'severe']
-        capex = sev[sev['Channel'] == 'AI capex cut']['GDP_Loss_$B'].iloc[0]
-        self.assertAlmostEqual(capex, bb.US_AI_CAPEX_2025_B * 0.30, places=6)
-        wealth = sev[sev['Channel'] == 'Equity wealth effect']['GDP_Loss_$B'].iloc[0]
-        self.assertAlmostEqual(wealth, 200.0 * 1.0 * bb.WEALTH_MPC, places=6)
+        capex_row = sev[sev['Channel'] == 'AI capex cut'].iloc[0]
+        wealth_row = sev[sev['Channel'] == 'Equity wealth effect'].iloc[0]
+        exp_capex = round(bb.US_AI_CAPEX_2025_B * bb.US_CAPEX_SITED_SHARE * bb.US_DOMESTIC_VA_SHARE * 0.30, 1)
+        exp_wealth = round(200.0 * 1.0 * bb.US_HH_EQUITY_SHARE * bb.WEALTH_MPC, 1)
+        self.assertAlmostEqual(capex_row['GDP_Loss_$B'], exp_capex, places=6)
+        self.assertAlmostEqual(wealth_row['GDP_Loss_$B'], exp_wealth, places=6)
+        self.assertAlmostEqual(capex_row['Gross_Global_Spend_Memo_$B'], round(bb.US_AI_CAPEX_2025_B * 0.30, 1), places=6)
+        self.assertAlmostEqual(wealth_row['Gross_Global_Spend_Memo_$B'], round(200.0 * bb.WEALTH_MPC, 1), places=6)
 
     def test_formation_sigmoid_identity(self):
         data = ai_ecosystem_model.load_all_data()
@@ -2600,7 +2611,7 @@ class TestInputsRegister(unittest.TestCase):
         by_id = self.df.set_index('ID')
         self.assertEqual(by_id.loc['M-GDP', 'Value'], '33056.2')
         self.assertEqual(by_id.loc['M-ERP', 'Value'], '0.046')
-        self.assertEqual(by_id.loc['M-CIRCEXP', 'Value'], '856.60')
+        self.assertEqual(by_id.loc['M-CIRCEXP', 'Value'], '563.20')
         self.assertEqual(by_id.loc['M-MCAP', 'Value'], '20098.7')
         self.assertIn('Damodaran', by_id.loc['M-ERP', 'Source/Verification'])
 
@@ -2610,8 +2621,8 @@ class TestInputsRegister(unittest.TestCase):
         committed = deps.loc[deps['Booking_Status'] == 'committed',
                              'Dependency_Value_Billions'].sum()
         self.assertEqual(by_id.loc['M-CIRCEXP', 'Value'], f"{committed:.2f}")
-        d17 = by_id.loc['D-17']
-        self.assertIn('Google', d17['Parameter'])
+        d12 = by_id.loc['D-12']
+        self.assertIn('Google', d12['Parameter'])
         players = ai_ecosystem_model.EmbeddedDataSource.get_industry_players()
         rev = by_id.loc['V-HA-REV', 'Value']
         self.assertEqual(rev, f"{players['Current_Revenue_Billions'].iloc[0]:.1f}")
@@ -2625,19 +2636,21 @@ class TestInputsRegister(unittest.TestCase):
 
     def test_booking_reconciliation_entries(self):
         by_id = self.df.set_index('ID')
-        for rid in ('X-FACILITY', 'X-HFVI'):
+        for rid in ('X-FACILITY', 'X-HFVI', 'X-RUNRATE', 'X-UPSUPPLY'):
             self.assertIn(rid, by_id.index, rid)
             self.assertIn('not in committed total', by_id.loc[rid, 'Unit'])
-        d07 = by_id.loc['D-07']
-        self.assertIn('prospective', d07['Unit'])
-        d11 = by_id.loc['D-11']
-        self.assertIn('vertical-integration', d11['Unit'])
-        self.assertIn('17 of 19', by_id.loc['M-CIRCEXP', 'Source/Verification'])
+        d19 = by_id.loc['D-19']
+        self.assertIn('revenue-run-rate', d19['Unit'])
+        d21 = by_id.loc['D-21']
+        self.assertIn('prospective', d21['Unit'])
+        d22 = by_id.loc['D-22']
+        self.assertIn('vertical-integration', d22['Unit'])
+        self.assertIn('18 of 23', by_id.loc['M-CIRCEXP', 'Source/Verification'])
         # Deal-level reconciliation: every D-row carries its source material.
-        for rid in ('D-01', 'D-04', 'D-07', 'D-08', 'D-11', 'D-19'):
+        for rid in ('D-01', 'D-02', 'D-04', 'D-08', 'D-18', 'D-19', 'D-20', 'D-21', 'D-22'):
             self.assertIn('source:', by_id.loc[rid, 'Source/Verification'], rid)
-        self.assertIn('SEC filing', by_id.loc['D-04', 'Source/Verification'])
-        self.assertIn('not a sourced deal', by_id.loc['D-09', 'Source/Verification'])
+        self.assertIn('SEC filing', by_id.loc['D-01', 'Source/Verification'])
+        self.assertIn('not a sourced deal', by_id.loc['D-23', 'Source/Verification'])
         self.assertIn('BEA National Income', by_id.loc['M-GDP', 'Source/Verification'])
 
 
@@ -5107,9 +5120,10 @@ class TestFirstPrinciplesGameTheory(unittest.TestCase):
                                              r08["nash_equilibria"],
                                              r08["welfare_metrics"])
         printed = buf.getvalue()
+        p1_foc, p2_foc = r08["matrix"][1, 0]
         self.assertIn("NE Found at (1, 0)", printed)
-        self.assertIn("P1: 23.5B, P2: 160.9B", printed)
-        self.assertIn("NE Welfare: $184.4B", printed)
+        self.assertIn(f"P1: {float(p1_foc):.1f}B, P2: {float(p2_foc):.1f}B", printed)
+        self.assertIn(f"NE Welfare: ${float(p1_foc) + float(p2_foc):.1f}B", printed)
 
 
 class TestLatexAndPdfAccuracy(unittest.TestCase):
@@ -5209,6 +5223,7 @@ class TestCodeDrivenManuscript(unittest.TestCase):
             "98.58", "98.6", "235.4", "0.712", "3,904", "3904",
             "117.06", "117.1", "99.87", "99.9", "17.88", "391.00",
             "44.8", "28.0", "32.5", "18.2", "384.87",
+            "563.20", "425.40", "159.22", "137.22", "89.5", "0.271", "78.96",
         )
         for tok in forbidden_solved_tokens:
             self.assertNotIn(tok, src, f"Hardcoded solved empirical result {tok!r} in {lit_path}")
@@ -5219,7 +5234,6 @@ class TestCodeDrivenManuscript(unittest.TestCase):
         with open(committed_tex, encoding="utf-8") as fh:
             on_disk = fh.read()
         with tempfile.TemporaryDirectory() as td:
-            # Copy generated_a8_intervals.tex to temp dir so out_dir mirrors article/
             out_tex = os.path.join(td, "ai_circularity_article.tex")
             import io as _io
             with contextlib.redirect_stdout(_io.StringIO()):
@@ -5229,14 +5243,80 @@ class TestCodeDrivenManuscript(unittest.TestCase):
                 regenerated = fh.read()
         self.assertEqual(on_disk, regenerated,
                          "article/ai_circularity_article.tex drifted from build_manuscript_tex.py output")
-        self.assertEqual(len(re.findall(r"\\begin\{equation\}", regenerated)), 8)
-        self.assertEqual(len(re.findall(r"\\begin\{table\}", regenerated)), 19)
-        self.assertEqual(len(re.findall(r"\\begin\{figure\}", regenerated)), 41)
+        self.assertEqual(len(re.findall(r"\\begin\{equation\}", regenerated)), 9)
+        self.assertEqual(len(re.findall(r"\\begin\{table\}", regenerated)), 21)
+        self.assertEqual(len(re.findall(r"\\begin\{figure\}", regenerated)), 42)
         self.assertEqual(len(re.findall(r"\\bibitem\[", regenerated)), 49)
         self.assertIn(r"\label{tab:baseline-ecosystem-layers}", regenerated)
+        self.assertIn(r"\label{tab:excluded-memo-ledger}", regenerated)
+        self.assertIn(r"\label{tab:ledger-regime-sensitivity}", regenerated)
         self.assertIn("retirement_exposure.png", regenerated)
+        self.assertIn(r"\appendix", regenerated)
         self.assertIn(r"\subsection{Scope, Structural Identification, and Limitations}", regenerated)
         self.assertIn(r"\section*{Author Disclosure}", regenerated)
+
+    def test_contract_schedule_reversal_and_displacement_threshold(self):
+        """Cloud leads bilateral circular schedules; Hardware overtakes FM at $66.49B C01 and Cloud at $41.08B M02."""
+        data = ai_ecosystem_model.load_all_data()
+        shares = ai_ecosystem_model.within_layer_hhi_map(normalized=True)
+        bb = ai_ecosystem_model.BubbleBurstAnalyzer(
+            data["players"], ai_ecosystem_model.CircularDealsAnalyzer(data["dependencies"]),
+            dependencies_df=data["dependencies"], hhi_shares=shares, output_dir="/tmp")
+        reg = bb.ledger_regime_sensitivity()
+        eff = reg[reg["Regime"].str.contains("Current-Effective")].iloc[0]
+        sig = reg[reg["Regime"].str.contains("Full Signed")].iloc[0]
+        c02 = reg[reg["Regime"].str.contains("C02")].iloc[0]
+        c01 = reg[reg["Regime"].str.contains("C01")].iloc[0]
+        m02 = reg[reg["Regime"].str.contains("M02")].iloc[0]
+        self.assertEqual(eff["Rank_1"], "Cloud Providers")
+        self.assertEqual(eff["Rank_2"], "Foundation Models")
+        self.assertEqual(eff["Matches_Rev_Size"], "N")
+        self.assertEqual(sig["Rank_1"], "Cloud Providers")
+        self.assertEqual(sig["Rank_2"], "Hardware")
+        self.assertEqual(sig["Matches_Rev_Size"], "N")
+        self.assertEqual(c02["Rank_1"], "Cloud Providers")
+        self.assertEqual(c02["Rank_2"], "Hardware")
+        self.assertEqual(c01["Rank_1"], "Cloud Providers")
+        self.assertEqual(c01["Rank_2"], "Foundation Models")
+        self.assertEqual(m02["Rank_1"], "Hardware")
+        self.assertEqual(m02["Rank_2"], "Cloud Providers")
+        for col in ("HW_Severe_$B", "Cloud_Severe_$B", "FM_Severe_$B", "Wrappers_Severe_$B"):
+            self.assertLessEqual(float(c02[col]), float(sig[col]) + 1e-9, col)
+            self.assertLessEqual(float(c01[col]), float(sig[col]) + 1e-9, col)
+        th = bb.hardware_displacement_threshold()
+        self.assertGreater(th["c01_rank2_threshold_b"], 50.0)
+        self.assertLess(th["c01_rank2_threshold_b"], 80.0)
+        self.assertGreater(th["m02_rank1_threshold_b"], 30.0)
+        self.assertLess(th["m02_rank1_threshold_b"], 60.0)
+        self.assertAlmostEqual(th["m02_total_b"] - th["threshold_guarantee_b"],
+                               th["displacement_margin_b"], places=2)
+
+    def test_credit_monitor_separate_ratings_and_cds_provenance(self):
+        """Oracle 384.87 bp CDS carries Dec 4, 2026 ICE/Markit attribution and separate S&P / Moody's rows."""
+        rk = pd.read_csv(os.path.join(TABLES, "table_7.11_burst_ranking.csv"))
+        cm = ai_ecosystem_model.CreditMonitor(rk, output_dir="/tmp").ledger()
+        metrics = set(cm["Metric"])
+        self.assertIn("Oracle S&P rating", metrics)
+        self.assertIn("Oracle Moody's rating", metrics)
+        cds_basis = str(cm.set_index("Metric").loc["Oracle 5Y CDS (bp)", "Basis"])
+        self.assertIn("2026-12-04", cds_basis)
+        self.assertIn("ICE Data Services", cds_basis)
+        with open(os.path.join(HERE, "article", "ai_circularity_article.tex"), encoding="utf-8") as fh:
+            tex = fh.read()
+        self.assertNotIn("S\\&P/Moody's BBB", tex)
+        self.assertIn("Moody's Ratings", tex)
+
+    def test_manuscript_hhi_joint_max_and_unified_policy_sequence(self):
+        """No Pareto Opt. matrix labels, no antitrust comparison on 4-layer vertical HHI, unified 1-2-3-4 policy order."""
+        with open(os.path.join(HERE, "article", "ai_circularity_article.tex"), encoding="utf-8") as fh:
+            tex = fh.read()
+        self.assertNotIn("Pareto Opt.", tex)
+        self.assertIn("we never compare the 3,904 vertical-split sum against DOJ/FTC merger thresholds", tex)
+        p1 = tex.index("1. Circular-deal disclosure")
+        p2 = tex.index("2. GPU-lending caps")
+        p3 = tex.index("3. Antitrust enforcement")
+        p4 = tex.index("4. API interoperability")
+        self.assertTrue(p1 < p2 < p3 < p4)
 
     def test_compiled_pdf_title_author_vintage_and_clean_running_headers(self):
         """Title page shows Ranjith Viji Keerikkattil & December 2026; pages 2+ headers omit surname."""
@@ -5263,6 +5343,129 @@ class TestCodeDrivenManuscript(unittest.TestCase):
                                              f"Author surname leaked into running header on page {pno + 1}: {hdr!r}")
         finally:
             doc.close()
+
+
+class TestForensicCodeAuditFixes(unittest.TestCase):
+    """Regression suite locking in all 12 forensic code-audit fixes."""
+
+    def test_empty_dataframe_yields_zero_deals_and_zero_burst_loss(self):
+        data = ai_ecosystem_model.load_all_data()
+        empty_ca = ai_ecosystem_model.CircularDealsAnalyzer(pd.DataFrame())
+        self.assertEqual(len(empty_ca.deals), 0)
+        for cat in data["players"]["Player_Category"]:
+            self.assertEqual(empty_ca._exposure(cat), 0.0)
+        empty_bb = ai_ecosystem_model.BubbleBurstAnalyzer(
+            data["players"], empty_ca, dependencies_df=pd.DataFrame(), output_dir=TABLES)
+        rk = empty_bb.burst_impact()
+        self.assertAlmostEqual(float(rk["Total_Loss_Severe_$B"].sum()), 0.0, places=9)
+
+    def test_stock_vs_flow_conservation_and_zero_cap_saturation(self):
+        data = ai_ecosystem_model.load_all_data()
+        deps = data["dependencies"]
+        eq_rows = deps[deps["Layer"] == "ownership-equity"]
+        self.assertEqual(len(eq_rows), 7)
+        # Every ownership-equity row has the investee as Dependent_Player and investor as Dependency_On
+        investee_cats = {ai_ecosystem_model.resolve_category(x) for x in eq_rows["Dependent_Player"]}
+        self.assertFalse("Hardware" in investee_cats)
+        ca = ai_ecosystem_model.CircularDealsAnalyzer(deps)
+        for cat, cap in ca.EXPOSURE_CAPS.items():
+            self.assertLess(ca._exposure(cat), cap, f"{cat} hit exposure cap {cap}")
+        # Zero-exposure welfare check: no $64.06B floor artifact
+        _, gf = solve_framework()
+        wa_zero = ai_ecosystem_model.WelfareEconomicsAnalyzer(gf, data["players"], dependencies_df=pd.DataFrame())
+        res_zero = wa_zero.calculate_aggregate_welfare_loss()
+        self.assertAlmostEqual(float(res_zero.get("total_dwl", res_zero.get("total_deadweight_loss", -1.0))), 0.0, places=9)
+
+    def test_burst_clearing_strict_monotonicity_and_guarantee_reversal(self):
+        data = ai_ecosystem_model.load_all_data()
+        deps = data["dependencies"]
+        base_bb = ai_ecosystem_model.BubbleBurstAnalyzer(
+            data["players"], ai_ecosystem_model.CircularDealsAnalyzer(deps),
+            dependencies_df=deps, output_dir="/tmp")
+        # Guarantee C01 reverses so obligor FM propagates into guarantor Hardware
+        self.assertGreater(base_bb.dep.get("Foundation Models", {}).get("Hardware", 0.0), 0.0)
+        base_rk = base_bb.burst_impact().set_index("Archetype")["Total_Loss_Severe_$B"]
+        for cid in ("C01", "C02", "C03", "C08"):
+            sub_bb = ai_ecosystem_model.BubbleBurstAnalyzer(
+                data["players"], ai_ecosystem_model.CircularDealsAnalyzer(deps, exclude_ids=(cid,)),
+                dependencies_df=deps, exclude_ids=(cid,), output_dir="/tmp")
+            sub_rk = sub_bb.burst_impact().set_index("Archetype")["Total_Loss_Severe_$B"]
+            for cat in base_rk.index:
+                self.assertLessEqual(float(sub_rk[cat]), float(base_rk[cat]) + 1e-9, f"{cid} -> {cat}")
+
+    def test_debtrank_excludes_ownership_equity_per_table_a4(self):
+        data = ai_ecosystem_model.load_all_data()
+        deps = data["dependencies"]
+        caps = data["players"].set_index("Player_Category")["Market_Valuation_Billions"].to_dict()
+        revs = data["players"].set_index("Player_Category")["Current_Revenue_Billions"].to_dict()
+        losses = {"Hardware": 80.0, "Cloud Providers": 108.0, "Foundation Models": 48.0, "LLM Wrappers": 0.1}
+        dr_std = ai_ecosystem_model.DebtRankClearingEngine(deps, caps, losses, revs, output_dir="/tmp")
+        deps_no_eq = deps[deps["Layer"] != "ownership-equity"].copy()
+        dr_no_eq = ai_ecosystem_model.DebtRankClearingEngine(deps_no_eq, caps, losses, revs, output_dir="/tmp")
+        self.assertAlmostEqual(dr_std.summary()["second_total"],
+                               dr_no_eq.summary()["second_total"], places=9)
+
+    def test_monte_carlo_integrates_mixed_ne_with_zero_nan_draws(self):
+        _, gf = solve_framework()
+        import io as _io
+        with contextlib.redirect_stdout(_io.StringIO()):
+            mc = ai_ecosystem_model.MonteCarloSimulator(gf, n_simulations=2500, seed=42, perturbation_std=0.05)
+            res = mc.run_monte_carlo_analysis()
+        self.assertEqual(len(res), 6)
+        for gname, gres in res.items():
+            self.assertEqual(len(gres["dwl_distribution"]), 2500, gname)
+            self.assertFalse(np.isnan(gres["dwl_distribution"]).any(), gname)
+            self.assertLessEqual(float(gres["focal_reselection_pct"]),
+                                 float(gres["nash_stability_pct"]) + 1e-9, gname)
+
+    def test_smooth_tullock_payoffs_give_positive_margin_sobol_and_monotone_dwl_sweep(self):
+        data, gf = solve_framework()
+        # Local DWL% sweep in SensitivityAnalysis must increase smoothly without backward jump
+        wa = ai_ecosystem_model.WelfareEconomicsAnalyzer(gf, data["players"])
+        sa = ai_ecosystem_model.SensitivityAnalysis(wa, gf)
+        import io as _io
+        with contextlib.redirect_stdout(_io.StringIO()):
+            sres = sa.run_sensitivity_analysis()
+        dwl_curve = [float(x) for x in sres["recalculated_local_dwl_billions"]]
+        self.assertEqual(dwl_curve, sorted(dwl_curve))
+        # Sobol total-order indices ST on P1 margin & P2 margin must both be strictly > 0
+        rb = ai_ecosystem_model.RobustnessBattery(gf, data["players"])
+        salt = rb.run_saltelli().set_index("Parameter")
+        self.assertGreater(float(salt.loc["P1 margin", "ST"]), 0.0)
+        self.assertGreater(float(salt.loc["P2 margin", "ST"]), 0.0)
+
+    def test_sec_ttm_four_quarter_sum_beats_older_10k(self):
+        import types
+        fetch = ai_ecosystem_model.MarketDataSource._fetch_sec_revenue_ttm
+        payload = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+            {"start": "2024-01-01", "end": "2024-12-31", "form": "10-K", "val": 100e9},
+            {"start": "2024-10-01", "end": "2024-12-31", "form": "10-K", "val": 28e9},
+            {"start": "2025-01-01", "end": "2025-03-31", "form": "10-Q", "val": 30e9},
+            {"start": "2025-04-01", "end": "2025-06-30", "form": "10-Q", "val": 32e9},
+            {"start": "2025-07-01", "end": "2025-09-30", "form": "10-Q", "val": 35e9},
+        ]}}}}}
+        mod = types.ModuleType("requests")
+        mod.get = lambda url, headers=None, timeout=None: types.SimpleNamespace(
+            status_code=200, json=lambda: payload)
+        mod.exceptions = types.SimpleNamespace(RequestException=Exception)
+        with mock.patch.dict("sys.modules", {"requests": mod}):
+            self.assertAlmostEqual(fetch("0001045810"), 125.0, places=3)
+
+    def test_portfolio_negative_skew_and_firm_specific_circularity_sotp(self):
+        data = ai_ecosystem_model.load_all_data()
+        pr = ai_ecosystem_model.PortfolioRiskAnalysis(data)
+        sim = pr.run_simulation(n_simulations=10000, seed=42)
+        self.assertLess(float(sim["skewness"]), 0.0)
+        ca = ai_ecosystem_model.CircularDealsAnalyzer(data["dependencies"])
+        eva = ai_ecosystem_model.EnhancedValuationAnalyzer(
+            data["players"], circular_analyzer=ca, plots_dir="/tmp", tables_dir="/tmp")
+        vdf = eva.calculate_all_enhanced_metrics()
+        self.assertGreater(int(vdf["circular_revenue_dependency"].nunique()), 10)
+        # Unknown company fallback must divide Hardware layer revenue across firms (~$92.25B vs $553.5B)
+        unk = eva.create_company_financials(pd.Series({
+            "Player_Name": "SyntheticChipCo", "Player_Category": "Hardware",
+            "Current_Revenue_Billions": 553.5, "Operating_Margin": 0.20}))
+        self.assertLess(float(unk.revenue_ttm), 120.0)
 
 
 if __name__ == '__main__':

@@ -1,10 +1,10 @@
 Family,Intervention,Denominator_$B,Reduction_%_Base,Cost_$B_Base,BCR_Base,BCR_Conservative,BreakEven_Reduction_Pct,Headroom_pp,Pays_At_Base
-welfare (DWL),API Interoperability Mandate,259.87,35.0,5.0,18.190954189721346,9.281099076388443,1.92,33.08,Yes
-welfare (DWL),Antitrust Enforcement,259.87,25.0,2.0,32.48384676735955,9.745154030207866,0.77,24.23,Yes
-welfare (DWL),Innovation Subsidies,259.87,22.499999999999996,8.0,7.308865522655898,3.2483846767359554,3.08,19.42,Yes
-welfare (DWL),Data Sharing Mandate,259.87,18.0,3.0,15.592246448332583,6.236898579333034,1.15,16.85,Yes
-welfare (DWL),Combined Intervention,259.87,55.00000000000001,15.0,9.528595051758803,5.847092418124719,5.77,49.23,Yes
-burst (severe loss),Circular-deal disclosure & margin rules,373.12,15.0,2.0,27.98,12.44,0.54,14.46,Yes
-burst (severe loss),GPU-collateral lending caps,373.12,12.0,1.0,44.77,14.92,0.27,11.73,Yes
-burst (severe loss),Strategic compute reserve / backstop,373.12,10.0,6.0,6.22,1.87,1.61,8.39,Yes
-burst (severe loss),Combined bubble-mitigation package,373.12,30.0,9.0,12.44,5.33,2.41,27.59,Yes
+welfare (DWL),API Interoperability Mandate,159.22,35.0,5.0,11.145227796358231,5.686340712427669,3.14,31.86,Yes
+welfare (DWL),Antitrust Enforcement,159.22,25.0,2.0,19.90219249349684,5.970657748049052,1.26,23.74,Yes
+welfare (DWL),Innovation Subsidies,159.22,22.499999999999996,8.0,4.477993311036789,1.990219249349684,5.02,17.48,Yes
+welfare (DWL),Data Sharing Mandate,159.22,18.0,3.0,9.553052396878483,3.8212209587513932,1.88,16.12,Yes
+welfare (DWL),Combined Intervention,159.22,55.00000000000001,15.0,5.837976464759074,3.582394648829432,9.42,45.58,Yes
+burst (severe loss),Circular-deal disclosure & margin rules,267.91,15.0,2.0,20.09,8.93,0.75,14.25,Yes
+burst (severe loss),GPU-collateral lending caps,267.91,12.0,1.0,32.15,10.72,0.37,11.63,Yes
+burst (severe loss),Strategic compute reserve / backstop,267.91,10.0,6.0,4.47,1.34,2.24,7.76,Yes
+burst (severe loss),Combined bubble-mitigation package,267.91,30.0,9.0,8.93,3.83,3.36,26.64,Yes

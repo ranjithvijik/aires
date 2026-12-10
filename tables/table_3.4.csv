@@ -1,17 +1,17 @@
 Metric,Value
 "Core Game Nash Strategies (P1, P2)","(Open Access, Proprietary Stack)"
-"Core Game Nash Payoffs ($B, P1, P2)","(568.35, 670.25)"
-Core Game Nash Total Welfare ($B),1238.61
-"Core Game Pareto Strategies (P1, P2)","(Open Access, Interoperable Stack)"
-Core Game Pareto Total Welfare ($B),1246.91
+"Core Game Nash Payoffs ($B, P1, P2)","(568.35, 670.15)"
+Core Game Nash Total Welfare ($B),1238.50
+"Core Game Joint-Max Strategies (P1, P2)","(Open Access, Interoperable Stack)"
+"Core Game Joint-Max Welfare ($B, Kaldor-Hicks)",1246.91
 Core Game Efficiency Ratio (%),99.33
-Core Game Deadweight Loss ($B),8.31
-Aggregate Deadweight Loss ($B),259.87
-Aggregate Efficiency (%),82.41
+Core Game Deadweight Loss ($B),8.41
+Aggregate Deadweight Loss ($B),159.22
+Aggregate Efficiency (%),88.43
 Core Game Coordination Failure?,True
 Core Game Failure Severity,Low
-Coordination Failures DWL Source ($B),52.44
-Monopoly Pricing DWL Source ($B),32.37
-Innovation Distortion DWL Source ($B),58.35
-Quality Degradation DWL Source ($B),38.90
-Switching Costs DWL Source ($B),77.81
+Coordination Failures DWL Source ($B),41.94
+Monopoly Pricing DWL Source ($B),25.23
+Innovation Distortion DWL Source ($B),30.68
+Quality Degradation DWL Source ($B),20.45
+Switching Costs DWL Source ($B),40.91

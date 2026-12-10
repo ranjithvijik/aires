@@ -474,8 +474,9 @@ def assemble(tables_dir, plots_dir, gt_path=None, report_path=None):
         'table_3.5_welfare_benchmark_audit.csv': 'Table 3.5 — Welfare-Benchmark Audit (Kaldor-Hicks Transfers)',
         'table_3.6_equilibrium_multiplicity.csv': 'Table 3.6 — Equilibrium Multiplicity & Risk-Dominance Audit',
         'table_3.7_repeated_game_sustainability.csv': 'Table 3.7 — Repeated-Game Sustainability (Critical Discount Factors)',
-        'industry_dependencies_enhanced.csv': 'Deal-Level Circular Financing Register (19 Tracked Rows)',
+        'industry_dependencies_enhanced.csv': 'Deal-Level Circular Financing Register (23 Audited Rows: 18 Committed + 5 Memo)',
         'category_level_dependencies.csv': 'Category-Level Committed Dependency Totals',
+        'table_7.11b_ledger_regime_sensitivity.csv': 'Table 7.11b — Contractual Schedule, Leave-One-Out & Balance-Sheet Regime Matrix',
         'table_3.1.csv': 'Table 3.1 — Canonical Payoff Exhibit (Cloud–Foundation Game)',
         'table_3.2.csv': 'Table 3.2 — Canonical Payoff Exhibit (Core Hardware–Cloud Game)',
         'table_4.1.csv': 'Table 4.1 — Monte Carlo & Sensitivity Summary',
@@ -570,6 +571,7 @@ def assemble(tables_dir, plots_dir, gt_path=None, report_path=None):
         'circular': R('circular_metrics.csv'),
         'burst_formation': R('table_7.10_bubble_formation.csv'),
         'burst_ranking': R('table_7.11_burst_ranking.csv'),
+        'burst_regime': Ropt('table_7.11b_ledger_regime_sensitivity.csv'),
         'burst_gdp': R('table_7.12_gdp_impact.csv'),
         'burst_policy': R('table_7.13_bubble_policy.csv'),
         'debtrank': R('table_7.14_debtrank_contagion.csv'),
@@ -1467,8 +1469,8 @@ function buildMC(){
  $('#tab-mc').innerHTML=secHead('Stochastic Perturbation · Section 7','100,000-Draw Monte Carlo Payoff Perturbation & Convergence','Each bilateral game is solved across 100,000 log-normally perturbed payoff matrices (5% noise scale) and audited via Monte Carlo standard error (MCSE), split-half drift, and Geweke stationarity.')
  +insight(allOk?'<b>All '+mc.length+' bilateral games pass convergence gates:</b> relative MCSE and split-half drift sit well below 5% across every pair (largest relative MCSE: <b>'+esc(worst['Game'])+'</b> at '+fmt(worst['MCSE_Rel_Pct'],2)+'%).':'<b>Mixed convergence:</b> inspect non-adequate rows before citing simulated means.')
  +'<div class="grid g2">'
- +card('Simulated Mean Deadweight Loss by Game ($B)','<div id="c-mc"></div>'+xpl("Mean bilateral DWL across 100,000 perturbed draws (excluding draws without a pure NE). Cross-game rankings match the deterministic baseline."),'table_7.9','acc-blue')
- +card(TT('table_7.9_mc_convergence.csv'),dlBtn('mc_convergence.csv','DATA.mc')+'<div id="t-mc"></div>'+xpl("Per-game valid pure-NE draw count, simulated mean DWL, absolute and relative MCSE, split-half drift, and adequacy classification."),'table_7.9_mc_convergence.csv','acc-green')
+ +card('Simulated Mean Deadweight Loss by Game ($B)','<div id="c-mc"></div>'+xpl("Mean bilateral DWL across 100,000 perturbed draws (integrating exact interior mixed-strategy NE when no pure NE exists; 0 NaN-censored draws). Cross-game rankings match the deterministic baseline."),'table_7.9','acc-blue')
+ +card(TT('table_7.9_mc_convergence.csv'),dlBtn('mc_convergence.csv','DATA.mc')+'<div id="t-mc"></div>'+xpl("Per-game 100,000-draw evaluation count, simulated mean DWL, absolute and relative MCSE, split-half drift, and adequacy classification."),'table_7.9_mc_convergence.csv','acc-green')
  +'</div>';
  hbar('c-mc',mc.map(r=>r['Game']),mc.map(r=>num(r['Mean_DWL_$B'])));
  $('#t-mc').innerHTML=dtable(mc,colsOf(mc),{});
@@ -1478,11 +1480,11 @@ function buildMC(){
 function buildRisk(){
  const pf={};(DATA.portfolio||[]).forEach(r=>{pf[r['Metric']]=r['Value'];});
  const circ=(DATA.circular&&DATA.circular[0])||{};
- $('#tab-risk').innerHTML=secHead('Network Topology & Cooperative Counterfactuals · Sections 4, 5 & 9.3','Circular-Financing Ledger, Network Centrality, Portfolio Tail Risk & Shapley Value','Correlated ecosystem portfolio tail risk (95% VaR/CVaR), directed dependency-graph centrality, cooperative Shapley value benchmark, and the complete 19-row circular-capital contract register.')
+ $('#tab-risk').innerHTML=secHead('Network Topology & Cooperative Counterfactuals · Sections 4, 5 & 9.3','Circular-Financing Ledger, Network Centrality, Portfolio Tail Risk & Shapley Value','Correlated ecosystem portfolio tail risk (95% VaR/CVaR with negative jump-diffusion skew), directed dependency-graph centrality, cooperative Shapley value benchmark, and the complete 23-row circular-capital contract register.')
  +'<div class="grid g4">'
- +kpiCard('Portfolio Expected Return',esc(pf['Mean Return (%)']||'10.7')+'%','Sharpe '+esc(pf['Sharpe Ratio']||'0.26'),'Equal-weight correlated simulation (4.96% 10Y Treasury Rf)','acc-blue')
- +kpiCard('95% Tail Risk (VaR / CVaR)',esc(pf['VaR 95% (%)']||'-26.2')+'%','CVaR '+esc(pf['CVaR 95% (%)']||'-35.5')+'%','Heavy left-tail skew from shared bilateral contracts','acc-red')
- +kpiCard('Committed Circular Capital','$'+fmt(circ['total_value'],2)+'B','17 binding deals','81.7% procurement · 12.3% guarantee · 6.1% equity','acc-violet')
+ +kpiCard('Portfolio Expected Return',esc(pf['Mean Return (%)']||'10.7')+'%','Sharpe '+esc(pf['Sharpe Ratio']||'0.26'),'Equal-weight correlated jump-diffusion (4.96% 10Y Treasury Rf)','acc-blue')
+ +kpiCard('95% Tail Risk (VaR / CVaR)',esc(pf['VaR 95% (%)']||'-26.2')+'%','CVaR '+esc(pf['CVaR 95% (%)']||'-35.5')+'%','Negative left-tail skew from correlated bilateral stress','acc-red')
+ +kpiCard('Committed Circular Capital','$'+fmt(circ['total_value'],2)+'B',esc(circ['deal_count']||18)+' binding deals','72.1% procurement · 18.6% guarantee · 9.2% equity','acc-violet')
  +kpiCard('Circularity Fragility Index',fmt(circ['bubble_score'],3),'systemic '+fmt(circ['systemic'],3),'Couples upstream silicon & cloud to downstream labs','acc-amber')
  +'</div>'
  +'<div class="grid g2" style="margin-top:18px">'
@@ -1501,10 +1503,15 @@ function buildRisk(){
 
  const deps=DATA.industry_deps||[],catDeps=DATA.category_deps||[];
  if(deps.length||catDeps.length){
+  const commRows=deps.filter(r=>String(r['Booking_Status']||'').toLowerCase()==='committed');
+  const memoRows=deps.filter(r=>String(r['Booking_Status']||'').toLowerCase()!=='committed');
+  const commSum=commRows.reduce((a,r)=>a+(num(r['Dependency_Value_Billions'])||0),0);
+  const effSum=commRows.reduce((a,r)=>a+(num(r['Effective_Cutoff_Billions'])||0),0);
+  const memoSum=memoRows.reduce((a,r)=>a+(num(r['Dependency_Value_Billions'])||0),0);
   const ddiv=document.createElement('div');
   ddiv.innerHTML='<div class="grid" style="gap:16px;margin-top:18px">'
-   +(deps.length?card(TT('industry_dependencies_enhanced.csv'),dlBtn('circular_deals_register.csv','DATA.industry_deps')+'<div id="t-ideps"></div>'+xpl("Complete 19-row circular-capital ledger (17 committed contracts totaling $856.60B + 2 fenced memo items totaling $512.93B) with booking status, contract layer, overlap flags, and primary disclosures."),'19 tracked deals','acc-violet'):'')
-   +(catDeps.length?card(TT('category_level_dependencies.csv'),dlBtn('category_dependencies.csv','DATA.category_deps')+'<div id="t-cdeps"></div>'+xpl("Committed bilateral exposure aggregated by dependent buyer layer and upstream supplier layer ($856.60B total)."),'committed only','acc-blue'):'')
+   +(deps.length?card(TT('industry_dependencies_enhanced.csv'),dlBtn('circular_deals_register.csv','DATA.industry_deps')+'<div id="t-ideps"></div>'+xpl('Complete '+deps.length+'-row audited circular-capital ledger ('+commRows.length+' committed contracts totaling $'+fmt(commSum,2)+'B signed / $'+fmt(effSum,2)+'B effective as of Dec 9, 2026 + '+memoRows.length+' fenced memo items totaling $'+fmt(memoSum,2)+'B) with SEC filing provenance, maturity schedules, reciprocal legs, and overlap flags.'),deps.length+' audited rows','acc-violet'):'')
+   +(catDeps.length?card(TT('category_level_dependencies.csv'),dlBtn('category_dependencies.csv','DATA.category_deps')+'<div id="t-cdeps"></div>'+xpl('Committed bilateral exposure aggregated by dependent buyer layer and upstream supplier layer ($'+fmt(commSum,2)+'B signed / $'+fmt(effSum,2)+'B effective at Dec 9, 2026 cutoff).'),'committed only','acc-blue'):'')
    +'</div>';
   $('#tab-risk').appendChild(ddiv);
   if(deps.length)$('#t-ideps').innerHTML=dtable(deps,colsOf(deps),{filter:true});
@@ -1550,29 +1557,31 @@ function buildBurst(){
  +'<div class="grid g4">'
  +kpiCard('Rank-1 Dollar Loss Absorber',esc(top['Archetype']),'-$'+fmt(top['Total_Loss_Severe_$B'],1)+'B severe','100% direct contract & guarantee impairment','acc-red')
  +kpiCard('Ecosystem 1-Rd Severe Loss','$'+fmt(rk.reduce((a,r)=>a+num(r['Total_Loss_Severe_$B']),0),1)+'B','+$'+fmt(drR2,1)+'B DebtRank Rd-2','DebtRank contagion multiplier '+fmt(drMult,3)+'×','acc-red')
- +kpiCard('Peak Formation Vulnerability',fmt(topF['Formation_Prob_Pct'],1)+'%',esc(topF['Archetype']),'Ranked 1st in 97% of 300 joint weight draws','acc-amber')
+ +kpiCard('Peak Formation Vulnerability',fmt(topF['Formation_Prob_Pct'],1)+'%',esc(topF['Archetype']),'Ranked 1st in 100% of 300 joint draws','acc-amber')
  +kpiCard('Severe US GDP Drag',fmt(sev['GDP_Share_Pct'],3)+'%','$'+fmt(sev['GDP_Loss_$B'],1)+'B output loss','$'+fmt(sevCapex['GDP_Loss_$B'],1)+'B capex + $'+fmt(sevWealth['GDP_Loss_$B'],1)+'B wealth','acc-violet')
  +'</div>'
  +'<div class="grid g2" style="margin-top:18px">'
- +card('Logistic Bubble-Vulnerability Score (%)','<div id="c-bf"></div>'+xpl("Scenario-calibrated logistic composite of circular exposure (w=1.6), capex intensity (0.9), HHI share (0.7), and EV/Revenue exuberance (0.8). Ranks cross-sectional vulnerability, not event probability."),'table_7.10','acc-amber')
- +card('Severe First-Round Loss by Archetype ($B)','<div id="c-br"></div>'+xpl("70% circular-capital impairment plus one dependency-network propagation round. Order holds across 16/16 OAT extremes and 100% of 300 joint draws (τ = 1.00)."),'table_7.11','acc-red')
+ +card('Logistic Bubble-Vulnerability Score (%)','<div id="c-bf"></div>'+xpl("Scenario-calibrated logistic composite of circular exposure (w=1.6), capex intensity (0.9), normalized within-layer horizontal HHI (0.7), and SOTP EV/Revenue exuberance (0.8). Ranks cross-sectional vulnerability, not event probability."),'table_7.10','acc-amber')
+ +card('Severe First-Round Loss by Archetype ($B)','<div id="c-br"></div>'+xpl("70% circular-capital impairment plus monotone operating-revenue pass-through on the full signed reciprocal schedule ($563.20B: Cloud #1 at $114.7B > Hardware #2 at $91.8B > FM #3 at $61.3B; Hardware overtakes FM for #2 above $66.5B / 63.3% of C01 and overtakes Cloud for #1 once >= $41.1B / 10.5% of M02 $390B upstream supply commitments impair)."),'table_7.11','acc-red')
  +'</div>'
+ +((DATA.burst_regime&&DATA.burst_regime.length)?'<div style="margin-top:18px">'+card(TT('table_7.11b_ledger_regime_sensitivity.csv'),dlBtn('ledger_regime_sensitivity.csv','DATA.burst_regime')+'<div id="t-breg"></div>'+xpl("Severe loss ranking across Current-Effective Cutoff (Dec 9, 2026; $425.40B), Full Signed Schedule ($563.20B), Leave-Largest-Out (-$110B AWS-Anthropic and -$105B NVDA Guarantee), Full Balance-Sheet Commitments (+$390B NVDA 10-Q supply obligations), and the Naive Revenue-Size Benchmark."),'table_7.11b','acc-violet')+'</div>':'')
  +'<div class="grid g2" style="margin-top:18px">'
  +card(TT('table_7.11_burst_ranking.csv'),dlBtn('burst_ranking.csv','DATA.burst_ranking')+'<div id="t-br"></div>'+xpl("Complete severe and mild loss decomposition across direct impairment, first-round network propagation, equity haircut %, and revenue contraction %."),'table_7.11_burst_ranking.csv','acc-red')
- +card('U.S. Macroeconomic GDP Transmission ($B & % GDP)',dlBtn('gdp_impact.csv','DATA.burst_gdp')+'<div id="t-gdp"></div>'+xpl("Direct AI capex retrenchment (one-for-one, no Keynesian multiplier) plus stock-market wealth consumption drag at MPC = 0.04 ($"+fmt(sevCapex['GDP_Loss_$B'],1)+"B + $"+fmt(sevWealth['GDP_Loss_$B'],1)+"B = $"+fmt(sev['GDP_Loss_$B'],1)+"B severe, "+fmt(sev['GDP_Share_Pct'],3)+"% of $33,056.2B BEA GDP)."),'table_7.12_gdp_impact.csv','acc-violet')
+ +card('BEA Domestic U.S. GDP Bridge ($B & % GDP)',dlBtn('gdp_impact.csv','DATA.burst_gdp')+'<div id="t-gdp"></div>'+xpl("BEA I - M expenditure bridge (66% U.S.-sited AI capex x 56% domestic value added net of imported wafers/HBM/servers) plus Fed Z.1 58% U.S. resident household equity share x MPC = 0.04 ($"+fmt(sevCapex['GDP_Loss_$B'],1)+"B + $"+fmt(sevWealth['GDP_Loss_$B'],1)+"B = $"+fmt(sev['GDP_Loss_$B'],1)+"B severe, "+fmt(sev['GDP_Share_Pct'],3)+"% of $33,056.2B BEA GDP; unadjusted gross global spending memo reported in column 5)."),'table_7.12_gdp_impact.csv','acc-violet')
  +'</div>'
  +'<div class="grid g2" style="margin-top:18px">'
  +card(TT('table_7.13_bubble_policy.csv'),dlBtn('bubble_policy.csv','DATA.burst_policy')+'<div id="t-bp"></div>'+xpl("Macroprudential burst-mitigation instruments denominated in severe balance-sheet loss avoided (distinct from annual flow DWL BCRs on the Policy tab)."),'table_7.13_bubble_policy.csv','acc-green')
  +card('Macroprudential Mitigation Net Benefit — Base ($B)','<div id="c-bp"></div>'+xpl("Base-scenario burst loss reduction minus regulatory/reserve cost. "+esc(best['Intervention']||'Lending caps')+" achieves the highest efficiency (BCR "+fmt(best['BCR_Base'],1)+")."),'table_7.13','acc-green')
  +'</div>'
  +'<div class="grid g2" style="margin-top:18px">'
- +card(TT('table_7.14_debtrank_contagion.csv'),dlBtn('debtrank.csv','DATA.debtrank')+'<div id="t-dr"></div>'+xpl("Converged Battiston et al. (2012) differential DebtRank clearing over validated equity buffers: adds $"+fmt(drR2,2)+"B in multi-round distress on top of $"+fmt(drDir,2)+"B direct losses (multiplier "+fmt(drMult,3)+")."),'table_7.14_debtrank_contagion.csv','acc-red')
- +card(TT('table_7.15_credit_monitor.csv'),dlBtn('credit_monitor.csv','DATA.credit')+'<div id="t-cm"></div>'+xpl("December 2026 fixed-income credit pricing: Oracle's all-time record 384.87 bp 5Y CDS spread (6.41%/yr implied flat hazard at 40% recovery), BBB- rating, $570B 2026 AI debt pipeline (0.78× $735B Big Four capex), and GPU-collateral haircut schedule."),'table_7.15_credit_monitor.csv','acc-amber')
+ +card(TT('table_7.14_debtrank_contagion.csv'),dlBtn('debtrank.csv','DATA.debtrank')+'<div id="t-dr"></div>'+xpl("Converged Battiston et al. (2012) differential DebtRank clearing over validated equity buffers: adds $"+fmt(drR2,2)+"B in multi-round distress on top of $"+fmt(drDir,2)+"B direct losses (direct-shock multiplier "+fmt(drMult,3)+")."),'table_7.14_debtrank_contagion.csv','acc-red')
+ +card(TT('table_7.15_credit_monitor.csv'),dlBtn('credit_monitor.csv','DATA.credit')+'<div id="t-cm"></div>'+xpl("December 2026 fixed-income credit pricing: Oracle's record 384.87 bp 5Y CDS spread on Dec 4, 2026 (ICE Data Services / Markit via Reuters; 6.41%/yr implied flat hazard at 40% recovery), separate S&P BBB- and Moody's Baa2 (Negative) ratings, $570B 2026 AI debt pipeline (0.78x $735B Big Four capex), and GPU-collateral haircut schedule."),'table_7.15_credit_monitor.csv','acc-amber')
  +'</div>';
  hbar('c-bf',f.map(r=>r['Archetype']),f.map(r=>num(r['Formation_Prob_Pct'])),{colors:['#AD1457','#0057B8','#047857','#0284C7']});
  hbar('c-br',rk.map(r=>r['Archetype']),rk.map(r=>num(r['Total_Loss_Severe_$B'])),{colors:['#C2410C','#0057B8','#AD1457','#047857']});
  hbar('c-bp',pol.map(r=>r['Intervention']),pol.map(r=>num(r['Net_Benefit_$B_Base'])),{colors:['#047857','#0057B8','#0284C7','#D97706']});
  $('#t-br').innerHTML=dtable(rk,colsOf(rk),{});
+ if(DATA.burst_regime&&DATA.burst_regime.length)$('#t-breg').innerHTML=dtable(DATA.burst_regime,colsOf(DATA.burst_regime),{});
  $('#t-gdp').innerHTML=dtable(gdp,colsOf(gdp),{});
  $('#t-bp').innerHTML=dtable(pol,colsOf(pol),{});
  if(dr.length)$('#t-dr').innerHTML=dtable(dr,colsOf(dr),{});
@@ -1596,7 +1605,7 @@ function buildBacktest(){
  +kpiCard('2008 Mortgage Scorecard',(pass08||11)+' PASS','1 FAIL · 2 INFO','Recovers Investors 1st ($186.8B) & Originators first-to-fail','acc-green')
  +kpiCard('2001 Telecom Scorecard',(passTel||8)+' PASS','1 PARTIAL · 2 FAIL','Recovers Vendors 1st ($82.2B) & AltCarriers least stable','acc-blue')
  +kpiCard('Out-of-Sample Rank Fit','ρ = 0.80','both historical crises','Exact head & tail loss ordering in 2008; head & #2 in 2001','acc-violet')
- +kpiCard('401(k)/IRA Big Tech Floor','$2.78T','32.7% S&P 500 weight','Quintile-MPC wealth drag $4.7–5.5B vs. $14.9B uniform','acc-amber')
+ +kpiCard('401(k)/IRA Big Tech Floor','$2.78T','32.7% S&P 500 weight','Appendix A cohort-MPC sensitivity on Fed Z.1 US household base','acc-amber')
  +'</div>'
  +(cmp.length?'<div style="margin-top:18px">'+card(TT('compare_summary.csv'),dlBtn('compare_summary.csv','DATA.compare_summary')+'<div id="t-bt-cmp"></div>'+xpl("Head-to-head structural comparison across the 2026 AI stack and the 2007–2008 U.S. mortgage system produced by build_compare_2008_ai.py."),'compare_summary.csv','acc-blue')+'</div>':'')
  +'<div class="grid g2" style="margin-top:18px">'
@@ -1703,7 +1712,7 @@ const DIAG_NOTES={
  "table_8.1.csv":"Geweke split-window stationarity diagnostics with Holm–Bonferroni multiplicity correction.",
  "table_8.2.csv":"Independent multi-seed full-sample replication checks (<3 pooled SE tolerance).",
  "table_8.3.csv":"Cross-noise-scale equilibrium stability and DWL rank preservation across σ ∈ {2.5%, 5%, 10%}.",
- "table_8.4.csv":"Jansen/Saltelli global Sobol variance decomposition (N=2,048, 500 bootstrap resamples): Hardware revenue scale (ST=0.58) and shared circularity (ST=0.35) govern core-game DWL.",
+ "table_8.4.csv":"Jansen/Saltelli global Sobol variance decomposition (N=2,048, 500 bootstrap resamples, exact mixed-NE fallback): Hardware revenue scale and shared circularity co-drive core-game DWL, with strictly positive margin sensitivity.",
  "table_8.5.csv":"Structural assumption register detailing justification, diagnostic check, and falsification risk for every modeling assumption.",
  "table_7.10_bubble_formation.csv":"Scenario-calibrated logistic bubble-vulnerability scores and z±0.4 robustness bands.",
  "table_7.11_burst_ranking.csv":"Severe and mild first-round burst loss hierarchy across direct and network channels.",
@@ -1713,7 +1722,7 @@ const DIAG_NOTES={
  "table_7.15_credit_monitor.csv":"December 2026 fixed-income credit monitor (Oracle 384.87 bp 5Y CDS record, 6.41%/yr implied hazard, $570B debt pipeline).",
  "table_7.19_geography_overlay.csv":"Cross-economy severe GDP-at-risk under the portable two-channel transmission rule (US calibrated; EU, China, Japan, South Korea illustrative).",
  "table_8.6.csv":"110-parameter validated empirical inputs register (December 2026 vintage).",
- "pred_A_scenario_ledger.csv":"Macro-financial scenario ledger comparing mild, severe, and conditional-tranche activation ($916.6B) regimes.",
+ "pred_A_scenario_ledger.csv":"Macro-financial scenario ledger comparing current-effective ($425.4B), mild, full-signed severe ($563.2B), and conditional-tranche activation ($623.2B) regimes.",
  "pred_B_trigger_watchlist.csv":"Ordered five-channel catalytic indicator and market tripwire watchlist.",
  "pred_C_valuation_watchlist.csv":"Compact 23-issuer December 2026 valuation triage watchlist.",
  "pred_D_robustness_ledger.csv":"Summary of OAT extremes, 300 joint weight draws, multi-seed replications, and Sobol variance audits.",

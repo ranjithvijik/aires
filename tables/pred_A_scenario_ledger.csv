@@ -1,4 +1,5 @@
 Scenario,Frame_$B,Impair_share,Capex_cut,Direct_loss_$B,Second_round_$B,GDP_loss_$B,GDP_share_pct,Reading
-Mild,856.6,0.3,0.1,159.9,n/a (severe-only),79.9,0.242,"Bad quarter, no recession print"
-Severe (base prediction),856.6,0.7,0.3,373.1,17.9,235.4,0.712,Upstream-concentrated repricing
-Activation-then-severe (scaled x1.070),916.6,0.7,0.3,399.2,19.2 (scaled),251.9,0.762,Every burst figure scales up ~7%
+"Current-Effective Severe (Dec 9, 2026 cutoff; $0 FY2029 guarantee)",425.4,0.7,0.3,184.4,Cloud #1 ($114.4B) > FM #2 > HW #3,85.8,0.26,Pre-FY2029 effective horizon: Cloud Providers #1
+Mild (Full Signed Schedule),563.2,0.3,0.1,114.8,n/a (severe-only),29.9,0.09,"Earnings compression, no systemic credit event"
+Severe (Full Signed Schedule; FY2029+ guarantee active),563.2,0.7,0.3,267.9,6.0,87.7,0.265,Post-FY2029 signed circular schedule: Cloud Providers #1 > Hardware #2
+Conditional Tranche Activation (scaled x1.107),623.2,0.7,0.3,296.4,6.6 (scaled),97.0,0.293,+$60B milestone activation lifts losses ~11%

@@ -1,6 +1,6 @@
 Policy Scenario,DWL Reduction ($B),Welfare Improvement (%),Implementation Cost ($B),Net Annual Benefit ($B),Benefit-Cost Ratio,Source
-Combined Intervention,142.93,55.0,15.00,127.93,9.53,Policy interaction / overlap benchmark (Crémer et al. 2019)
-API Interoperability Mandate,90.95,35.0,5.00,85.95,18.19,EU Digital Markets Act (European Commission 2022)
-Antitrust Enforcement,64.97,25.0,2.00,62.97,32.48,DOJ/FTC costs (Baker 2019)
-Innovation Subsidies,58.47,22.5,8.00,50.47,7.31,CHIPS Act (CBO Jul 2022 cost estimate) & IRA credits (JCT scores)
-Data Sharing Mandate,46.78,18.0,3.00,43.78,15.59,"Krämer, Senellart & de Streel (2020), Making Data Portability More Effective, CERRE"
+Combined Intervention,87.57,55.0,15.00,72.57,5.84,Policy interaction / overlap benchmark (Crémer et al. 2019)
+API Interoperability Mandate,55.73,35.0,5.00,50.73,11.15,EU Digital Markets Act (European Commission 2022)
+Antitrust Enforcement,39.80,25.0,2.00,37.80,19.90,DOJ/FTC costs (Baker 2019)
+Innovation Subsidies,35.82,22.5,8.00,27.82,4.48,CHIPS Act (CBO Jul 2022 cost estimate) & IRA credits (JCT scores)
+Data Sharing Mandate,28.66,18.0,3.00,25.66,9.55,"Krämer, Senellart & de Streel (2020), Making Data Portability More Effective, CERRE"

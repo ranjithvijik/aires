@@ -1,5 +1,5 @@
 Player Category,Degree,Betweenness,PageRank,Eigenvector
-Hardware,0.333,0.0,0.33,0.625
-Cloud Providers,0.5,0.0,0.211,0.334
-Foundation Models,0.667,0.333,0.352,0.706
-LLM Wrappers,0.167,0.0,0.108,0.002
+Hardware,0.5,0.0,0.449,0.178
+Cloud Providers,0.667,0.167,0.476,0.685
+Foundation Models,0.333,0.0,0.038,0.706
+LLM Wrappers,0.167,0.0,0.038,0.002

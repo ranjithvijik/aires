@@ -310,29 +310,87 @@ def main():
     fig.tight_layout()
     savefig(fig, "pred_gdp_waterfall")
 
-    # ---- F4: scenario ladder ----
+    # ---- F4: contractual schedule & loss-regime reversal + switching frontier ----
     _deps_live = pd.read_csv(os.path.join(TABLES, "industry_dependencies_enhanced.csv"))
     if "Booking_Status" in _deps_live.columns:
         _deps_live = _deps_live[_deps_live["Booking_Status"].fillna("").astype(str).str.lower() == "committed"]
     _base_frame = round(float(pd.to_numeric(_deps_live["Dependency_Value_Billions"], errors="coerce").fillna(0.0).sum()), 2)
+    _eff_frame = round(float(pd.to_numeric(_deps_live.get("Effective_Cutoff_Billions", _deps_live["Dependency_Value_Billions"]), errors="coerce").fillna(0.0).sum()), 2)
     _act_frame = round(_base_frame + 60.0, 1)
-    fig, ax = plt.subplots(figsize=(6.4, 3.4))
-    cats = [f"Mild\n(frame {_base_frame:.0f})", f"Severe base\n(frame {_base_frame:.0f})", f"Activation\n(frame ~{_act_frame:.0f})"]
-    frames = [_base_frame, _base_frame, _act_frame]
     mild_total_loss = float(burst["Total_Loss_Mild_$B"].sum())
     sev_total_loss = float(burst["Total_Loss_Severe_$B"].sum())
-    losses = [mild_total_loss, sev_total_loss, sev_total_loss * _act_frame / _base_frame]
-    x = np.arange(3)
-    b1 = ax.bar(x, frames, 0.45, label="Booked frame ($B)", color="0.75", edgecolor="black")
-    ax2 = ax.twinx()
-    b2 = ax2.bar(x + 0.0, losses, 0.18, label="Total burst loss ($B)", color=OI[1], edgecolor="black")
-    ax.set_xticks(x, cats); ax.set_ylabel("Committed frame ($B)"); ax2.set_ylabel("Total burst loss ($B)")
-    ax.legend(handles=[b1[0], b2[0]],
-              labels=["Booked frame ($B, left axis)",
-                      "Total burst loss ($B, right axis)"],
-              fontsize=8, loc="upper left")
-    ax.set_title("Committed Circular Exposure and Burst Losses Across Scenarios")
-    ax.text(2, _act_frame + 12, "+$60B cond.", ha="center", fontsize=8, style="italic")
+
+    import contextlib
+    import io
+    import ai_ecosystem_model as M
+    _data_live = M.load_all_data()
+    _hhi_sh = M.within_layer_hhi_map(normalized=True)
+    _bb_live = M.BubbleBurstAnalyzer(
+        _data_live["players"], M.CircularDealsAnalyzer(_data_live["dependencies"]),
+        dependencies_df=_data_live["dependencies"], hhi_shares=_hhi_sh, output_dir=TABLES)
+    _gf_live = M.GameTheoryFramework(_data_live["players"])
+    with contextlib.redirect_stdout(io.StringIO()):
+        _gf_live.construct_payoff_matrices()
+        _gf_live.find_nash_equilibria()
+    _jc_live = M.StructuralEstimationAnalyzer(_gf_live, _bb_live, output_dir=TABLES).joint_order_check(n_draws=300, seed=7)
+    _reg_p = os.path.join(TABLES, "table_7.11b_ledger_regime_sensitivity.csv")
+    _reg_df = pd.read_csv(_reg_p) if os.path.exists(_reg_p) else _bb_live.ledger_regime_sensitivity()
+    _thresh = _bb_live.hardware_displacement_threshold()
+
+    fig, (ax_l, ax_r) = plt.subplots(1, 2, figsize=(9.4, 3.9), gridspec_kw={"width_ratios": [1.45, 1.0]})
+    _rsub = _reg_df.iloc[:5].copy()
+    _rlabs = ["Current-Eff.\n($425.4B)", "Full Signed\n($563.2B)", "Excl. $110B\nAWS-Anth.", "Excl. $105B\nNVDA Guar.", "+M02 $390B\n10-Q Supply"]
+    _rx = np.arange(len(_rsub))
+    _w = 0.25
+    ax_l.bar(_rx - _w, _rsub["HW_Severe_$B"], _w, label="Hardware", color=ARCH_C["Hardware"], edgecolor="black")
+    ax_l.bar(_rx, _rsub["Cloud_Severe_$B"], _w, label="Cloud Providers", color=ARCH_C["Cloud Providers"], edgecolor="black")
+    ax_l.bar(_rx + _w, _rsub["FM_Severe_$B"], _w, label="Foundation Models", color=ARCH_C["Foundation Models"], edgecolor="black")
+    for idx_r, row_r in _rsub.reset_index(drop=True).iterrows():
+        top_v = max(float(row_r["HW_Severe_$B"]), float(row_r["Cloud_Severe_$B"]), float(row_r["FM_Severe_$B"]))
+        win_tag = "HW #1" if str(row_r["Rank_1"]) == "Hardware" else "Cloud #1"
+        ax_l.text(idx_r, top_v + 4.0, win_tag, ha="center", fontsize=7.2, fontweight="bold")
+    ax_l.set_xticks(_rx, _rlabs, fontsize=7.0)
+    ax_l.set_ylim(0, max(float(_rsub["HW_Severe_$B"].max()), float(_rsub["Cloud_Severe_$B"].max())) * 1.24)
+    ax_l.set_ylabel("Severe burst loss ($B)")
+    ax_l.set_title("(a) Loss Incidence Across Contractual Regimes", fontsize=9.5)
+    ax_l.legend(fontsize=7, loc="upper left", frameon=True)
+
+    _m_grid = np.linspace(0.0, 200.0, 25)
+    _hw_curve, _cl_curve, _fm_curve = [], [], []
+    _raw_deps = M.EmbeddedDataSource.get_industry_dependencies()
+    _m02_m = _raw_deps["Contract_ID"].astype(str).str.strip() == "M02"
+    for _mv in _m_grid:
+        _dm = _raw_deps.copy()
+        if float(_mv) > 0.0:
+            _dm.loc[_m02_m, "Booking_Status"] = "committed"
+            _dm.loc[_m02_m, "Dependency_Value_Billions"] = float(_mv)
+        _cam = M.CircularDealsAnalyzer(_dm, value_col="Dependency_Value_Billions")
+        _bbm = M.BubbleBurstAnalyzer(
+            _data_live["players"], _cam, dependencies_df=_dm,
+            hhi_shares=_hhi_sh, output_dir=TABLES, value_col="Dependency_Value_Billions")
+        _rkm = _bbm.burst_impact().set_index("Archetype")
+        _hw_curve.append(float(_rkm.loc["Hardware", "Total_Loss_Severe_$B"]))
+        _cl_curve.append(float(_rkm.loc["Cloud Providers", "Total_Loss_Severe_$B"]))
+        _fm_curve.append(float(_rkm.loc["Foundation Models", "Total_Loss_Severe_$B"]))
+    ax_r.plot(_m_grid, _hw_curve, color=ARCH_C["Hardware"], lw=2.2, label="Hardware severe loss")
+    ax_r.plot(_m_grid, _cl_curve, color=ARCH_C["Cloud Providers"], lw=2.2, ls="--", label="Cloud severe loss")
+    ax_r.plot(_m_grid, _fm_curve, color=ARCH_C["Foundation Models"], lw=1.6, ls="-.", label="FM severe loss")
+    _ms = float(_thresh["m02_rank1_threshold_b"])
+    _mtie = float(_thresh["tie_loss_b"])
+    _c01_r2 = float(_thresh["c01_rank2_threshold_b"])
+    _c01_pct = float(_thresh["c01_rank2_share_pct"])
+    ax_r.axvline(_ms, color="#DC2626", ls=":", lw=1.4)
+    ax_r.scatter([_ms], [_mtie], color="#DC2626", s=45, zorder=5)
+    ax_r.annotate(f"HW #1 crossover:\n${_ms:.1f}B M02 ({_thresh['m02_rank1_share_pct']:.1f}%)\n[C01 #2: ${_c01_r2:.1f}B / {_c01_pct:.1f}%]",
+                  xy=(_ms, _mtie), xytext=(_ms + 18.0, _mtie - 36.0),
+                  fontsize=7.0, fontweight="bold", color="#991B1B",
+                  bbox=dict(facecolor="white", edgecolor="#FCA5A5", boxstyle="round,pad=0.25", alpha=0.92),
+                  arrowprops=dict(arrowstyle="->", color="#DC2626", lw=1.0))
+    ax_r.set_xlabel("Active M02 upstream supply commitment ($B on $563.2B base)")
+    ax_r.set_ylabel("Severe loss ($B)")
+    ax_r.set_ylim(45, max(max(_hw_curve), max(_cl_curve)) * 1.15)
+    ax_r.set_title("(b) Upstream Rank-1 Crossover Frontier", fontsize=9.5)
+    ax_r.legend(fontsize=6.8, loc="upper left", frameon=True)
     fig.tight_layout()
     savefig(fig, "pred_scenario_ladder")
 
@@ -417,26 +475,28 @@ def main():
     fig.tight_layout()
     savefig(fig, "pred_valuation_scatter")
 
-    # ---- F6: robustness survival ----
+    # ---- F6: robustness survival (100% live from decisive joint_order_check) ----
     _core_stab_rows = stab[stab["Game"].str.contains("Hardware") & stab["Game"].str.contains("Cloud")]
     core_stab_pct = float(_core_stab_rows["NE_Stability_Pct"].iloc[0]) if not _core_stab_rows.empty else 62.1
-    fig, ax = plt.subplots(figsize=(7.2, 3.4))
-    labels = ["OAT extremes\n(16 runs)", "Joint draws\n(300)", "Reseed\n(12 games)",
+    _oat_b_pct = 100.0 * float(_jc_live["oat_burst_matches"]) / max(float(_jc_live["oat_burst_runs"]), 1.0)
+    _oat_f_pct = 100.0 * float(_jc_live["oat_formation_matches"]) / max(float(_jc_live["oat_formation_runs"]), 1.0)
+    _up_pct = float(_jc_live.get("upstream_first_pct", _jc_live["hw_first_pct"] + _jc_live["cloud_first_pct"]))
+    fig, ax = plt.subplots(figsize=(7.4, 3.5))
+    labels = ["OAT extremes\n(16 runs)", "Joint 4-rank\nexact (300)", "Top-1 thesis\n(Upstream / FM)",
               "Noise*\n(2.5/5/10%)"]
-    burst_surv = [100.0, 100.0, 100.0, core_stab_pct]
-    form_surv = [43.8, 52.0, core_stab_pct, core_stab_pct]  # live 7/16 OAT, 52% joint (disclosed weaker link)
+    burst_surv = [_oat_b_pct, float(_jc_live["burst_exact_pct"]), _up_pct, core_stab_pct]
+    form_surv = [_oat_f_pct, float(_jc_live["formation_exact_pct"]), float(_jc_live["fm_top_pct"]), core_stab_pct]
     x = np.arange(len(labels))
-    bars_b = ax.bar(x - 0.2, burst_surv, 0.4, label="Burst rank holds (%)", color=OI[0],
+    bars_b = ax.bar(x - 0.2, burst_surv, 0.38, label="Loss ranking / Upstream #1 (%)", color=OI[0],
                     edgecolor="black")
     bars_b[3].set_hatch("///")
-    ax.bar(x + 0.2, form_surv, 0.4, label="Formation rank holds (%)", color=OI[5], edgecolor="black")
-    ax.set_xticks(x, labels); ax.set_ylabel("Survival / agreement (%)"); ax.set_ylim(0, 112)
+    ax.bar(x + 0.2, form_surv, 0.38, label="Vulnerability ranking / FM #1 (%)", color=OI[5], edgecolor="black")
+    ax.set_xticks(x, labels); ax.set_ylabel("Survival / agreement (%)"); ax.set_ylim(0, 115)
     for i, (b_, f_) in enumerate(zip(burst_surv, form_surv)):
-        ax.text(i - 0.2, b_ + 1.5, f"{b_:.0f}" if b_ == int(b_) else f"{b_:.1f}",
-                ha="center", fontsize=8, fontweight="bold")
-        ax.text(i + 0.2, f_ + 1.5, f"{f_:.1f}", ha="center", fontsize=8)
-    ax.set_title("Parameter-Perturbation Survival: Burst vs. Formation Rankings")
-    ax.legend(fontsize=8)
+        ax.text(i - 0.2, b_ + 1.5, f"{b_:.1f}", ha="center", fontsize=7.5, fontweight="bold")
+        ax.text(i + 0.2, f_ + 1.5, f"{f_:.1f}", ha="center", fontsize=7.5)
+    ax.set_title("Decisive Parameter-Perturbation Survival: Loss vs. Vulnerability Rankings")
+    ax.legend(fontsize=7.5, loc="upper left")
     fig.tight_layout()
     savefig(fig, "pred_robustness_survival")
 
@@ -498,8 +558,8 @@ def main():
     committed["Value_$B"] = pd.to_numeric(committed["Value_$B"], errors="coerce")
     committed["Share"] = pd.to_numeric(committed["Share_of_Committed_Pct"], errors="coerce")
     memo["Value_$B"] = pd.to_numeric(memo["Value_$B"], errors="coerce")
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.4),
-                                  gridspec_kw={"width_ratios": [3, 1.4]})
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(8.6, 3.6),
+                                  gridspec_kw={"width_ratios": [1.8, 2.2]})
     cc = [OI[0], OI[1], OI[5]]
     bars = ax.bar(committed["Layer"].str.replace("-procurement", "\nproc.")
                   .str.replace("-equity", "\n eq.").str.replace("-guarantee", "\n guar."),
@@ -507,16 +567,24 @@ def main():
     for b, v, s in zip(bars, committed["Value_$B"], committed["Share"]):
         ax.text(b.get_x() + b.get_width() / 2, v + 8, f"${v:.0f}B\n({s:.1f}%)",
                 ha="center", fontsize=8, fontweight="bold")
-    ax.set_ylim(0, 620)
-    ax.set_ylabel("Booked value ($B)")
-    ax.set_title("(a) Committed Exposure by Instrument Layer")
-    memo_labels = [str(lbl).replace("-", "\n").replace(" ", "\n") + "\n(MEMO)"
-                   for lbl in memo["Layer"]]
+    ax.set_ylim(0, max(float(committed["Value_$B"].max()) * 1.28, 480.0))
+    ax.set_ylabel("Committed value ($B)")
+    ax.set_title("(a) Audited Committed Ledger ($563.2B)", fontsize=9.5)
+    _short_memo = {
+        "recognized-revenue-memo": "Past sales\nrun-rate",
+        "upstream-purchase-obligation": "Upstream\n10-Q supply",
+        "prospective-capacity": "Prosp.\nMOUs",
+        "vertical-integration": "M&A\ncontrol",
+        "api-flow-proxy": "API flow\nproxy",
+    }
+    memo_labels = [_short_memo.get(str(lbl), str(lbl).replace("-", "\n")) for lbl in memo["Layer"]]
     ax2.bar(memo_labels, memo["Value_$B"],
-            color="0.8", edgecolor="black", hatch="///")
+            color="0.82", edgecolor="black", hatch="///")
+    ax2.tick_params(axis="x", labelsize=7.2)
     for i, v in enumerate(memo["Value_$B"]):
-        ax2.text(i, v + 12, f"${v:.0f}B", ha="center", fontsize=8, style="italic")
-    ax2.set_title("(b) Excluded Memo Items\n(Tracked, Unbooked)")
+        ax2.text(i, v + 14, f"${v:.0f}B" if v >= 10 else f"${v:.1f}B",
+                 ha="center", fontsize=7.5, style="italic")
+    ax2.set_title("(b) Excluded Memo Items (0% in Committed Total)", fontsize=9.5)
     ax2.set_ylabel("Tracked value ($B)")
     ax2.set_ylim(0, max(float(memo["Value_$B"].max()) * 1.2, 100.0))
     fig.suptitle("Circular Capital Accounting Perimeter: Committed vs. Excluded Exposures",
@@ -764,8 +832,8 @@ def main():
     ax.set_xlim(0, cd["HHI_Contribution_Pct"].max() * 1.32)
     top2_conc = float(cd["HHI_Contribution_Pct"].nlargest(2).sum())
     tot_hhi = float(cd["HHI_Points"].sum())
-    ax.set_xlabel("Share of cross-stack concentration index (%)")
-    ax.set_title(f"Cross-Stack Concentration Decomposition (Top Two Layers: {top2_conc:.1f}% of HHI {tot_hhi:,.0f})")
+    ax.set_xlabel("Share of 4-layer vertical revenue dispersion (%)")
+    ax.set_title(f"Vertical Revenue Dispersion Across Stack Layers (Top Two: {top2_conc:.1f}% of {tot_hhi:,.0f}; N=4 Floor 2,500)")
     fig.tight_layout()
     savefig(fig, "pred_concentration")
 
@@ -805,20 +873,34 @@ def main():
     sev_total = round(sev_total_loss, 1)
     r2_total = round(r2_sum, 1)
     act_scale = _act_frame / _base_frame
+    _eff_row = _reg_df[_reg_df["Regime"].str.contains("Current-Effective", case=False)]
+    _eff_sev = round(float(_eff_row["Total_Severe_$B"].iloc[0]), 1) if not _eff_row.empty else round(sev_total * (_eff_frame / _base_frame), 1)
+    _eff_gdp_df = _bb_live.gdp_impact(_eff_sev)
+    _eff_g_sev = _eff_gdp_df[(_eff_gdp_df["Channel"] == "Combined") & (_eff_gdp_df["Severity"] == "severe")].iloc[0]
+    _eff_cl_b = float(_eff_row["Cloud_Severe_$B"].iloc[0]) if not _eff_row.empty else 114.4
+    _sig_sorted = burst.sort_values("Burst_Rank").reset_index(drop=True)
+    _sig_r1 = str(_sig_sorted.loc[0, "Archetype"])
+    _sig_r2 = str(_sig_sorted.loc[1, "Archetype"])
     scen = pd.DataFrame([
-        {"Scenario": "Mild", "Frame_$B": _base_frame, "Impair_share": 0.30, "Capex_cut": 0.10,
+        {"Scenario": "Current-Effective Severe (Dec 9, 2026 cutoff; $0 FY2029 guarantee)",
+         "Frame_$B": _eff_frame, "Impair_share": 0.70, "Capex_cut": 0.30,
+         "Direct_loss_$B": _eff_sev, "Second_round_$B": f"Cloud #1 (${_eff_cl_b:.1f}B) > FM #2 > HW #3",
+         "GDP_loss_$B": round(float(_eff_g_sev["GDP_Loss_$B"]), 1),
+         "GDP_share_pct": round(float(_eff_g_sev["GDP_Share_Pct"]), 3),
+         "Reading": "Pre-FY2029 effective horizon: Cloud Providers #1"},
+        {"Scenario": "Mild (Full Signed Schedule)", "Frame_$B": _base_frame, "Impair_share": 0.30, "Capex_cut": 0.10,
          "Direct_loss_$B": mild_total, "Second_round_$B": "n/a (severe-only)",
          "GDP_loss_$B": round(mtot, 1), "GDP_share_pct": round(mpct, 3),
-         "Reading": "Bad quarter, no recession print"},
-        {"Scenario": "Severe (base prediction)", "Frame_$B": _base_frame, "Impair_share": 0.70,
+         "Reading": "Earnings compression, no systemic credit event"},
+        {"Scenario": "Severe (Full Signed Schedule; FY2029+ guarantee active)", "Frame_$B": _base_frame, "Impair_share": 0.70,
          "Capex_cut": 0.30, "Direct_loss_$B": sev_total, "Second_round_$B": f"{r2_total:.1f}",
          "GDP_loss_$B": round(stot, 1), "GDP_share_pct": round(spct, 3),
-         "Reading": "Upstream-concentrated repricing"},
-        {"Scenario": f"Activation-then-severe (scaled x{act_scale:.3f})", "Frame_$B": _act_frame, "Impair_share": 0.70,
+         "Reading": f"Post-FY2029 signed circular schedule: {_sig_r1} #1 > {_sig_r2} #2"},
+        {"Scenario": f"Conditional Tranche Activation (scaled x{act_scale:.3f})", "Frame_$B": _act_frame, "Impair_share": 0.70,
          "Capex_cut": 0.30, "Direct_loss_$B": round(sev_total * act_scale, 1),
          "Second_round_$B": f"{round(r2_total * act_scale, 1):.1f} (scaled)",
          "GDP_loss_$B": round(stot * act_scale, 1),
-         "GDP_share_pct": round(spct * act_scale, 3), "Reading": f"Every burst figure scales up ~{(act_scale-1)*100:.0f}%"},
+         "GDP_share_pct": round(spct * act_scale, 3), "Reading": f"+$60B milestone activation lifts losses ~{(act_scale-1)*100:.0f}%"},
     ])
     save_table(scen, "pred_A_scenario_ledger")
 
@@ -834,7 +916,7 @@ def main():
          "Observable": "GPU-collateral paper spreads; 'strategic' extensions", "Current_marker": "CoreWeave 2031 bond yields 16-18% & >1,000bp CDS; $25.5B mcap",
          "Tripwire": "Failed roll / collateral-class repricing"},
         {"Rank": 4, "Trigger": "Rating/spread contagion",
-         "Observable": "Single-name CDS + rating actions in burst order", "Current_marker": "Oracle 5Y 384.87bp record (Dec 4 2026); BBB-; $570B pipeline (0.78x capex)",
+         "Observable": "Single-name CDS + rating actions in burst order", "Current_marker": "Oracle 5Y 384.87bp (Dec 4 2026, ICE/Markit); S&P BBB- / Moody's Baa2 Neg; $570B pipeline",
          "Tripwire": "Next leveraged name gaps like Oracle"},
         {"Rank": 5, "Trigger": "Hyperscaler capex guidance cut",
          "Observable": "Earnings-call capex language (joint cuts)", "Current_marker": "$735B 2026 guidance sum = demand floor",
@@ -859,10 +941,17 @@ def main():
     else:
         salt_txt = "P1 revenue top (0.64); Shared circularity ST=0.33"
     rob = pd.DataFrame([
-        {"Attack": "16 one-at-a-time extremes", "Burst_rank": "Holds 16/16, HW first always",
-         "Formation_rank": "Holds 8/16 (honest weaker link)", "Source": "RobustnessBattery OAT"},
-        {"Attack": "300 joint draws", "Burst_rank": "100% agreement",
-         "Formation_rank": "61% agreement (FM top 97%)", "Source": "Joint-draw check (seed 7)"},
+        {"Attack": "16 one-at-a-time exposure/weight extremes (0.25x-4x)",
+         "Burst_rank": f"Holds {int(_jc_live['oat_burst_matches'])}/{int(_jc_live['oat_burst_runs'])} (flips when HW exposure <=0.5x or Cloud >=2x)",
+         "Formation_rank": f"Holds {int(_jc_live['oat_formation_matches'])}/{int(_jc_live['oat_formation_runs'])} (FM top across weight swings)",
+         "Source": "StructuralEstimationAnalyzer OAT"},
+        {"Attack": "300 joint draws (guarantee g~U(0,1), exposure +/-30%, recovery 15-45%)",
+         "Burst_rank": (f"Upstream #1 in {_jc_live['upstream_first_pct']:.1f}% "
+                        f"(Cloud {_jc_live['cloud_first_pct']:.1f}%, HW {_jc_live['hw_first_pct']:.1f}%, "
+                        f"exact 4-rank {_jc_live['burst_exact_pct']:.1f}%, tau={_jc_live['burst_tau']:.2f})"),
+         "Formation_rank": (f"{_jc_live['formation_exact_pct']:.1f}% exact 4-rank "
+                            f"(FM top {_jc_live['fm_top_pct']:.1f}%, tau={_jc_live['formation_tau']:.2f})"),
+         "Source": "Decisive joint-draw check (seed 7)"},
         {"Attack": "2 reseed reruns (12 games)", "Burst_rank": "All replicate in tolerance",
          "Formation_rank": "All replicate in tolerance", "Source": "Seed screen"},
         {"Attack": "Noise 2.5/5/10%", "Burst_rank": f"{core_stab_pct:.1f}% Nash reproduction at base",
@@ -1253,7 +1342,7 @@ def main():
                 for i, v in enumerate(_lvls)]
         _assert_no_overlap(fig, anns, "pred_timing_call")
         ax.set_xticks(x, _steps)
-        ax.set_ylabel("Quarters from Sept 2026 vintage")
+        ax.set_ylabel("Quarters from December 2026 vintage")
         ax.set_ylim(0, max(_lvls) + 3.5)
         ax.set_title("Conditional Horizon Bridge from Base Hazard Clock")
         fig.tight_layout()
@@ -1353,7 +1442,7 @@ def main():
         {"stem": "pred_F_early_warning", "figures": "pred_open_weights",
          "use": "Sections 6-7: five-screen early-warning dashboard per archetype"},
         {"stem": "pred_G_burst_timing", "figures": "pred_timing_window",
-         "use": "Burst-timing addendum: hazard-implied window + median per archetype (Sept 2026 vintage)"},
+         "use": "Burst-timing addendum: hazard-implied window + median per archetype (Dec 2026 vintage)"},
         {"stem": "pred_H_company_losses", "figures": "pred_company_losses",
          "use": "Burst-loss addendum: 23-company severe/mild split on mcap and exposure bases"},
         {"stem": "pred_I_price_gauges", "figures": "pred_gauge_backtest",

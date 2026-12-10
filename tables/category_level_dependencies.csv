@@ -1,6 +1,6 @@
 Dependent_Category,Dependency_Category,Total_Dependency_Value_Billions,Aggregate_Risk_Level,Number_of_Dependencies
-Foundation Models,Hardware,535.4,Critical,2
-Foundation Models,Cloud Providers,282.2,Critical,9
-Cloud Providers,Foundation Models,31.5,High,3
+Foundation Models,Cloud Providers,423.7,Critical,13
+Foundation Models,Hardware,105.0,Critical,1
+Hardware,Cloud Providers,28.0,High,1
 Cloud Providers,Hardware,5.5,Critical,2
-LLM Wrappers,Foundation Models,2.0,High,1
+LLM Wrappers,Cloud Providers,1.0,Medium,1

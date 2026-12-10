@@ -1,7 +1,7 @@
 Game,NE_Stability_Pct,Mean_DWL_$B,Screen
-Hardware-LLM Wrappers,97.4,99.71,review: stable loss pocket
-Cloud Providers-LLM Wrappers,97.6,87.45,review: stable loss pocket
-Hardware-Foundation Models,81.6,87.01,review: stable loss pocket
-Cloud Providers-Foundation Models,81.3,75.55,review: stable loss pocket
-Hardware-Cloud Providers,61.5,38.39,—
-Foundation Models-LLM Wrappers,57.0,27.37,—
+Hardware-LLM Wrappers,97.4,99.77,review: stable loss pocket
+Cloud Providers-LLM Wrappers,97.6,87.52,review: stable loss pocket
+Hardware-Foundation Models,81.6,86.08,review: stable loss pocket
+Cloud Providers-Foundation Models,81.3,74.92,review: stable loss pocket
+Hardware-Cloud Providers,61.5,40.6,—
+Foundation Models-LLM Wrappers,57.0,27.07,—

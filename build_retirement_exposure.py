@@ -78,13 +78,13 @@ def main():
          "direct holdings, taxable accounts (caveat: equity funds include non-S&P/intl holdings)"),
         ("Top-10% share of equities (Fed DFA)", DFA_TOP10,
          "S: Fed Distributional Financial Accounts via 22V/FH analysis"),
-        ("Paper uniform wealth channel, severe ($B)", wealth_uniform,
-         f"Live: tables/table_7.12_gdp_impact.csv (MPC {WEALTH_MPC_UNIFORM:.2f})"),
-        ("Implied severe market-cap loss ($B)", round(mktcap_loss, 1),
-         f"{wealth_uniform:.1f} / {WEALTH_MPC_UNIFORM:.2f}: the equity base the 4c MPC applies to"),
+        ("Paper BEA/Fed-Z.1 US household wealth drag, severe ($B)", wealth_uniform,
+         f"Live: tables/table_7.12_gdp_impact.csv (58% US household equity share x MPC {WEALTH_MPC_UNIFORM:.2f})"),
+        ("Implied US household-held impaired equity base ($B)", round(mktcap_loss, 1),
+         f"{wealth_uniform:.1f} / {WEALTH_MPC_UNIFORM:.2f}: US resident household impaired equity base (Fed Z.1 58% share)"),
         ("Heterogeneous-MPC wealth channel memo ($B)",
          f"{min(hetero):.1f}-{max(hetero):.1f}",
-         f"Memo: same ${mktcap_loss:.1f}B base x (q x {MPC_TOPQ:.3f} + (1-q) x {MPC_REST:.3f}), "
+         f"Memo: same ${mktcap_loss:.1f}B US household base x (q x {MPC_TOPQ:.3f} + (1-q) x {MPC_REST:.3f}), "
          "q in [0.90, 0.93] anchored on DFA top-10% 87% (total-wealth quintile MPCs; "
          "illiquid 401k/IRA flow is an upper bound)"),
         ("High-MPC holders' balance-sheet slice ($B)",

@@ -1,2 +1,3 @@
 Metric,Value_telecom,AI_vintage,Band_telecom
-HHI,3870.9,3903.6,Highly Concentrated
+Within-Layer Horizontal Firm HHI (mean),4009.0,3792.6,"Highly Concentrated (>2,500 horizontal)"
+"Cross-Layer Vertical Dispersion (N=4 floor 2,500)",3870.9,3903.6,Descriptive vertical split (not horizontal market)

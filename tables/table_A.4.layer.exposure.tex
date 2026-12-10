@@ -10,16 +10,19 @@
 % \end{table}
 
 % --- tabular body below ---
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-Layer & Booked & Rows & Value\_\$B & Share\_of\_Committed\_Pct & Exposure\_Treatment \\
+Layer & Booked & Rows & Value\_\$B & Effective\_Cutoff\_\$B & Annual\_Flow\_\$B\_yr & Share\_of\_Committed\_Pct & Exposure\_Treatment \\
 \midrule
-committed-procurement & committed & 9 & 699.60 & 81.70 & Payment obligation: enters DebtRank propagation at face (A9) \\
-ownership-equity & committed & 7 & 52 & 6.10 & Enterprise-value exposure: valuation haircut + DCF adjust, not DebtRank \\
-credit-guarantee & committed & 1 & 105 & 12.30 & Contingent liability: booked at face and flagged; pays only on default \\
-prospective-capacity & MEMO (tracked, not booked) & 1 & 500 & N/A & MEMO: tracked, excluded from committed total and all loss math \\
-vertical-integration & MEMO (tracked, not booked) & 1 & 12.93 & N/A & MEMO: tracked as control, excluded from committed total and all loss math \\
-TOTAL committed & committed & 17 & 856.60 & 100 & sums the three committed layers above \\
-TOTAL tracked & committed + MEMO & 19 & 1,369.53 & N/A & committed total plus memo rows \\
+committed-procurement & committed & 10 & 406.20 & 373.40 & 69.47 & 72.10 & Multi-year purchase obligation stock (\$69.47B/yr annualized flow): seller revenue/receivable exposure \\
+ownership-equity & committed & 7 & 52 & 52 & 0 & 9.20 & Funded capital-stock stake: investor equity-buffer exposure only (excluded from seller revenue loss to prevent double counting) \\
+credit-guarantee & committed & 1 & 105 & 0 & 0 & 18.60 & Contingent lease guarantee cap (\$105B signed; \$0 effective at Dec 9 2026 cutoff, commences FY2029) \\
+recognized-revenue-memo & MEMO (tracked, not booked) & 1 & 430.40 & 0 & 430.40 & N/A & MEMO: recognized quarterly NVIDIA DC sales x4 run-rate; moved to revenue assumptions, excluded from committed total \\
+upstream-purchase-obligation & MEMO (tracked, not booked) & 1 & 390 & 390 & 203 & N/A & MEMO: external foundry/HBM supply commitments (NVIDIA Q3 FY27 10-Q); tested separately in Stress Regime 3 \\
+prospective-capacity & MEMO (tracked, not booked) & 1 & 500 & 0 & 0 & N/A & MEMO: non-binding MOU target, excluded from committed total and all loss math \\
+vertical-integration & MEMO (tracked, not booked) & 1 & 12.93 & 0 & 0 & N/A & MEMO: outright M\&A control transaction, excluded from committed total and all loss math \\
+api-flow-proxy & MEMO (tracked, not booked) & 1 & 2 & 0 & 2 & N/A & MEMO: legacy stylized API-spend proxy, superseded by C18 and excluded from committed total \\
+TOTAL committed & committed & 18 & 563.20 & 425.40 & 69.47 & 100 & sums the three committed layers above (stocks separated from annual flows) \\
+TOTAL tracked & committed + MEMO & 23 & 1,898.53 & 815.40 & 704.87 & N/A & committed total plus fenced non-contract memo rows \\
 \bottomrule
 \end{tabular}

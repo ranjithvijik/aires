@@ -1,22 +1,20 @@
 # AI Ecosystem Game Theory — Computational Pipeline
 
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-376%2F376-brightgreen)](#tests-and-coverage)
+[![Tests](https://img.shields.io/badge/tests-387%2F387-brightgreen)](#tests-and-coverage)
 [![Coverage](https://img.shields.io/badge/coverage-90%25-brightgreen)](#tests-and-coverage)
 
 *Licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).*
 
 Models the AI industry as a four-archetype game (Hardware, Cloud Providers,
-Foundation Models, LLM Wrappers) bound by 17 committed circular-financing edges ($856.60B; 19 rows tracked
-including a $500B prospective facility and a $12.93B vertical-integration
-acquisition that are disclosed, not booked), solves the six pairwise games, and carries the solution
-through welfare accounting, bubble diagnostics, burst-incidence ranking,
-GDP-at-risk, a 23-company valuation screen, and priced policy interventions.
-A prediction addendum computes an illustrative hazard-implied burst window
+Foundation Models, LLM Wrappers) bound by 18 audited committed circular-financing agreements ($563.20B signed face / $425.40B effective as of December 9, 2026 / $69.47B/yr procurement flow; 23 rows tracked
+including 5 fenced memo items totaling $1,335.33B: $430.40B recognized past sales run-rate, $390.00B external foundry/HBM supply obligations, a $500.00B prospective MOU facility, a $12.93B vertical-integration
+acquisition, and a $2.00B API flow proxy), solves the six pairwise games, and carries the solution
+through bilateral bargaining & illustrative welfare accounting, within-layer horizontal HHI diagnostics, schedule-conditional burst-incidence ranking,
+BEA-bridged domestic value-added GDP-at-risk, a 23-company valuation screen, and common-horizon priced policy interventions.
+An illustrative appendix (`Appendix A`) reports a constant-hazard maturity-window translation
 (first-tip system median Q2'29 under a stated 12-quarter lag; calendar timing
-remains unassigned in the prediction registry), splits burst losses across all
-23 screened companies on market-cap and committed deal-flow bases (NVIDIA
-midpoint $117.1B), and optionally triangulates both with price-based convexity
+remains unassigned in the prediction registry), defined-contribution 401(k)/IRA retirement cohort wealth-MPC sensitivity, firm-level pro-rata and deal-flow loss attribution, and optionally triangulates price-based convexity
 and crash-hazard gauges when `tables/price_history_weekly.csv` is supplied.
 Every number in the paper ([`article/ai_circularity_article.pdf`](article/ai_circularity_article.pdf)),
 the technical report, and the dashboard is produced by this pipeline.
@@ -108,7 +106,7 @@ flowchart TD
     C --> D["4. Prediction exhibits — python3 build_prediction_enhancement.py (~2 min)\npred_* exhibits: timing, company losses, optional price gauges"]
     D --> E["5. Backtest — python3 build_crisis_backtest.py (~1 min)\n2008 + telecom tables (30) + 14 backtest figures via real model classes"]
     E --> F["6. Compare — python3 build_compare_2008_ai.py (~1 min)\ncompare_summary.csv + 3 head-to-head exhibits"]
-    F --> M["7. Manuscript TeX — python3 build_manuscript_tex.py (~10 s)\nGenerates code-driven article/ai_circularity_article.tex (8 eqs, 19 tables, 41 figs, 49 refs)"]
+    F --> M["7. Manuscript TeX — python3 build_manuscript_tex.py (~10 s)\nGenerates code-driven article/ai_circularity_article.tex (9 eqs, 21 tables, 42 figs, 49 refs)"]
     M --> G["8. Dashboard — python3 build_interactive_dashboard.py (~30 s)\nRenders 15-tab offline dashboard.html over tables/, tables/backtest/, 63 figures & report"]
     G --> G3{"Gate: dashboard.html written, DATA payload mirrors resolve?"}
     G3 -->|yes| H["9. Tests — python3 -m unittest test_ai_ecosystem_model (~45-50 min)\nFull automated unit + integration + gate suite incl. A8 battery & TeX audits"]
@@ -123,12 +121,12 @@ flowchart TD
 |---|-------|---------|-------------------|-------------------|
 | 1 | Model | `python3 ai_ecosystem_model.py` | ~1 min | `tables/` (47 CSV/TeX/XLSX triples + `tables_index.csv`), `figures/` (18 PNG+PDF + 5 supplemental pairs), `article/generated_a8_intervals.tex` |
 | 2 | Report | `python3 build_technical_report.py` | ~10 min | `AI_Ecosystem_Game_Theory_Technical_Report.docx` — narrative + tables; D1–D7 and G1–G5 integrity/placement audits must pass |
-| 3 | Retirement exposure | `python3 build_retirement_exposure.py` | ~30 s | `tables/backtest/retirement_exposure.csv` + `figures/retirement_exposure.png`: sourced 401(k)/IRA exposure floor ($2.78T Big Tech slice) and heterogeneous-MPC wealth-channel memo ($4.7–5.5B vs $14.9B uniform) read live from Table 7.12 |
-| 4 | Prediction exhibits | `python3 build_prediction_enhancement.py` | ~2 min | `pred_*` exhibits regenerated from model tables (label de-collision asserted): burst-timing window, 23-company committed-only losses, expected losses, plus optional convexity/hazard gauges and ML horse-race when `price_history_weekly.csv` is present |
-| 5 | Backtest | `python3 build_crisis_backtest.py` | ~1 min | `tables/backtest/` (30 backtest tables incl. both verdict ledgers) + 14 figures via the real model classes: 8 `backtest_*` (2008, incl. Saltelli) + `payoff_matrices_2008` + `payoff_matrices_telecom` + 4 `telecom_*` (1998–2002 vintage, incl. Saltelli) |
+| 3 | Retirement exposure | `python3 build_retirement_exposure.py` | ~30 s | `tables/backtest/retirement_exposure.csv` + `figures/retirement_exposure.png`: sourced 401(k)/IRA exposure floor ($2.78T Big Tech slice) and heterogeneous-MPC wealth-channel memo ($2.5–2.9B vs $8.0B uniform Fed Z.1 US household base) read live from Table 7.12 |
+| 4 | Prediction exhibits | `python3 build_prediction_enhancement.py` | ~2 min | `pred_*` exhibits regenerated from model tables (label de-collision asserted): schedule-regime reversal & switching frontier, burst-timing window, 23-company committed-only losses, expected losses, plus optional convexity/hazard gauges and ML horse-race when `price_history_weekly.csv` is present |
+| 5 | Backtest | `python3 build_crisis_backtest.py` | ~1 min | `tables/backtest/` (30 backtest tables incl. both verdict ledgers & revenue-size benchmarks) + 14 figures via the real model classes: 8 `backtest_*` (2008, incl. Saltelli) + `payoff_matrices_2008` + `payoff_matrices_telecom` + 4 `telecom_*` (1998–2002 vintage, incl. Saltelli) |
 | 6 | Compare | `python3 build_compare_2008_ai.py` | ~1 min | `tables/compare_summary.csv` + 3 head-to-head exhibits (rank shape, remedies, tail risk) |
-| 7 | Manuscript TeX | `python3 build_manuscript_tex.py` | ~10 s | `article/ai_circularity_article.tex` — code-driven LaTeX manuscript (8 numbered equations, 19 tables, 41 figures, 49 references) generated from live solved outputs + `article/manuscript_literature_and_assumptions.py` |
-| 8 | Dashboard | `python3 build_interactive_dashboard.py` | ~30 s | `dashboard.html` — 15-tab single-file offline research explorer (executive KPIs, 11-stage pipeline & 35-class tour, sticky-TOC report reader, 110-row inputs register, cross/within-layer HHI, live 2×2 games + Tables 3.5–3.7 audits, 19-deal circular ledger, burst/DebtRank/credit, 2008 & telecom backtests + retirement macro, policy scenarios, 23-firm valuation, diagnostics, and 63 categorized figures incl. S1–S5) |
+| 7 | Manuscript TeX | `python3 build_manuscript_tex.py` | ~10 s | `article/ai_circularity_article.tex` — code-driven LaTeX manuscript (9 numbered equations, 21 tables, 42 figures, 49 references) generated from live solved outputs + `article/manuscript_literature_and_assumptions.py` |
+| 8 | Dashboard | `python3 build_interactive_dashboard.py` | ~30 s | `dashboard.html` — 15-tab single-file offline research explorer (executive KPIs, 11-stage pipeline & 35-class tour, sticky-TOC report reader, validated inputs register, within-layer horizontal HHI, live 2×2 games + Tables 3.5–3.7 audits, 23-row audited circular ledger + Table 7.11b regime matrix, burst/DebtRank/credit, 2008 & telecom backtests + retirement macro, policy scenarios, 23-firm valuation, diagnostics, and 63 categorized figures incl. S1–S5) |
 | 9 | Tests | `python3 -m unittest test_ai_ecosystem_model -v` | ~45–50 min | Full automated test suite (gates, mirrors, live-vs-prose battery, code-driven `article/` TeX/PDF audits, pipeline wiring, and live stage-main runs) |
 | 10 | Article | `pdflatex` × 2–3 in `article/` | ~1 min | `ai_circularity_article.pdf` (auto 3rd pass when float labels shift; TeX log must show no errors / no undefined references / no overfull boxes > 1 pt) |
 | 11 | Prediction artifacts | `python3 build_prediction_artifacts.py` | ~1 min | `AI_Bubble_Burst_Prediction_Report.docx` (report styles, H2 sections, literal APA citations) + `prediction.html` (standalone, embedded figures, MathJax, clickable TOC) from `article/ai_circularity_article.tex` via pandoc |
@@ -155,7 +153,7 @@ stages so rapid edits can never shadow new source with old bytecode.
 ```mermaid
 flowchart TD
     subgraph inputs ["Inputs (embedded, December 2026 vintage)"]
-        ED["EmbeddedDataSource\nrevenues, margins, valuations,\n19-row deal frame (17 committed)"]
+        ED["EmbeddedDataSource\nrevenues, margins, valuations,\n23-row audited ledger (18 committed)"]
         EDGAR["MarketDataSource\nlive SEC EDGAR lookup\nw/ offline fallback"]
         VAL["110-row validated register\n(Table 8.6, D1--D6 gates)"]
         PX["price_history_weekly.csv\nvendored NVDA/QQQ/SPY closes\n1998 to Dec 2026 (gauges)"]
@@ -254,15 +252,16 @@ multipliers).
 - Two independent Nash enumerations must agree definitionally or the test
   gate fails the build.
 - Ranks are the finding; levels are scenario-conditional markers.
-- Key headline outputs: $259.87B aggregate DWL at 82.41% efficiency;
-  formation 82.9 / 74.3 / 55.0 / 52.8%; severe burst $155.0B Hardware,
-  $112.0B Cloud, $98.6B Foundation Models, $7.6B Wrappers ($373.1B total);
-  GDP cost $235.4B (0.712%); burst-mitigation BCRs up to 44.8 and
-  DWL-prevention BCRs up to 32.5.
-- Prediction addendum: illustrative first-tip hazard median Q2'29 (10.0
-  quarters, comonotonic bound under stated 12-quarter lag); NVIDIA severe
-  midpoint $117.1B (expected $99.9B), Anthropic $49.7B ($44.9B), OpenAI
-  $37.3B ($33.7B). Optional price-based convexity and hazard gauges run
+- Key headline outputs (Dec 9, 2026 observation cutoff): $563.20B signed committed circular exposure ($425.40B effective at cutoff; $69.47B/yr annualized procurement flow; 3-year rolling commitment horizon with directed `wa + wb <= 1.0` conservation on 2026 revenue denominators and 0/4 cap saturation);
+  $159.22B illustrative allocative-distortion DWL benchmark (88.43% benchmark efficiency);
+  vulnerability scores 81.5% (FM), 68.7% (Hardware), 54.5% (Cloud), 49.9% (Wrappers);
+  horizon-conditional severe burst incidence: pre-FY2029 effective cutoff ($425.40B) ranks Cloud Providers #1 ($114.4B) > Foundation Models ($61.3B) > Hardware ($8.6B) > Wrappers ($0.2B, $184.5B total); post-FY2029 signed circular schedule ($563.20B) lifts Hardware above Foundation Models into Rank #2 once >= $66.49B (63.3%) of C01 activates — yielding Cloud Providers #1 ($114.7B) > Hardware #2 ($91.8B) > Foundation Models #3 ($61.3B) > Wrappers ($0.2B, $267.9B total, diverging from naive revenue size) — while Hardware moves to Rank #1 ($167.3B > Cloud $115.0B) once >= $41.08B (10.5%) of NVIDIA's $390.00B Form 10-Q upstream foundry/HBM purchase commitments (M02) impair alongside the circular ledger (and NVIDIA remains #1 among all 23 individual companies across schedules);
+  BEA-bridged U.S. domestic GDP drag $87.7B (0.265% of U.S. GDP; $231.2B gross global spending memo);
+  unified 5-year policy sequence: (1) circular-deal disclosure, (2) GPU-collateralized lending caps, (3) targeted antitrust enforcement, (4) standardized API interoperability.
+- Appendix A illustrative calibrations: first-tip constant-hazard median Q3'29 (10.2
+  quarters under stated 12-quarter lag; calendar timing unassigned in Proposition P8);
+  401(k)/IRA retirement equity floor $2.78T ($2.0–2.3B quintile-MPC wealth drag vs. $6.2B uniform Fed Z.1 US household base);
+  firm-level signed-schedule attribution led by NVIDIA. Optional price-based convexity and hazard gauges run
   automatically whenever `tables/price_history_weekly.csv` is supplied.
 
 ## Open-weights scenario (Chinese-model channel)
@@ -273,7 +272,7 @@ downside channel is modeled, not just declared:
 - `BubbleBurstAnalyzer.OPEN_WEIGHT_MARGIN` + `LOGIT['w_open']` feed
   `formation_probability(open_weights=True)` — free frontier weights compress
   FM API pricing, steepening formation odds where round-tripping is densest
-  (FM 82.9% → 89.3% on current data, rank order preserved).
+  (FM 81.5% → 88.3% on current data, rank order preserved).
 - `open_weights_shock()` + `open_weights_debtrank()` run the unmodified
   DebtRank engine under an FM-led margin shock.
 - Registered as `S-LOGIT-w_open`, `S-OWM-*`, `X-CHN` (register now 110 rows).
@@ -284,7 +283,7 @@ downside channel is modeled, not just declared:
 ## Tests and coverage
 
 ```bash
-python3 -m unittest test_ai_ecosystem_model -v          # 376 tests, ~45-50 min
+python3 -m unittest test_ai_ecosystem_model -v          # 387 tests, ~45-50 min
 pip install coverage                                  # once, for the next line only
 coverage run -m unittest test_ai_ecosystem_model -v && coverage report -m
 # latest: 90% total — model 87%, dashboard 98%, report 94%, pipeline 99%,
@@ -292,7 +291,7 @@ coverage run -m unittest test_ai_ecosystem_model -v && coverage report -m
 # Every stage main runs live in TestPipelineIntegration (deterministic seeds),
 # so bodies as well as wiring are measured; artifacts trails only on its
 # missing-pandoc / missing-input fallback branches (see TestPipeline stubs).
-python3 ai_ecosystem_model.py --selftest                 # 9-check embedded smoke gate
+python3 ai_ecosystem_model.py --selftest                 # 10-check embedded smoke gate
 ```
 
 The suite gates every downstream artifact: `run_pipeline.py` will not
@@ -320,7 +319,7 @@ flowchart TD
     unit --> proofs
     proofs --> outputs
     outputs --> pipe
-    pipe --> GATE["pdf stage gate\nall 376 green or no typeset"]
+    pipe --> GATE["pdf stage gate\nall 387 green or no typeset"]
 ```
 
 ## CLI reference

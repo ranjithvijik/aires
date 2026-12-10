@@ -1,7 +1,7 @@
 Game,Nash,Pareto,Trapped_DWL_$B,Efficiency_Pct,Stuck
-Originators-Securitizers,"[(0, 1), (1, 0)]","(0, 0)",13.65,93.1,YES
-Originators-Investors,"[(0, 1), (1, 0)]","(0, 0)",20.35,92.5,YES
-Originators-Guarantors,"[(0, 1), (1, 0)]","(0, 0)",11.43,93.4,YES
-Securitizers-Investors,"[(0, 1), (1, 0)]","(0, 0)",2.08,99.5,YES
-Securitizers-Guarantors,"[(0, 1), (1, 0)]","(0, 0)",1.49,99.5,YES
-Investors-Guarantors,"[(0, 1), (1, 0)]","(0, 0)",2.08,99.4,YES
+Originators-Securitizers,"[(0, 1), (1, 0)]","(0, 0)",10.98,94.5,YES
+Originators-Investors,"[(0, 1), (1, 0)]","(0, 0)",16.6,93.8,YES
+Originators-Guarantors,"[(0, 1), (1, 0)]","(0, 0)",9.12,94.8,YES
+Securitizers-Investors,"[(0, 1), (1, 0)]","(0, 0)",1.75,99.5,YES
+Securitizers-Guarantors,"[(0, 1), (1, 0)]","(0, 0)",1.25,99.6,YES
+Investors-Guarantors,"[(0, 1), (1, 0)]","(0, 0)",1.81,99.5,YES

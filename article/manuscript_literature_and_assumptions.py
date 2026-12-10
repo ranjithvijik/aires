@@ -42,26 +42,26 @@ LIKELIHOOD_SCALE_ROWS = [
 PROPOSITION_TEMPLATES = [
     ("P1", "Material AI-asset repricing occurs before the current committed capex cycle matures",
      "Likely ($\\sim$65\\%)", "Medium", "Falsification Tests 1--2"),
-    ("P2", "\\emph{Conditional on a severe contraction,} dollar losses rank {burst_order_tex}",
-     "Very likely ($\\sim$90\\%)", "High", "Falsification Test 3 (rank reversal)"),
-    ("P3", "Severe U.S.\\ GDP drag lands near \\${gdp_band_lo}--{gdp_band_hi}B ($\\sim${gdp_pct_lo}--{gdp_pct_hi}\\% of GDP), led by capex cuts",
-     "More likely than not ($\\sim$55\\%)", "Medium", "Repricing without AI capex contraction"),
+    ("P2", "\\emph{Conditional on a severe contraction,} upstream infrastructure absorbs top dollar losses (Cloud \\#1 on circular schedules; {burst_order_tex} signed; HW \\#1 with M02 supply)",
+     "Likely ($\\sim$80\\%)", "High", "Falsification Test 3 (downstream $>$ upstream)"),
+    ("P3", "Severe BEA-bridged U.S.\\ domestic GDP drag lands near \\${gdp_band_lo}--{gdp_band_hi}B ($\\sim${gdp_pct_lo}--{gdp_pct_hi}\\% of GDP), led by domestic VA capex cuts",
+     "More likely than not ($\\sim$55\\%)", "Medium", "Repricing without U.S.-sited AI capex contraction"),
     ("P4", "Frontier-lab financing stress acts as the most proximate catalytic trigger",
      "Likely ($\\sim$70\\%)", "Medium", "Initial break outside lab funding (Sec.~\\ref{sec:triggers})"),
-    ("P5", "{top_form_arch} exhibit the highest bubble-formation vulnerability score",
+    ("P5", "{top_form_arch} exhibit the highest cross-sectional vulnerability index",
      "More likely than not ($\\sim$60\\%)", "Medium", "Formation top-rank reversal across screens"),
-    ("P6", "Second-round DebtRank contagion remains contained ($\\sim$\\${dr_r2_round}B), led by labs and Hardware",
+    ("P6", "Second-round DebtRank equity-buffer contagion remains contained ($\\sim$\\${dr_r2_round}B), led by labs and Hardware",
      "More likely than not ($\\sim$60\\%)", "Medium", "Leveraged GPU collateral fire sale (Sec.~\\ref{sec:contagion})"),
-    ("P7", "Optimal policy sequences deal disclosure ahead of GPU-lending caps (highest BCR)",
-     "Likely ($\\sim$70\\%)", "Medium", "Benefit--cost rank reversal (Sec.~\\ref{sec:policy})"),
+    ("P7", "Optimal policy sequences mandatory circular-deal disclosure (1st) ahead of GPU-lending caps (2nd), antitrust (3rd), and API interoperability (4th)",
+     "Likely ($\\sim$70\\%)", "Medium", "Common-horizon EPV rank reversal (Sec.~\\ref{sec:policy})"),
     ("P8", "Specific calendar date of repricing onset",
-     "Unassigned (---)", "Low", "Excluded by structural design"),
+     "Unassigned (---)", "Low", "Excluded by structural design (illustrative clock in App.~\\ref{sec:appendix-extensions})"),
 ]
 
 FALSIFICATION_CRITERIA_TEX = r"""\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
   \item \textbf{Falsification Test 1 (Organic monetization):} Frontier foundation-model laboratories convert private and newly listed valuation marks into audited, positive-margin end-customer revenue at current capital scale without new round-trip vendor commitments (retires P1 and P5).
-  \item \textbf{Falsification Test 2 (Unstressed tranche absorption):} Disclosed milestone-contingent funding tranches ($\sim$\${cond_tranches_b:.0f}~billion) draw down on schedule across a full hardware-depreciation cycle without credit-spread widening or rating downgrades among infrastructure issuers (retires P1).
-  \item \textbf{Falsification Test 3 (Incidence rank reversal):} Re-estimated contractual exposures or an observed sectoral downturn generate larger absolute dollar impairments downstream than in merchant Hardware (refutes P2, the paper's highest-confidence structural claim).
+  \item \textbf{Falsification Test 2 (Unstressed tranche absorption):} Disclosed milestone-contingent funding tranches ($\sim$\${cond_tranches_b:.0f}~billion) and uncommenced FY2029 data-center lease guarantees draw down on schedule across a full hardware-depreciation cycle without credit-spread widening or rating downgrades among infrastructure issuers (retires P1).
+  \item \textbf{Falsification Test 3 (Upstream-incidence reversal):} Re-estimated contractual exposures or an observed sectoral downturn generate larger absolute dollar balance-sheet impairments in downstream Foundation Models or LLM Wrappers than in upstream infrastructure (Cloud Providers across bilateral circular schedules, or Hardware once $\geq {c01_r2_pct:.1f}\%$ of its FY2029 guarantee activates for Rank~2 and $\geq {hw_thresh_pct:.1f}\%$ of its Form~10-Q upstream supply commitments activate for Rank~1, refuting P2).
 \end{itemize}"""
 
 LITERATURE_REVIEW_TEX = r"""\subsection{Five Strands of Prior Research}

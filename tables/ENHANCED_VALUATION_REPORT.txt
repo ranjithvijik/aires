@@ -11,8 +11,8 @@ NVIDIA:
   Market Cap: $3150.0B
   P/E: 15.6x, Forward P/E: 11.7x
   EV/Revenue: 8.6x
-  ROIC: 63.5%, Spread: 53.5%
-  Circular Dependency: 0.40x (Moderate)
+  ROIC: 63.5%, Spread: 53.0%
+  Circular Dependency: 0.34x (Moderate)
   Sustainability: 79/100
   Screen flag: Positive
 
@@ -20,43 +20,43 @@ AMD:
   Market Cap: $698.0B
   P/E: 80.9x, Forward P/E: 67.9x
   EV/Revenue: 15.3x
-  ROIC: 17.6%, Spread: 7.6%
-  Circular Dependency: 0.40x (Moderate)
+  ROIC: 17.6%, Spread: 6.8%
+  Circular Dependency: 0.03x (Low)
   Sustainability: 70/100
   Screen flag: Negative
 
 Intel:
   Market Cap: $300.0B
-  EV/Revenue: 4.9x
-  ROIC: 7.8%, Spread: -2.2%
-  Circular Dependency: 0.40x (Moderate)
+  EV/Revenue: 5.4x
+  ROIC: 7.8%, Spread: -1.4%
+  Circular Dependency: 0.03x (Low)
   Sustainability: 68/100
   Screen flag: Neutral
 
 Broadcom:
   Market Cap: $1500.0B
   P/E: 32.8x, Forward P/E: 23.4x
-  EV/Revenue: 14.0x
-  ROIC: 50.8%, Spread: 40.8%
-  Circular Dependency: 0.40x (Moderate)
+  EV/Revenue: 14.6x
+  ROIC: 50.8%, Spread: 41.3%
+  Circular Dependency: 0.03x (Low)
   Sustainability: 76/100
   Screen flag: Positive
 
 Marvell:
   Market Cap: $135.2B
   P/E: 85.8x, Forward P/E: 69.9x
-  EV/Revenue: 12.8x
-  ROIC: 15.6%, Spread: 5.6%
-  Circular Dependency: 0.40x (Moderate)
+  EV/Revenue: 13.2x
+  ROIC: 15.6%, Spread: 5.3%
+  Circular Dependency: 0.03x (Low)
   Sustainability: 69/100
   Screen flag: Negative
 
 Google (TPU):
   Market Cap: $200.0B
   P/E: 66.7x, Forward P/E: 52.5x
-  EV/Revenue: 19.9x
-  ROIC: 34.2%, Spread: 24.2%
-  Circular Dependency: 0.40x (Moderate)
+  EV/Revenue: 19.8x
+  ROIC: 34.2%, Spread: 24.6%
+  Circular Dependency: 0.03x (Low)
   Sustainability: 73/100
   Screen flag: Neutral
 
@@ -66,60 +66,60 @@ CLOUD PROVIDERS:
 Microsoft Azure:
   Market Cap: $3340.0B
   P/E: 24.8x, Forward P/E: 22.4x
-  EV/Revenue: 9.6x
-  ROIC: 29.8%, Spread: 19.8%
-  Circular Dependency: 0.30x (Moderate)
+  EV/Revenue: 11.0x
+  ROIC: 29.8%, Spread: 20.6%
+  Circular Dependency: 0.21x (Low)
   Sustainability: 75/100
   Screen flag: Positive
 
 AWS:
   Market Cap: $2780.0B
   P/E: 30.3x, Forward P/E: 27.5x
-  EV/Revenue: 3.5x
-  ROIC: 9.1%, Spread: -0.9%
-  Circular Dependency: 0.30x (Moderate)
+  EV/Revenue: 8.8x
+  ROIC: 9.1%, Spread: -0.5%
+  Circular Dependency: 0.25x (Low)
   Sustainability: 69/100
   Screen flag: Positive
 
 Google Cloud:
   Market Cap: $3450.0B
   P/E: 24.2x, Forward P/E: 21.4x
-  EV/Revenue: 7.2x
-  ROIC: 22.0%, Spread: 12.0%
-  Circular Dependency: 0.30x (Moderate)
+  EV/Revenue: 9.6x
+  ROIC: 22.0%, Spread: 12.6%
+  Circular Dependency: 0.10x (Low)
   Sustainability: 73/100
   Screen flag: Positive
 
 Oracle:
   Market Cap: $310.0B
   P/E: 18.8x, Forward P/E: 16.3x
-  EV/Revenue: 4.2x
-  ROIC: 20.1%, Spread: 10.1%
-  Circular Dependency: 0.30x (Moderate)
+  EV/Revenue: 7.5x
+  ROIC: 20.1%, Spread: 10.5%
+  Circular Dependency: 0.05x (Low)
   Sustainability: 72/100
   Screen flag: Positive
 
 CoreWeave:
   Market Cap: $25.5B
-  EV/Revenue: 1.6x
-  ROIC: -8.0%, Spread: -18.0%
-  Circular Dependency: 0.30x (Moderate)
+  EV/Revenue: 3.0x
+  ROIC: -8.0%, Spread: -20.2%
+  Circular Dependency: 0.31x (Moderate)
   Sustainability: 64/100
   Screen flag: Neutral
 
 Nebius:
   Market Cap: $35.0B
-  EV/Revenue: 8.9x
-  ROIC: -8.0%, Spread: -18.0%
-  Circular Dependency: 0.30x (Moderate)
+  EV/Revenue: 8.5x
+  ROIC: -8.0%, Spread: -19.4%
+  Circular Dependency: 0.05x (Low)
   Sustainability: 64/100
   Screen flag: Neutral
 
 Lambda Labs:
   Market Cap: $5.0B
-  EV/Revenue: 3.2x
-  ROIC: -16.0%, Spread: -26.0%
-  Circular Dependency: 0.30x (Moderate)
+  EV/Revenue: 3.9x
+  ROIC: -16.0%, Spread: -27.8%
+  Circular Dependency: 0.95x (High)
   Sustainability: 62/100
   Screen flag: Neutral
 
@@ -128,42 +128,42 @@ FOUNDATION MODELS:
 
 OpenAI:
   Market Cap: $1250.0B
-  EV/Revenue: 24.9x
-  ROIC: -27.3%, Spread: -37.3%
-  Circular Dependency: 0.80x (High)
+  EV/Revenue: 24.7x
+  ROIC: -27.3%, Spread: -38.8%
+  Circular Dependency: 0.27x (Low)
   Sustainability: 60/100
   Screen flag: Neutral
 
 Anthropic:
   Market Cap: $1450.0B
-  EV/Revenue: 21.3x
-  ROIC: 0.0%, Spread: -10.0%
-  Circular Dependency: 0.80x (High)
+  EV/Revenue: 21.1x
+  ROIC: 0.0%, Spread: -11.0%
+  Circular Dependency: 0.94x (High)
   Sustainability: 66/100
   Screen flag: Neutral
 
 Meta (Llama):
   Market Cap: $400.0B
   P/E: 95.2x, Forward P/E: 82.4x
-  EV/Revenue: 26.6x
-  ROIC: 21.3%, Spread: 11.3%
-  Circular Dependency: 0.80x (High)
+  EV/Revenue: 26.5x
+  ROIC: 21.3%, Spread: 11.5%
+  Circular Dependency: 0.20x (Low)
   Sustainability: 72/100
   Screen flag: Neutral
 
 Mistral:
   Market Cap: $24.0B
-  EV/Revenue: 23.9x
-  ROIC: -31.8%, Spread: -41.8%
-  Circular Dependency: 0.80x (High)
+  EV/Revenue: 23.3x
+  ROIC: -31.8%, Spread: -43.0%
+  Circular Dependency: 0.09x (Low)
   Sustainability: 59/100
   Screen flag: Neutral
 
 xAI:
   Market Cap: $250.0B
-  EV/Revenue: 124.9x
-  ROIC: -109.1%, Spread: -119.1%
-  Circular Dependency: 0.80x (High)
+  EV/Revenue: 124.8x
+  ROIC: -109.1%, Spread: -120.9%
+  Circular Dependency: 0.95x (High)
   Sustainability: 42/100
   Screen flag: Neutral
 
@@ -173,43 +173,43 @@ LLM WRAPPERS:
 Palantir:
   Market Cap: $438.0B
   P/E: 122.7x, Forward P/E: 81.3x
-  EV/Revenue: 51.4x
-  ROIC: 41.5%, Spread: 31.5%
-  Circular Dependency: 0.25x (Low)
+  EV/Revenue: 51.0x
+  ROIC: 41.5%, Spread: 30.9%
+  Circular Dependency: 0.00x (Low)
   Sustainability: 74/100
   Screen flag: Negative
 
 ServiceNow:
   Market Cap: $88.0B
   P/E: 45.3x, Forward P/E: 40.2x
-  EV/Revenue: 5.3x
-  ROIC: 14.2%, Spread: 4.2%
-  Circular Dependency: 0.25x (Low)
+  EV/Revenue: 5.2x
+  ROIC: 14.2%, Spread: 4.7%
+  Circular Dependency: 0.01x (Low)
   Sustainability: 69/100
   Screen flag: Neutral
 
 Databricks:
   Market Cap: $190.0B
   P/E: 659.7x, Forward P/E: 445.8x
-  EV/Revenue: 26.3x
-  ROIC: 2.2%, Spread: -7.8%
-  Circular Dependency: 0.25x (Low)
+  EV/Revenue: 26.0x
+  ROIC: 2.2%, Spread: -8.3%
+  Circular Dependency: 0.00x (Low)
   Sustainability: 66/100
   Screen flag: Neutral
 
 Perplexity:
   Market Cap: $20.0B
-  EV/Revenue: 19.9x
-  ROIC: -106.7%, Spread: -116.7%
-  Circular Dependency: 0.25x (Low)
+  EV/Revenue: 19.4x
+  ROIC: -106.7%, Spread: -118.1%
+  Circular Dependency: 0.00x (Low)
   Sustainability: 50/100
   Screen flag: Neutral
 
 Cursor:
   Market Cap: $60.0B
-  EV/Revenue: 14.9x
-  ROIC: -26.7%, Spread: -36.7%
-  Circular Dependency: 0.25x (Low)
+  EV/Revenue: 14.7x
+  ROIC: -26.7%, Spread: -37.9%
+  Circular Dependency: 0.00x (Low)
   Sustainability: 62/100
   Screen flag: Neutral
 

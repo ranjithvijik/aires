@@ -250,8 +250,7 @@ def analyze(ai_ecosystem_model, data):
     # formats its prose from this dict, never from hardcoded percentages, so
     # the report cannot restate stale robustness numbers.
     try:
-        _rev = players.set_index('Player_Category')['Current_Revenue_Billions']
-        _shares = (_rev / _rev.sum()).to_dict()
+        _shares = ai_ecosystem_model.within_layer_hhi_map(normalized=True)
         _bb = ai_ecosystem_model.BubbleBurstAnalyzer(
             players, circ, dependencies_df=deps, hhi_shares=_shares,
             output_dir='.')
@@ -2805,18 +2804,20 @@ def build_report(ai_ecosystem_model, analysis, prof, checks, gt_dir, out_path):
                     _jc_txt = ("Rank-order validation (seeded joint check) unavailable "
                                f"in this build: {_jc['error']}.")
                 else:
+                    _up_first = _jc.get('upstream_first_pct', _jc.get('hw_first_pct', 0.0) + _jc.get('cloud_first_pct', 0.0))
                     _jc_txt = (
-                        f"Rank-order validation ({_jc['n_draws']:.0f} joint perturbations of all "
-                        f"judgment weights, seed {_jc['seed']:.0f}): formation order exact in "
+                        f"Rank-order validation ({_jc['n_draws']:.0f} joint perturbations across formation weights, "
+                        f"callable FY2029 guarantee activation g in [0,1], contract exposure eligibility, recovery rates, "
+                        f"and AI revenue shares, seed {_jc['seed']:.0f}): formation order exact in "
                         f"{_jc['formation_exact_pct']:.0f}% of draws (mean Kendall tau "
-                        f"{_jc['formation_tau']:.2f}, FM top in {_jc['fm_top_pct']:.0f}%); burst order "
-                        f"exact in {_jc['burst_exact_pct']:.0f}% (tau {_jc['burst_tau']:.2f}) with "
-                        f"Hardware first in {_jc['hw_first_pct']:.0f}% of draws -- a decisive "
-                        f"Hardware lead on base totals, preserved in "
+                        f"{_jc['formation_tau']:.2f}, FM top in {_jc['fm_top_pct']:.0f}%); burst 4-tuple order "
+                        f"exact in {_jc['burst_exact_pct']:.0f}% (tau {_jc['burst_tau']:.2f}) with upstream physical "
+                        f"infrastructure ranked #1 in {_up_first:.0f}% of draws (Cloud Providers #1 in "
+                        f"{_jc.get('cloud_first_pct', 0.0):.0f}%, Hardware #1 in {_jc['hw_first_pct']:.0f}%), and "
                         f"{_jc['oat_formation_matches']:.0f}/{_jc['oat_formation_runs']:.0f} formation and "
                         f"{_jc['oat_burst_matches']:.0f}/{_jc['oat_burst_runs']:.0f} burst one-at-a-time "
-                        f"runs (halving/doubling plus 0.25x/4x extremes). Levels move ~±25pp across draws: the rank "
-                        f"structure, not the point estimates, is the finding.")
+                        f"runs (0.25x/0.5x/2x/4x extremes). Levels move ~±25pp across draws: the horizon-conditional "
+                        f"upstream dominance, not an unconditional point estimate, is the central finding.")
                 para(doc, f"Highest bubble-conditions probability: {_top['Archetype']} "
                           f"({_top['Formation_Prob_Pct']:.1f}%, band {_top['Prob_Low_Pct']:.1f}-"
                           f"{_top['Prob_High_Pct']:.1f}%). Circular exposure dominates the "
@@ -2852,14 +2853,17 @@ def build_report(ai_ecosystem_model, analysis, prof, checks, gt_dir, out_path):
             if len(_gdp):
                 _gshow = _gdp[_gdp["Channel"] != "Transmission rule (any economy)"].copy()
                 add_word_table(doc, _gshow,
-                               caption="Exhibit 7.6  US GDP-at-risk (AI-capex + wealth channels; "
-                                       "BEA $30.8T baseline, no multiplier)")
+                               caption="Exhibit 7.6  BEA-consistent U.S. domestic GDP-at-risk bridge "
+                                       "(domestic value-added AI capex + Fed Z.1 US household wealth; BEA $33.1T baseline)")
                 _sevc = _gshow[(_gshow["Channel"] == "Combined") & (_gshow["Severity"] == "severe")]
                 if len(_sevc):
-                    para(doc, f"Severe burst costs {_sevc['GDP_Share_Pct'].iloc[0]:.3f}% of US GDP "
-                              f"(${_sevc['GDP_Loss_$B'].iloc[0]:,.1f}B), led by the capex channel. "
-                              f"Non-US economies apply the transmission rule (last table row) to "
-                              f"their own GDP -- no foreign calibration is asserted.",
+                    _gmemo = (f" (unadjusted gross global spending memo ${_sevc['Gross_Global_Spend_Memo_$B'].iloc[0]:,.1f}B)"
+                              if "Gross_Global_Spend_Memo_$B" in _sevc.columns else "")
+                    para(doc, f"Severe burst costs {_sevc['GDP_Share_Pct'].iloc[0]:.3f}% of U.S. domestic GDP "
+                              f"(${_sevc['GDP_Loss_$B'].iloc[0]:,.1f}B){_gmemo}, bridged via U.S.-sited investment "
+                              f"net of imported semiconductor/server content (BEA I - M identity) and U.S. resident "
+                              f"household equity ownership (Fed Z.1). Non-US economies apply the transmission rule "
+                              f"(last table row) to their own domestic value-added base.",
                          10.5)
         except Exception as e:
             para(doc, f"GDP table unreadable: {e}", 9, italic=True, color=BAD)

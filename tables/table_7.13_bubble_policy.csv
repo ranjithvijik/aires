@@ -1,5 +1,5 @@
 Intervention,Burst_Reduction_%_Conservative,Burst_Reduction_%_Base,Burst_Reduction_%_Optimistic,Loss_Reduction_$B_Base,Cost_$B_Base,Net_Benefit_$B_Base,BCR_Conservative,BCR_Base,BCR_Optimistic,Net_Benefit_$B_Conservative,Net_Benefit_$B_Optimistic,Basis_Source
-Circular-deal disclosure & margin rules,10.0,15.0,20.0,55.97,2.0,53.97,12.44,27.98,74.62,34.31,73.62,Scenario assumption; informed by SEC related-party disclosure regime
-GPU-collateral lending caps,8.0,12.0,18.0,44.77,1.0,43.77,14.92,44.77,134.32,27.85,66.66,Scenario assumption; bank-supervisor collateral guidance analogy
-Strategic compute reserve / backstop,5.0,10.0,15.0,37.31,6.0,31.31,1.87,6.22,13.99,8.66,51.97,Scenario assumption; SPR-style buffer analogy
-Combined bubble-mitigation package,20.0,30.0,40.0,111.94,9.0,102.94,5.33,12.44,24.87,60.62,143.25,Scenario assumption; complementarity across the three tools
+Circular-deal disclosure & margin rules,10.0,15.0,20.0,40.19,2.0,38.19,8.93,20.09,53.58,23.79,52.58,Scenario assumption; informed by SEC related-party disclosure regime
+GPU-collateral lending caps,8.0,12.0,18.0,32.15,1.0,31.15,10.72,32.15,96.45,19.43,47.72,Scenario assumption; bank-supervisor collateral guidance analogy
+Strategic compute reserve / backstop,5.0,10.0,15.0,26.79,6.0,20.79,1.34,4.47,10.05,3.4,36.19,Scenario assumption; SPR-style buffer analogy
+Combined bubble-mitigation package,20.0,30.0,40.0,80.37,9.0,71.37,3.83,8.93,17.86,39.58,101.16,Scenario assumption; complementarity across the three tools

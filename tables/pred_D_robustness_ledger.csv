@@ -1,6 +1,6 @@
 Attack,Burst_rank,Formation_rank,Source
-16 one-at-a-time extremes,"Holds 16/16, HW first always",Holds 8/16 (honest weaker link),RobustnessBattery OAT
-300 joint draws,100% agreement,61% agreement (FM top 97%),Joint-draw check (seed 7)
+16 one-at-a-time exposure/weight extremes (0.25x-4x),Holds 10/16 (flips when HW exposure <=0.5x or Cloud >=2x),Holds 11/16 (FM top across weight swings),StructuralEstimationAnalyzer OAT
+"300 joint draws (guarantee g~U(0,1), exposure +/-30%, recovery 15-45%)","Upstream #1 in 100.0% (Cloud 89.0%, HW 11.0%, exact 4-rank 45.3%, tau=0.82)","72.3% exact 4-rank (FM top 100.0%, tau=0.91)",Decisive joint-draw check (seed 7)
 2 reseed reruns (12 games),All replicate in tolerance,All replicate in tolerance,Seed screen
 Noise 2.5/5/10%,61.5% Nash reproduction at base,"Bands widen, order broadly kept",Measurement-noise screen
-Saltelli decomposition,P1 revenue ($B) top (0.58); circ ST=0.35,Circular exposure + exuberance co-drive logit,Sensitivity (Table 8.4)
+Saltelli decomposition,P1 revenue ($B) top (0.64); circ ST=0.34,Circular exposure + exuberance co-drive logit,Sensitivity (Table 8.4)

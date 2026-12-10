@@ -1,8 +1,8 @@
-Channel,Severity,GDP_Loss_$B,GDP_Share_Pct,Basis
-AI capex cut,mild,73.5,0.222,US AI capex $735B x 10% cut (BEA GDP $33056B; no multiplier)
-Equity wealth effect,mild,6.4,0.019,Severe burst loss scaled x0.43 x MPC 0.04 (consumption drag)
-Combined,mild,79.9,0.242,Sum of channels above (no interaction terms)
-AI capex cut,severe,220.5,0.667,US AI capex $735B x 30% cut (BEA GDP $33056B; no multiplier)
-Equity wealth effect,severe,14.9,0.045,Severe burst loss scaled x1.00 x MPC 0.04 (consumption drag)
-Combined,severe,235.4,0.712,Sum of channels above (no interaction terms)
-Transmission rule (any economy),per $100B AI value destroyed,4.0,,Apply to own GDP: loss x MPC 0.04; add domestic capex-cut share
+Channel,Severity,GDP_Loss_$B,GDP_Share_Pct,Gross_Global_Spend_Memo_$B,Basis
+AI capex cut,mild,27.2,0.082,73.5,BEA I-M bridge: $735B global capex x 66% US-sited x 56% domestic VA ($271.7B US VA base) x 10% cut (gross global memo $73.5B)
+Equity wealth effect,mild,2.7,0.008,4.6,Fed Z.1 bridge: severe loss x0.43 x 58% US household equity share x MPC 0.04 (unadjusted global memo $4.6B)
+Combined,mild,29.9,0.09,78.1,Sum of BEA domestic VA capex + US household wealth channels (gross global memo $78.1B)
+AI capex cut,severe,81.5,0.247,220.5,BEA I-M bridge: $735B global capex x 66% US-sited x 56% domestic VA ($271.7B US VA base) x 30% cut (gross global memo $220.5B)
+Equity wealth effect,severe,6.2,0.019,10.7,Fed Z.1 bridge: severe loss x1.00 x 58% US household equity share x MPC 0.04 (unadjusted global memo $10.7B)
+Combined,severe,87.7,0.265,231.2,Sum of BEA domestic VA capex + US household wealth channels (gross global memo $231.2B)
+Transmission rule (any economy),per $100B AI value destroyed,4.0,,4.0,Apply to own GDP: domestic household-held loss x MPC 0.04 + domestic VA capex-cut share
