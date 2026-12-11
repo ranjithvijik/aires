@@ -1,0 +1,49 @@
+Crisis,Firm,Segment,Circular_Exposure,Capex_Leverage_Intensity,Segment_HHI_Share,Valuation_Exuberance,Pre_Crisis_Revenue_$B,Crisis_Distress,Realized_Crisis_Loss_$B,OOS_Distress_Prob,Pooled_MLE_Prob,OOS_Predicted_Loss_$B
+2001_Telecom,Lucent Technologies,Equipment_Vendors,0.68,0.55,0.36,0.82,38.3,1,27.4,0.8019,0.6875,17.594
+2001_Telecom,Nortel Networks,Equipment_Vendors,0.72,0.58,0.36,0.9,22.2,1,24.8,0.8334,0.7416,11.658
+2001_Telecom,Cisco Systems,Equipment_Vendors,0.42,0.38,0.36,0.95,18.9,0,11.2,0.6287,0.3587,3.388
+2001_Telecom,JDS Uniphase,Equipment_Vendors,0.64,0.62,0.36,0.98,3.2,1,50.1,0.822,0.7053,1.626
+2001_Telecom,Corning,Equipment_Vendors,0.48,0.64,0.36,0.85,7.1,1,9.8,0.7429,0.5579,2.76
+2001_Telecom,Motorola,Equipment_Vendors,0.38,0.44,0.36,0.48,30.9,0,6.5,0.5485,0.3078,5.262
+2001_Telecom,WorldCom,Long_Haul_Fiber,0.84,0.88,0.28,0.76,37.1,1,79.8,0.9163,0.9,36.522
+2001_Telecom,Global Crossing,Long_Haul_Fiber,0.92,0.95,0.28,0.94,3.8,1,25.5,0.9452,0.9406,4.471
+2001_Telecom,Qwest Communications,Long_Haul_Fiber,0.72,0.8,0.28,0.78,16.6,0,32.4,0.8766,0.824,12.647
+2001_Telecom,Level 3 Communications,Long_Haul_Fiber,0.68,0.84,0.28,0.88,1.2,0,12.6,0.8806,0.8218,0.925
+2001_Telecom,Williams Communications,Long_Haul_Fiber,0.88,0.9,0.28,0.86,2.0,1,7.4,0.931,0.9205,2.121
+2001_Telecom,360networks,Long_Haul_Fiber,0.94,0.94,0.28,0.92,0.5,1,6.8,0.9463,0.9431,0.593
+2001_Telecom,Winstar Communications,CLEC_Broadband,0.9,0.92,0.16,0.88,0.8,1,5.1,0.9418,0.9315,0.893
+2001_Telecom,Teligent,CLEC_Broadband,0.86,0.9,0.16,0.84,0.2,1,2.4,0.932,0.9157,0.209
+2001_Telecom,XO Communications,CLEC_Broadband,0.82,0.88,0.16,0.86,0.7,1,5.8,0.9238,0.8993,0.682
+2001_Telecom,McLeodUSA,CLEC_Broadband,0.76,0.84,0.16,0.74,1.4,1,4.2,0.899,0.8585,1.196
+2001_Telecom,Covad Communications,CLEC_Broadband,0.79,0.86,0.16,0.82,0.3,1,2.1,0.9133,0.8814,0.274
+2001_Telecom,Nextel Communications,CLEC_Broadband,0.44,0.68,0.16,0.62,5.7,0,3.6,0.7311,0.5267,2.19
+2001_Telecom,Verizon Communications,Incumbent_ILECs,0.18,0.52,0.42,0.28,64.7,0,8.9,0.4101,0.1812,6.644
+2001_Telecom,SBC Communications,Incumbent_ILECs,0.15,0.48,0.42,0.26,51.4,0,6.2,0.3718,0.1504,4.11
+2001_Telecom,BellSouth,Incumbent_ILECs,0.14,0.46,0.42,0.25,26.2,0,3.8,0.3562,0.1391,1.875
+2001_Telecom,AT&T Corp.,Incumbent_ILECs,0.36,0.64,0.42,0.4,65.9,1,18.5,0.5969,0.3874,17.199
+2001_Telecom,Sprint FON,Incumbent_ILECs,0.26,0.54,0.42,0.32,17.7,0,4.4,0.4763,0.2446,2.6
+2001_Telecom,Deutsche Telekom (US),Incumbent_ILECs,0.24,0.58,0.42,0.4,38.0,0,7.6,0.4949,0.2547,5.987
+2008_Mortgage,Countrywide Financial,Originators,0.86,0.88,0.22,0.52,11.5,1,24.6,0.7467,0.8983,9.394
+2008_Mortgage,New Century Financial,Originators,0.94,0.95,0.22,0.58,2.0,1,4.8,0.8145,0.9363,2.063
+2008_Mortgage,Ameriquest Mortgage,Originators,0.92,0.9,0.22,0.54,2.0,1,4.2,0.7856,0.9221,1.853
+2008_Mortgage,IndyMac Bancorp,Originators,0.88,0.89,0.22,0.48,1.4,1,10.7,0.7475,0.9057,1.179
+2008_Mortgage,Washington Mutual,Originators,0.78,0.84,0.22,0.44,15.1,1,42.5,0.6662,0.8496,9.748
+2008_Mortgage,Option One (H&R Block),Originators,0.8,0.78,0.22,0.42,1.3,1,2.9,0.6535,0.8398,0.779
+2008_Mortgage,Lehman Brothers,Securitizers,0.82,0.94,0.32,0.46,17.6,1,68.0,0.7202,0.8925,14.278
+2008_Mortgage,Bear Stearns,Securitizers,0.85,0.95,0.32,0.44,9.2,1,29.5,0.7325,0.9046,7.887
+2008_Mortgage,Merrill Lynch,Securitizers,0.8,0.9,0.32,0.48,33.8,1,55.9,0.7048,0.8756,25.214
+2008_Mortgage,Morgan Stanley,Securitizers,0.52,0.82,0.32,0.38,35.9,1,18.4,0.4658,0.6488,11.827
+2008_Mortgage,Goldman Sachs,Securitizers,0.32,0.74,0.32,0.36,37.7,0,9.2,0.3086,0.4078,5.497
+2008_Mortgage,UBS Investment Bank,Securitizers,0.76,0.88,0.32,0.42,21.5,1,48.6,0.6557,0.848,14.034
+2008_Mortgage,Citigroup,Investors,0.74,0.86,0.44,0.34,89.6,1,118.2,0.6041,0.8221,51.612
+2008_Mortgage,Bank of America,Investors,0.46,0.72,0.44,0.3,74.2,1,46.8,0.3611,0.5191,15.341
+2008_Mortgage,Wachovia,Investors,0.72,0.84,0.44,0.36,29.8,1,52.4,0.5924,0.8043,16.11
+2008_Mortgage,Wells Fargo,Investors,0.28,0.58,0.44,0.28,35.7,0,19.6,0.22,0.2738,2.704
+2008_Mortgage,Fannie Mae,Investors,0.78,0.94,0.44,0.32,13.0,1,116.1,0.6464,0.8665,9.113
+2008_Mortgage,Freddie Mac,Investors,0.76,0.94,0.44,0.32,10.0,1,71.4,0.6342,0.8572,6.743
+2008_Mortgage,AIG Financial Products,Guarantors,0.9,0.88,0.48,0.35,113.4,1,182.3,0.7078,0.9006,90.981
+2008_Mortgage,Ambac Financial,Guarantors,0.92,0.9,0.48,0.46,1.2,1,14.5,0.7568,0.9153,1.071
+2008_Mortgage,MBIA,Guarantors,0.78,0.8,0.48,0.4,2.5,0,12.8,0.6312,0.8268,1.456
+2008_Mortgage,FGIC,Guarantors,0.91,0.89,0.48,0.42,0.6,1,7.2,0.7376,0.9088,0.512
+2008_Mortgage,Syncora (XLCA),Guarantors,0.89,0.88,0.48,0.45,0.5,1,5.9,0.7337,0.9012,0.412
+2008_Mortgage,Radian Group,Guarantors,0.44,0.56,0.48,0.24,1.4,0,2.3,0.2822,0.3961,0.171

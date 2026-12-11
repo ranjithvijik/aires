@@ -50,8 +50,8 @@ PROPOSITION_TEMPLATES = [
      "Likely ($\\sim$70\\%)", "Medium", "Initial break outside lab funding (Sec.~\\ref{sec:triggers})"),
     ("P5", "{top_form_arch} exhibit the highest cross-sectional vulnerability index",
      "More likely than not ($\\sim$60\\%)", "Medium", "Formation top-rank reversal across screens"),
-    ("P6", "Second-round DebtRank equity-buffer contagion remains contained ($\\sim$\\${dr_r2_round}B), led by labs and Hardware",
-     "More likely than not ($\\sim$60\\%)", "Medium", "Leveraged GPU collateral fire sale (Sec.~\\ref{sec:contagion})"),
+    ("P6", "Pooled four-layer DebtRank remains modest ($\\sim$\\${dr_r2_round}B), whereas firm-level priority clearing and GPU fire sales substantially amplify single-name tail losses",
+     "Likely ($\\sim$70\\%)", "Medium", "Unstressed secondary GPU absorption (Sec.~\\ref{sec:contagion})"),
     ("P7", "Optimal policy sequences mandatory circular-deal disclosure (1st) ahead of GPU-lending caps (2nd), antitrust (3rd), and API interoperability (4th)",
      "Likely ($\\sim$70\\%)", "Medium", "Common-horizon EPV rank reversal (Sec.~\\ref{sec:policy})"),
     ("P8", "Specific calendar date of repricing onset",
@@ -59,23 +59,23 @@ PROPOSITION_TEMPLATES = [
 ]
 
 FALSIFICATION_CRITERIA_TEX = r"""\begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
-  \item \textbf{Falsification Test 1 (Organic monetization):} Frontier foundation-model laboratories convert private and newly listed valuation marks into audited, positive-margin end-customer revenue at current capital scale without new round-trip vendor commitments (retires P1 and P5).
-  \item \textbf{Falsification Test 2 (Unstressed tranche absorption):} Disclosed milestone-contingent funding tranches ($\sim$\${cond_tranches_b:.0f}~billion) and uncommenced FY2029 data-center lease guarantees draw down on schedule across a full hardware-depreciation cycle without credit-spread widening or rating downgrades among infrastructure issuers (retires P1).
-  \item \textbf{Falsification Test 3 (Upstream-incidence reversal):} Re-estimated contractual exposures or an observed sectoral downturn generate larger absolute dollar balance-sheet impairments in downstream Foundation Models or LLM Wrappers than in upstream infrastructure (Cloud Providers across bilateral circular schedules, or Hardware once $\geq {c01_r2_pct:.1f}\%$ of its FY2029 guarantee activates for Rank~2 and $\geq {hw_thresh_pct:.1f}\%$ of its Form~10-Q upstream supply commitments activate for Rank~1, refuting P2).
+  \item \textbf{Falsification Test 1 (Endogenous cash-flow realization):} Frontier foundation-model developers convert private and newly listed valuation multiples into audited, positive-margin end-user cash flows sufficient to service fixed compute commitments at current capital intensity without incremental round-trip vendor financing (retires P1 and P5).
+  \item \textbf{Falsification Test 2 (Unstressed commitment absorption):} Disclosed milestone-contingent investment tranches ($\sim$\${cond_tranches_b:.0f}~billion) and uncommenced FY2029 data-center lease guarantees enter service across a complete accelerator-depreciation cycle without credit-spread widening, coverage-ratio breaches, or rating downgrades among infrastructure issuers (retires P1).
+  \item \textbf{Falsification Test 3 (Upstream loss-incidence reversal):} Re-estimated contractual obligations or an observed sectoral contraction produce larger absolute dollar balance-sheet losses in downstream Foundation Models or LLM Wrappers than in upstream infrastructure (Cloud Providers under active bilateral circular schedules, or Hardware once at least ${c01_r2_pct:.1f}\%$ of its FY2029 lease guarantee activates for Rank~2 and at least ${hw_thresh_pct:.1f}\%$ of its Form~10-Q upstream supply obligations activate for Rank~1, refuting P2).
 \end{itemize}"""
 
-LITERATURE_REVIEW_TEX = r"""\subsection{Five Strands of Prior Research}
-Our analysis integrates five distinct literatures in financial economics, industrial organization, game theory, and macroeconomics.
+LITERATURE_REVIEW_TEX = r"""\subsection{Related Literature}
+This paper builds upon and connects five strands of research in financial economics, empirical industrial organization, game theory, and macroeconomics.
 
-\emph{Econometric bubble detection versus contractual balance-sheet mapping.} Time-series tests identify speculative episodes through explosive autoregressive price behavior, including the supremum augmented Dickey--Fuller (SADF) procedure of \citet{phillips2011} and its generalized multiple-bubble extension \citep{phillips2015}. Empirical analyses of the late-1990s technology boom demonstrate how genuine technological breakthroughs can coexist with equity valuations detached from realizable cash flows \citep{ofek2003}, while \citet{greenwood2019} show that sharp sector-wide price run-ups combined with heavy issuance substantially elevate crash risk. Price-based tests detect \emph{whether} asset valuations follow explosive trajectories, whereas bilateral contract mapping determines \emph{where balance-sheet losses crystallize} once demand decelerates; the two approaches are complementary.
+\emph{Asset-price exuberance, technological revolutions, and contractual loss allocation.} Econometric tests of speculative bubbles identify explosive autoregressive trajectories in equity prices through the supremum augmented Dickey--Fuller (SADF) statistic of \citet{phillips2011} and its generalized multi-episode extension \citep{phillips2015}. Theoretical and empirical analyses of technological revolutions demonstrate that parameter uncertainty regarding fundamental productivity naturally generates high valuation multiples followed by sharp downward revisions as cash-flow signals arrive \citep{pastor2009,ofek2003}, while \citet{greenwood2019} establish that rapid industry-level price appreciation paired with heavy share or debt issuance predicts elevated subsequent crash hazard. Whereas return-based tests diagnose \emph{whether} market valuations deviate from frictionless present-value benchmarks, bilateral contract mapping identifies \emph{which balance sheets bear the resulting impairment} when cash-flow expectations revise downward.
 
-\emph{General-purpose technologies and macro-financial leverage.} Building on the economic framework for AI prediction established by \citet{agrawal2018,agrawal2019}, micro-level studies document substantial task-level productivity gains from generative AI adoption \citep{noy2023,brynjolfsson2025}. At the aggregate level, however, general-purpose technologies exhibit prolonged complementary-investment lags --- the productivity J-curve \citep{david1990,brynjolfsson2021} --- creating a temporal gap between upfront infrastructure expenditure and downstream monetization. Macroprudential institutions increasingly highlight this mismatch: the International Monetary Fund identifies an AI valuation correction as a salient downside risk to global growth \citep{imf2026b} and warns that major technology firms are ``starting to leverage up'' with potential duration mismatches \citep{imf2026}, while the Bank for International Settlements flags circular AI supply-chain financing as an emerging financial-stability concern \citep{bis2026}.
+\emph{General-purpose technology diffusion and capital-duration mismatch.} Extending the economic framework of machine prediction \citep{agrawal2018,agrawal2019}, microeconometric field and experimental studies document significant task-level productivity improvements from generative artificial intelligence \citep{noy2023,brynjolfsson2025}. Aggregate macroeconomic gains, however, remain bounded in the medium run both by complementary organizational investment lags along the productivity J-curve \citep{david1990,brynjolfsson2021} and by the modest fraction of aggregate labor tasks profitably automatable at current cost structures \citep{acemoglu2025}. This divergence between immediate physical capital expenditure and gradual downstream total-factor-productivity (TFP) realization creates an intertemporal solvency wedge. Recent macroprudential assessments underscore this vulnerability: the International Monetary Fund identifies an AI valuation correction as a primary downside risk to global output \citep{imf2026b} and cautions that technology issuers face emerging maturity mismatches between physical-asset economic life and debt financing \citep{imf2026}, while the Bank for International Settlements highlights circular AI supply-chain financing as a structural transmission channel \citep{bis2026}.
 
-\emph{Non-cooperative equilibrium selection, platform lock-in, and vertical foreclosure.} Bundling and proprietary ecosystems in cloud infrastructure follow classic information-goods pricing logic \citep{shapiro1999,bakos2000}, reinforced by customer switching costs and network externalities \citep{klemperer1987,farrell2007}, transaction-cost hold-up under physical and temporal asset specificity \citep{klein1978,williamson1985}, endogenous sunk costs \citep{sutton1991}, and semiconductor scale barriers \citep{scherer1990}. Where pairwise vertical games admit multiple pure Nash equilibria, we apply the payoff- and risk-dominance selection theory of \citet{harsanyi1988}, contrast static outcomes against the superadditive cooperative benchmark of \citet{shapley1953}, and evaluate infinite-horizon folk-theorem sustainability under both grim-trigger Nash reversion \citep{friedman1971} and player-specific optimal subgame-perfect punishments \citep{benoit1985}. Contemporary digital competition frameworks --- including the European Digital Markets Act \citep{eu2022}, the European Commission's digital-era competition report \citep{cremer2019}, vertical AI stack models \citep{hagiu2025}, modern antitrust enforcement theory \citep{baker2019}, and data-portability analysis \citep{kramer2020} --- motivate our candidate policy instruments, alongside the Federal Trade Commission's section 6(b) study documenting cloud equity investments paired with reciprocal compute commitments \citep{ftc2025}. Allocative deadweight loss is decomposed across monopoly pricing \citep{harberger1954}, quality degradation \citep{spence1975}, strategic coordination failure \citep{cooper1988}, and innovation foreclosure \citep{aghion2005}, while policy bundling is disciplined by the theory of second best \citep{lipsey1956}.
+\emph{Vertical bargaining, market foreclosure, and non-cooperative equilibrium selection.} Strategic contracting across vertically linked technology layers reflects both bilateral bargaining power and incomplete-contract hold-up. In continuous vertical supply chains, bilateral wholesale pricing and fixed commitment transfers follow the generalized Nash-in-Nash bargaining paradigm \citep{horn1988,crawford2018}, while exclusive capacity reservations and tied equity-procurement structures mirror classic vertical foreclosure incentives under imperfect commitment \citep{hart1990,klein1978,williamson1985}. Platform lock-in is reinforced by proprietary software bundling \citep{shapiro1999,bakos2000}, customer switching costs and network externalities \citep{klemperer1987,farrell2007}, endogenous R\&D sunk costs \citep{sutton1991}, and semiconductor fabrication scale barriers \citep{scherer1990}. In discrete normal-form representations admitting multiple pure equilibria, we apply the risk- and payoff-dominance selection criteria of \citet{harsanyi1988}, benchmark bilateral surplus against the cooperative value of \citet{shapley1953}, and test dynamic cooperation under grim-trigger reversion \citep{friedman1971} and player-specific subgame-perfect punishments \citep{benoit1985}. Our policy evaluation draws on digital platform regulation \citep{cremer2019,eu2022,kramer2020}, vertical AI competition theory \citep{hagiu2025,baker2019}, and the Federal Trade Commission's Section~6(b) investigation of cloud-developer partnerships \citep{ftc2025}, decomposing static welfare losses across allocative markups \citep{harberger1954}, quality distortion \citep{spence1975}, coordination failure \citep{cooper1988}, and innovation foreclosure \citep{aghion2005} subject to second-best policy interactions \citep{lipsey1956}.
 
-\emph{Vendor financing, illiquid collateral, and network contagion.} Procyclical vendor credit amplified equipment collapses during the 2001 telecommunications bust, while \citet{shleifer1992} demonstrate that specialized, homogeneous physical assets suffer severe fire-sale discounts when leveraged industry insiders face correlated distress. To model multi-round counterparty distress propagation across committed procurement and guarantee links without double-counting cyclic exposures, we adopt the network DebtRank framework of \citet{battiston2012} in its continuous differential formulation \citep{bardoscia2015}, and translate equity-value impairment into aggregate consumption drag via empirical stock-market wealth marginal propensities to consume \citep{carroll2011,chodorowreich2021}.
+\emph{Trade credit, collateral fire sales, and nonlinear network clearing.} Vendor financing and supplier equity-credit bundles arise naturally when upstream suppliers possess superior information or price-discrimination incentives relative to arm's-length lenders \citep{brennan1988,petersen1997}. Empirically, however, supplier-customer credit chains and input specificity transmit idiosyncratic liquidity shocks and corporate defaults forcefully upstream and downstream across production networks \citep{jacobson2015,barrot2016,costello2020}. When borrowers pledge specialized physical assets such as accelerator clusters, correlated industry distress forces liquidations into illiquid secondary markets, depressing collateral recovery values \citep{shleifer1992}. To capture both smooth distress diffusion and discontinuous default cascades, we pair differential DebtRank propagation \citep{battiston2012,bardoscia2015} with fixed-point priority payment clearing \citep{eisenberg2001}, threshold insolvency costs and phase-transition dynamics \citep{elliott2014,acemoglu2015,glasserman2016}, and household equity-wealth consumption transmission \citep{carroll2011,chodorowreich2021}.
 
-\emph{Scaling concentration, global sensitivity, and institutional calibration anchors.} Frontier AI model development exhibits steep economies of scale in compute, data, and capital that foster structural concentration even without predatory conduct \citep{korinek2025}. Parameter identification across our nonlinear game and contagion solvers is evaluated via variance-based global Sobol sensitivity decomposition \citep{saltelli2010}. Our empirical calibration draws exclusively on public institutional benchmarks: data-center electricity trajectories from the International Energy Agency \citep{iea2026}, enterprise AI spending growth from IDC \citep{idc2026}, long-horizon data-center capex projections from PwC \citep{pwc2026}, U.S.\ nominal GDP and fiscal baselines from the Bureau of Economic Analysis \citep{bea2026} and Congressional Budget Office \citep{cbo2022}, and equity risk premia from \citet{damodaran2026}."""
+\emph{Compute scaling, global sensitivity analysis, and institutional calibration.} Steep economies of scale in frontier model training concentrate upstream and model-layer market structure \citep{korinek2025}. Because nonlinear equilibrium and clearing operators can exhibit threshold discontinuities, we evaluate parameter identification using variance-based Sobol sensitivity indices \citep{saltelli2010}. Empirical primitives are anchored exclusively to public filings and institutional series from the International Energy Agency \citep{iea2026}, International Data Corporation \citep{idc2026}, PwC \citep{pwc2026}, the U.S.\ Bureau of Economic Analysis \citep{bea2026}, the Congressional Budget Office \citep{cbo2022}, and \citet{damodaran2026}."""
 
 DWL_CHANNEL_THEORY = {
     "Switching Costs": r"Proprietary APIs, CUDA/cloud data gravity \citep{klemperer1987,farrell2007}",
@@ -111,13 +111,23 @@ POLICY_SEQUENCING_SPECS = [
 
 
 def render_bibliography_tex(vintage_month_year: str, gdp_b: float, erp_pct: float) -> str:
-    """Renders the 49-entry natbib bibliography with live institutional vintage anchors."""
+    """Renders the 63-entry natbib bibliography with live institutional vintage anchors."""
     v_tilde = vintage_month_year.replace(" ", "~")
     return rf"""\renewcommand{{\refname}}{{}}
 \section*{{References}}
 \label{{sec:references}}
 
 \begin{{thebibliography}}{{99}}
+
+\bibitem[Acemoglu(2025)]{{acemoglu2025}}
+Acemoglu, D. (2025).
+The simple macroeconomics of AI.
+\emph{{Economic Policy}}, \emph{{40}}(121), 13--58.
+
+\bibitem[Acemoglu et~al.(2015)]{{acemoglu2015}}
+Acemoglu, D., Ozdaglar, A., \& Tahbaz-Salehi, A. (2015).
+Systemic risk and stability in financial networks.
+\emph{{American Economic Review}}, \emph{{105}}(2), 564--608.
 
 \bibitem[Adrian(2026)]{{imf2026}}
 Adrian, T. (International Monetary Fund, Monetary and Capital Markets Department). (2026).
@@ -159,6 +169,11 @@ Bardoscia, M., Battiston, S., Caccioli, F., \& Caldarelli, G. (2015).
 DebtRank: A microscopic foundation for shock propagation.
 \emph{{PLOS ONE}}, \emph{{10}}(6), e0130406.
 
+\bibitem[Barrot and Sauvagnat(2016)]{{barrot2016}}
+Barrot, J.-N., \& Sauvagnat, J. (2016).
+Input specificity and the propagation of idiosyncratic shocks in production networks.
+\emph{{Quarterly Journal of Economics}}, \emph{{131}}(3), 1543--1592.
+
 \bibitem[Battiston et~al.(2012)]{{battiston2012}}
 Battiston, S., Puliga, M., Kaushik, R., Tasca, P., \& Caldarelli, G. (2012).
 DebtRank: Too central to fail? Financial networks, the FED and systemic risk.
@@ -168,6 +183,11 @@ DebtRank: Too central to fail? Financial networks, the FED and systemic risk.
 Beno\^it, J.-P., \& Krishna, V. (1985).
 Finitely repeated games.
 \emph{{Econometrica}}, \emph{{53}}(4), 905--922.
+
+\bibitem[Brennan et~al.(1988)]{{brennan1988}}
+Brennan, M.~J., Maksimovic, V., \& Zechner, J. (1988).
+Vendor financing.
+\emph{{Journal of Finance}}, \emph{{43}}(5), 1127--1141.
 
 \bibitem[Brynjolfsson et~al.(2021)]{{brynjolfsson2021}}
 Brynjolfsson, E., Rock, D., \& Syverson, C. (2021).
@@ -199,6 +219,16 @@ Cooper, R., \& John, A. (1988).
 Coordinating coordination failures in Keynesian models.
 \emph{{Quarterly Journal of Economics}}, \emph{{103}}(3), 441--463.
 
+\bibitem[Costello(2020)]{{costello2020}}
+Costello, A.~M. (2020).
+Credit market disruptions and liquidity spillover effects in the supply chain.
+\emph{{Journal of Political Economy}}, \emph{{128}}(9), 3434--3468.
+
+\bibitem[Crawford et~al.(2018)]{{crawford2018}}
+Crawford, G.~S., Lee, R.~S., Whinston, M.~D., \& Yurukoglu, A. (2018).
+The welfare effects of vertical integration in multichannel television markets.
+\emph{{Econometrica}}, \emph{{86}}(3), 891--954.
+
 \bibitem[Cr\'emer et~al.(2019)]{{cremer2019}}
 Cr\'emer, J., de Montjoye, Y.-A., \& Schweitzer, H. (2019).
 \emph{{Competition policy for the digital era}}.
@@ -214,6 +244,16 @@ Available at \url{{https://pages.stern.nyu.edu/~adamodar/}}. Retrieved {v_tilde}
 David, P.~A. (1990).
 The dynamo and the computer.
 \emph{{American Economic Review}}, \emph{{80}}(2), 355--361.
+
+\bibitem[Eisenberg and Noe(2001)]{{eisenberg2001}}
+Eisenberg, L., \& Noe, T.~H. (2001).
+Systemic risk in financial systems.
+\emph{{Management Science}}, \emph{{47}}(2), 236--249.
+
+\bibitem[Elliott et~al.(2014)]{{elliott2014}}
+Elliott, M., Golub, B., \& Jackson, M.~O. (2014).
+Financial networks and contagion.
+\emph{{American Economic Review}}, \emph{{104}}(10), 3115--3153.
 
 \bibitem[European Commission(2022)]{{eu2022}}
 European Commission. (2022).
@@ -235,6 +275,11 @@ Friedman, J.~W. (1971).
 A non-cooperative equilibrium for supergames.
 \emph{{Review of Economic Studies}}, \emph{{38}}(1), 1--12.
 
+\bibitem[Glasserman and Young(2016)]{{glasserman2016}}
+Glasserman, P., \& Young, H.~P. (2016).
+Contagion in financial networks.
+\emph{{Journal of Economic Literature}}, \emph{{54}}(3), 779--831.
+
 \bibitem[Greenwood et~al.(2019)]{{greenwood2019}}
 Greenwood, R., Shleifer, A., \& You, Y. (2019).
 Bubbles for Fama.
@@ -255,6 +300,16 @@ Harsanyi, J.~C., \& Selten, R. (1988).
 \emph{{A general theory of equilibrium selection in games}}.
 MIT Press.
 
+\bibitem[Hart and Tirole(1990)]{{hart1990}}
+Hart, O., \& Tirole, J. (1990).
+Vertical integration and market foreclosure.
+\emph{{Brookings Papers on Economic Activity: Microeconomics}}, \emph{{1990}}, 205--286.
+
+\bibitem[Horn and Wolinsky(1988)]{{horn1988}}
+Horn, H., \& Wolinsky, A. (1988).
+Bilateral monopolies and incentives for merger.
+\emph{{RAND Journal of Economics}}, \emph{{19}}(3), 408--419.
+
 \bibitem[International Data Corporation(2026)]{{idc2026}}
 International Data Corporation. (2026).
 Worldwide AI and Automation Spending Guide (29\% 2024--2028 CAGR) and FutureScape 2026 (32\% five-year AI IT spending CAGR; 30\% central calibration).
@@ -268,6 +323,11 @@ Available at \url{{https://www.iea.org/reports/electricity-2026/demand}}. Retrie
 International Monetary Fund. (2026).
 \emph{{World economic outlook update, January 2026}} (3.3\% global growth baseline with AI valuation-correction risk assessment).
 Available at \url{{https://www.imf.org/en/publications/weo}}. Retrieved {v_tilde}.
+
+\bibitem[Jacobson and von Schedvin(2015)]{{jacobson2015}}
+Jacobson, T., \& von Schedvin, E. (2015).
+Trade credit and the propagation of corporate failure: An empirical analysis.
+\emph{{Econometrica}}, \emph{{83}}(4), 1315--1371.
 
 \bibitem[Klein et~al.(1978)]{{klein1978}}
 Klein, B., Crawford, R.~G., \& Alchian, A.~A. (1978).
@@ -303,6 +363,16 @@ Experimental evidence on the productivity effects of generative AI.
 Ofek, E., \& Richardson, M. (2003).
 DotCom mania: The rise and fall of Internet stock prices.
 \emph{{Journal of Finance}}, \emph{{58}}(3), 1113--1137.
+
+\bibitem[P\'astor and Veronesi(2009)]{{pastor2009}}
+P\'astor, L., \& Veronesi, P. (2009).
+Technological revolutions and stock prices.
+\emph{{American Economic Review}}, \emph{{99}}(4), 1451--1483.
+
+\bibitem[Petersen and Rajan(1997)]{{petersen1997}}
+Petersen, M.~A., \& Rajan, R.~G. (1997).
+Trade credit: Theories and evidence.
+\emph{{Review of Financial Studies}}, \emph{{10}}(3), 661--691.
 
 \bibitem[Phillips et~al.(2011)]{{phillips2011}}
 Phillips, P.~C.~B., Wu, Y., \& Yu, J. (2011).

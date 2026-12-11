@@ -5243,10 +5243,10 @@ class TestCodeDrivenManuscript(unittest.TestCase):
                 regenerated = fh.read()
         self.assertEqual(on_disk, regenerated,
                          "article/ai_circularity_article.tex drifted from build_manuscript_tex.py output")
-        self.assertEqual(len(re.findall(r"\\begin\{equation\}", regenerated)), 9)
-        self.assertEqual(len(re.findall(r"\\begin\{table\}", regenerated)), 21)
+        self.assertEqual(len(re.findall(r"\\begin\{equation\}", regenerated)), 12)
+        self.assertEqual(len(re.findall(r"\\begin\{table\}", regenerated)), 25)
         self.assertEqual(len(re.findall(r"\\begin\{figure\}", regenerated)), 42)
-        self.assertEqual(len(re.findall(r"\\bibitem\[", regenerated)), 49)
+        self.assertEqual(len(re.findall(r"\\bibitem\[", regenerated)), 63)
         self.assertIn(r"\label{tab:baseline-ecosystem-layers}", regenerated)
         self.assertIn(r"\label{tab:excluded-memo-ledger}", regenerated)
         self.assertIn(r"\label{tab:ledger-regime-sensitivity}", regenerated)
@@ -5466,6 +5466,91 @@ class TestForensicCodeAuditFixes(unittest.TestCase):
             "Player_Name": "SyntheticChipCo", "Player_Category": "Hardware",
             "Current_Revenue_Billions": 553.5, "Operating_Margin": 0.20}))
         self.assertLess(float(unk.revenue_ttm), 120.0)
+
+
+class TestPeerReviewedExtensions(unittest.TestCase):
+    """Unit and econometric verification for Tables 7.20-7.23 peer-reviewed extensions."""
+
+    def test_vertical_nash_in_nash_bargaining_value_added_dwl(self):
+        data = ai_ecosystem_model.load_all_data()
+        ma = ai_ecosystem_model.MarketStructureAnalyzer(data["players"])
+        import io as _io
+        with contextlib.redirect_stdout(_io.StringIO()):
+            ma.calculate_market_concentration()
+            ma.calculate_market_power()
+        coop = ai_ecosystem_model.CooperativeGame(data)
+        coop.calculate_shapley_values()
+        circ = ai_ecosystem_model.CircularDealsAnalyzer(data["dependencies"])
+        nb = ai_ecosystem_model.VerticalNashBargainingModel(
+            data["players"], market_analyzer=ma, coop_analyzer=coop, circular_analyzer=circ)
+        df1 = nb.solve(holdup_scale=1.0)
+        df0 = nb.solve(holdup_scale=0.0)
+        tot1 = df1.iloc[-1]
+        tot0 = df0.iloc[-1]
+        self.assertLess(float(tot1["Net_Value_Added_$B"]), float(data["players"]["Current_Revenue_Billions"].sum()))
+        self.assertGreater(float(tot1["Value_Added_DWL_$B"]), 30.0)
+        self.assertLess(float(tot1["Value_Added_DWL_$B"]), ai_ecosystem_model.ABSTRACT_DWL_BILLIONS)
+        self.assertAlmostEqual(float(tot0["Value_Added_DWL_$B"]), 0.0, places=6)
+
+    def test_23_firm_eisenberg_noe_and_gpu_fire_sale_amplification(self):
+        data = ai_ecosystem_model.load_all_data()
+        circ = ai_ecosystem_model.CircularDealsAnalyzer(data["dependencies"])
+        bb = ai_ecosystem_model.BubbleBurstAnalyzer(data["players"], circ, dependencies_df=data["dependencies"], output_dir="/tmp")
+        rk = bb.burst_impact()
+        fc = ai_ecosystem_model.FirmNetworkContagionEngine(
+            data["players"], data["dependencies"], circular_analyzer=circ, burst_ranking=rk, output_dir="/tmp")
+        df = fc.run()
+        self.assertEqual(len(df), 24)  # 23 firms + Ecosystem Total row
+        tot = df.iloc[-1]
+        lin_v = float(tot["Linear_Firm_DebtRank_$B"])
+        en_v = float(tot["Eisenberg_Noe_Contagion_$B"])
+        fs_v = float(tot["Fire_Sale_Contagion_$B"])
+        c01_v = float(tot["Fire_Sale_C01_Active_$B"])
+        self.assertGreater(lin_v, 8.13)
+        self.assertLessEqual(lin_v, en_v + 1e-6)
+        self.assertLess(en_v, fs_v)
+        self.assertLess(fs_v, c01_v)
+        ratios = df.iloc[:-1]["Clearing_Payment_Ratio"].to_numpy(dtype=float)
+        self.assertTrue(((ratios >= 0.0) & (ratios <= 1.0)).all())
+        self.assertGreater(int(df.attrs["n_defaulting_firms"]), 1)
+
+    def test_48_firm_historical_panel_mle_and_oos_cross_validation(self):
+        data = ai_ecosystem_model.load_all_data()
+        circ = ai_ecosystem_model.CircularDealsAnalyzer(data["dependencies"])
+        bb = ai_ecosystem_model.BubbleBurstAnalyzer(data["players"], circ, dependencies_df=data["dependencies"], output_dir="/tmp")
+        hp = ai_ecosystem_model.HistoricalPanelEstimator(burst_analyzer=bb, output_dir="/tmp")
+        panel = hp.get_historical_firm_panel()
+        self.assertEqual(len(panel), 48)
+        self.assertEqual(int((panel["Crisis"] == "2001_Telecom").sum()), 24)
+        self.assertEqual(int((panel["Crisis"] == "2008_Mortgage").sum()), 24)
+        self.assertEqual(int(panel.isna().sum().sum()), 0)
+        res = hp.evaluate_all()["summary"]
+        b_circ = res[res["Component"].str.contains("Circular_Exposure")].iloc[0]
+        self.assertGreater(float(b_circ["MLE_Estimate"]), 1.0)
+        self.assertLess(float(b_circ["P_Value"]), 0.01)
+        oos = res[res["Row_Type"] == "OOS_Combined"].iloc[0]
+        rev = res[res["Row_Type"] == "Benchmark"].iloc[0]
+        self.assertGreater(float(oos["ROC_AUC"]), 0.75)
+        self.assertLess(float(oos["ROC_AUC"]), 0.99)
+        self.assertGreater(float(oos["ROC_AUC"]), float(rev["ROC_AUC"]))
+        self.assertGreater(float(oos["Loss_Spearman_Rho"]), float(rev["Loss_Spearman_Rho"]))
+        self.assertLess(float(oos["Loss_Spearman_P"]), 0.001)
+        ai_chk = res[res["Row_Type"] == "AI_2026_Check"].iloc[0]
+        self.assertAlmostEqual(float(ai_chk["Loss_Spearman_Rho"]), 1.0, places=4)
+
+    def test_10_year_dynamic_duration_mismatch_and_dsccr_breach(self):
+        data = ai_ecosystem_model.load_all_data()
+        dm = ai_ecosystem_model.DynamicDurationMismatchModel(dependencies_df=data["dependencies"], output_dir="/tmp")
+        df = dm.simulate()
+        self.assertEqual(len(df), 10)
+        self.assertEqual(int(df["Year"].iloc[0]), 2026)
+        self.assertEqual(int(df["Year"].iloc[-1]), 2035)
+        self.assertTrue((df["Obsolescence_Overhang_$B"] > 0.0).all())
+        self.assertGreater(float(df.loc[df["Year"] == 2026, "DSCCR_Conservative"].iloc[0]), 1.0)
+        self.assertLess(float(df["DSCCR_Conservative"].min()), 1.0)
+        self.assertGreater(float(df["DSCCR_Accelerated"].min()), 1.0)
+        self.assertGreater(float(df.attrs["breakeven_cagr_pct"]), 15.0)
+        self.assertLess(float(df.attrs["breakeven_cagr_pct"]), 30.0)
 
 
 if __name__ == '__main__':

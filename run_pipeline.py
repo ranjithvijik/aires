@@ -212,6 +212,10 @@ def check_gt_outputs():
             os.path.join(TABLES, "table_7.17.lerner.markup.summary.csv"),
             os.path.join(TABLES, "table_7.18.shapley.vs.revenue.share.csv"),
             os.path.join(TABLES, "table_7.19_geography_overlay.csv"),
+            os.path.join(TABLES, "table_7.20_nash_in_nash_bargaining.csv"),
+            os.path.join(TABLES, "table_7.21_firm_contagion_eisenberg_noe.csv"),
+            os.path.join(TABLES, "table_7.22_econometric_panel_validation.csv"),
+            os.path.join(TABLES, "table_7.23_dynamic_duration_mismatch.csv"),
             os.path.join(TABLES, "table_8.6.csv"),
             os.path.join(TABLES, "table_8.7_structural_estimation.csv"),
             os.path.join(TABLES, "enhanced_valuation_metrics.csv")]
@@ -225,7 +229,7 @@ def check_gt_outputs():
         raise RuntimeError("ai_ecosystem_model.py outputs incomplete -- missing/empty:\n  "
                            + "\n  ".join(bad))
     logger.info(f"[ai_ecosystem_model] verified {len(want)} artifacts "
-                f"(index + audits + 7.10-19 + 8.6-8.7, figures 1-18, supplemental S1-S5)")
+                f"(index + audits + 7.10-23 + 8.6-8.7, figures 1-18, supplemental S1-S5)")
 
 
 def stage_gt():
